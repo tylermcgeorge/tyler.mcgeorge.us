@@ -8,7 +8,8 @@
 {{ $pages = $pages | append (dict "name" "projects" "title" "Projects" "url" ("/projects/" | relURL) "desc" "Write-ups of specific pieces of work.") }}
 {{ $jobs := slice }}
 {{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
-{{ $data := dict "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) }}
+{{ $zork := resources.Get "js/zork.js" | js.Build (dict "minify" true) | fingerprint }}
+{{ $data := dict "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) }}
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -33,7 +34,7 @@
         <input id="term-cmd" name="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="term-hint">
       </form>
       <div class="chips" aria-label="Commands">
-        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
+        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" "zork" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
       </div>
       <p class="term-hint" id="term-hint">Type <kbd>help</kbd>, or tap a command.</p>
     </div>

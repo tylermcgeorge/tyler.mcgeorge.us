@@ -20,3 +20,13 @@ hugo server
 ```
 
 Versions are pinned in the workflow (Hugo extended 0.170.1, Typst 0.15.1).
+
+## Third-party files
+
+| File | What | Licence | Source |
+|---|---|---|---|
+| `static/games/zork1.z3` | Zork I (Infocom), the compiled story file, release 119 | MIT (`static/games/zork1-LICENSE.txt`) | github.com/historicalsource/zork1 at 97b7b3d, `COMPILED/zork1.z3` |
+| `assets/js/vendor/jszm.js` | JSZM, a Z-machine interpreter | Public domain | github.com/DLehenbauer/jszm at 1c953fd |
+
+The terminal loads both only when someone types `zork`. The Zork name and
+brand stay with their owners; the MIT release covers the code only.
