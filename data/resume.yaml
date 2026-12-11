@@ -1,0 +1,77 @@
+# One source for the resume: Hugo renders /resume/ from it and Typst renders
+# the PDF (resume/resume.typ). Bullets are Markdown with **bold** only; keep
+# them free of # $ @ < > so Typst reads them as plain markup (skills are
+# plain text, so C# is fine there).
+name: Tyler McGeorge
+headline: Network Engineer · Team Lead
+location: Overland Park, KS
+email: tyler@mcgeorge.us
+links:
+  - label: tyler.mcgeorge.us
+    url: https://tyler.mcgeorge.us
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/tylermcgeorge/
+
+summary: >-
+  Network engineer with 14 years across carrier, cloud and enterprise
+  networks. I design secure network architectures and bring software
+  practices (GitOps, Terraform, CI/CD) to how networks are built and run, and
+  I'm working toward network architecture and technical leadership.
+
+experience:
+  - company: TierPoint
+    role: Network Engineering Team Lead
+    team: Customer Network Implementation
+    dates: Apr 2022 – present
+    bullets:
+      - "**Led my director's organization's first GitOps service-provisioning pilot**, delivering Megaport services through Terraform and the public cloud team's GitOps pipeline, then **trained the entire network implementation team** on GitOps, Terraform and the provisioning process."
+      - "The pilot's success **earned the team autonomy** to provision on its own, and **other groups in the organization are now adopting GitOps**, including the Azure Local skill transfer and managed AWS and Azure."
+      - "**Network lead for the first customer deployments of Azure Local**, bringing **high-availability testing and failure-scenario planning** to the deployment process, and trained the engineers who supported the deployments that followed."
+      - "**Provisioned and supported FortiGate virtual firewall deployments in Azure.**"
+      - "Supported the launch of **ADAPT MDR**, TierPoint's managed detection and response service, and was a major contributor to an **OpenVPN remote-access** service."
+      - "Lead and mentor the implementation team, and work with Architecture, Engineering, Product and the PMO to improve products and processes."
+
+  - company: TierPoint
+    role: Network Engineer III
+    team: Customer Network Implementation
+    dates: Apr 2020 – Apr 2022
+    bullets:
+      - "Designed, built and documented customer environments with sales engineers and project teams, enforcing security and design standards."
+      - "Automated implementation work with Python and shell, peer-reviewed methods of procedure, and trained engineers."
+
+  - company: Sprint
+    role: Network Security Specialist III (Security Architect)
+    team: Corporate Security, Security Design & Architecture
+    dates: Sep 2017 – Apr 2020
+    bullets:
+      - "Security architecture for the wireless core (LTE, 5G, IMS): risk assessment of new projects, design reviews with architects and engineers, and the long-term roadmap."
+      - "Wrote and deployed firewall policy on production wireless-core firewalls, and supported network operations on security issues."
+
+  - company: Sprint
+    role: Network Engineer II–III
+    team: Test Operations, Routed Networks (via Apex Systems and Ericsson until 2016)
+    dates: May 2012 – Sep 2017
+    bullets:
+      - "Project lead for a **nationwide Nexus 7000 deployment**, legacy data center modernization to Nexus and ASR, the **100G migration** (Juniper SRX, Nexus 7000), MX960-as-firewall migrations, and team automation."
+      - "Subject-matter expert for core and wireless data center firewalls, routers and switches."
+
+project:
+  name: GitOps homelab
+  url: https://tyler.mcgeorge.us/homelab/
+  bullets:
+    - "Self-hosted infrastructure built from pull requests: **Terraform** (TrueNAS, Proxmox) and **Ansible** applied by CI, with nightly drift checks and automated dependency updates."
+    - "**BGP anycast DNS** across a Cisco 3850 core and Juniper SRX edge, plus **Kubernetes** (k3s) with Flux, MetalLB over BGP, and CSI storage on TrueNAS."
+
+skills:
+  - area: Routing
+    items: BGP, MP-BGP, OSPF, IS-IS, MPLS and VPLS, VRF, VXLAN, spine-leaf
+  - area: Security
+    items: Palo Alto, FortiGate, Juniper SRX, Cisco; segmentation, IPsec and SSL VPN, PKI and TLS; F5, nginx; CyberArk, Vault
+  - area: Cloud
+    items: Azure, Azure Local, Megaport
+  - area: Automation
+    items: Python, Bash, Terraform, Ansible, Git, CI/CD, GitOps; Docker, Kubernetes
+  - area: Telecom
+    items: 3GPP LTE and 5G, IMS, EPC and UPF, Diameter, SIP
+  - area: Also
+    items: Java, C and C++, C#, JavaScript

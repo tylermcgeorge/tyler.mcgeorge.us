@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $r := hugo.Data.resume }}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>{{ $r.name }}</h1>
+      <p class="kicker">{{ $r.headline }} · {{ $r.location }}</p>
+      <div class="lede">{{ .Content }}</div>
+      <p class="cta"><a class="btn" href="{{ "/resume/" | relURL }}">Resume</a><a class="btn ghost" href="{{ "/resume/tyler-mcgeorge-resume.pdf" | relURL }}">PDF</a></p>
+    </div>
+    <div class="hero-art">{{ partial "homelab-diagram.html" . }}</div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap cards">
+    {{ with site.GetPage "/homelab" }}
+    <a class="card" href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    {{ end }}
+    {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}
+    <a class="card" href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
