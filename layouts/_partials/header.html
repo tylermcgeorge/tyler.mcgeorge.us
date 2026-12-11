@@ -1,8 +1,10 @@
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <a class="brand" href="{{ "/" | relURL }}"><span class="u">tyler</span><span class="at">@</span><span class="h">mcgeorge</span><span class="p">:~$</span></a>
     <nav aria-label="Main">
-      {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+      {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name | lower }}</a>{{ end }}
     </nav>
   </div>
+  <div class="sunset" aria-hidden="true"></div>
 </header>

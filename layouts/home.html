@@ -1,24 +1,57 @@
 {{ define "main" }}
 {{ $r := hugo.Data.resume }}
+{{- /* What the terminal knows: built from the resume data and the pages. */ -}}
+{{ $pages := slice (dict "name" "resume" "title" "Resume" "url" ("/resume/" | relURL) "desc" "Experience, a homelab project and skills.") }}
+{{ with site.GetPage "/homelab" }}{{ $pages = $pages | append (dict "name" "homelab" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
+{{ $projects := slice }}
+{{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $projects = $projects | append (dict "name" .File.ContentBaseName "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
+{{ $pages = $pages | append (dict "name" "projects" "title" "Projects" "url" ("/projects/" | relURL) "desc" "Write-ups of specific pieces of work.") }}
+{{ $jobs := slice }}
+{{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
+{{ $data := dict "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) }}
+
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="intro">
+      <p class="hello">hello, world</p>
       <h1>{{ $r.name }}</h1>
-      <p class="kicker">{{ $r.headline }} · {{ $r.location }}</p>
+      <p class="kicker">Network engineer · {{ $r.location }}</p>
       <div class="lede">{{ .Content }}</div>
-      <p class="cta"><a class="btn" href="{{ "/resume/" | relURL }}">Resume</a><a class="btn ghost" href="{{ "/resume/tyler-mcgeorge-resume.pdf" | relURL }}">PDF</a></p>
+      <p class="cta"><a class="btn" href="{{ "/resume/" | relURL }}">Resume</a><a class="btn ghost" href="{{ "/homelab/" | relURL }}">The homelab</a></p>
     </div>
-    <div class="hero-art">{{ partial "homelab-diagram.html" . }}</div>
+
+    <div class="term" role="region" aria-label="Terminal: type a command, or tap one of the buttons">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>tyler@mcgeorge: ~</span></div>
+      <div class="term-out" id="term-out" aria-live="polite">
+        <p><span class="ps1">tyler@mcgeorge:~$</span> whoami</p>
+        <p>{{ $r.name }}, {{ lower $r.headline }}. {{ $r.location }}.</p>
+        <p><span class="ps1">tyler@mcgeorge:~$</span> ls</p>
+        <p>{{ range $pages }}<a href="{{ .url }}">{{ .name }}/</a>  {{ end }}</p>
+      </div>
+      <form class="term-in" id="term-form" autocomplete="off">
+        <label for="term-cmd"><span class="ps1">tyler@mcgeorge:~$</span><span class="sr"> command</span></label>
+        <input id="term-cmd" name="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="term-hint">
+      </form>
+      <div class="chips" aria-label="Commands">
+        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
+      </div>
+      <p class="term-hint" id="term-hint">Type <kbd>help</kbd>, or tap a command.</p>
+    </div>
   </div>
+  <div class="grid" aria-hidden="true"></div>
 </section>
+
 <section class="band">
   <div class="wrap cards">
     {{ with site.GetPage "/homelab" }}
-    <a class="card" href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/homelab</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
     {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}
-    <a class="card" href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/projects/{{ .File.ContentBaseName }}</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
   </div>
 </section>
+
+<script id="term-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
+{{ with resources.Get "js/term.js" | js.Build (dict "minify" true) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
 {{ end }}
