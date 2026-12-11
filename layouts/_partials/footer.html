@@ -1,0 +1,7 @@
+{{ $r := hugo.Data.resume }}
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p><a href="mailto:{{ $r.email }}">{{ $r.email }}</a>{{ range $r.links }}{{ if ne .label "tyler.mcgeorge.us" }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}{{ end }}</p>
+    <p class="mute">Built with Hugo from a public Git repository and served from my homelab's Kubernetes cluster.</p>
+  </div>
+</footer>

@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ $r := hugo.Data.resume }}
+<article class="wrap resume">
+  <header class="resume-head">
+    <div>
+      <h1>{{ $r.name }}</h1>
+      <p class="kicker">{{ $r.headline }} · {{ $r.location }}</p>
+    </div>
+    <a class="btn" href="{{ "/resume/tyler-mcgeorge-resume.pdf" | relURL }}">Download PDF</a>
+  </header>
+  <p class="lede">{{ $r.summary }}</p>
+
+  <h2>Experience</h2>
+  {{ range $r.experience }}
+  <section class="job">
+    <div class="job-head"><h3>{{ .role }} <span>· {{ .company }}</span></h3><p class="dates">{{ .dates }}</p></div>
+    <p class="team">{{ .team }}</p>
+    <ul>{{ range .bullets }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+  </section>
+  {{ end }}
+
+  <h2>Project</h2>
+  <section class="job">
+    <div class="job-head"><h3><a href="{{ $r.project.url }}">{{ $r.project.name }}</a></h3></div>
+    <ul>{{ range $r.project.bullets }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+  </section>
+
+  <h2>Skills</h2>
+  <dl class="skills">{{ range $r.skills }}<dt>{{ .area }}</dt><dd>{{ .items }}</dd>{{ end }}</dl>
+</article>
+{{ end }}

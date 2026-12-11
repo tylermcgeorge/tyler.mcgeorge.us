@@ -1,0 +1,31 @@
+<svg class="dia" viewBox="0 0 540 430" role="img" aria-label="Homelab layers: internet through a Juniper SRX edge firewall to a Cisco 3850 core switch running BGP, which connects a core host, TrueNAS storage and a two-node Proxmox cluster running k3s.">
+  <defs><marker id="dah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g font-family="Red Hat Text, system-ui, sans-serif" font-size="14" fill="currentColor">
+    <rect class="d-box" x="200" y="6" width="140" height="38" rx="19"/>
+    <text x="270" y="30" text-anchor="middle" font-weight="600">Internet</text>
+    <line x1="270" y1="46" x2="270" y2="70" stroke="currentColor" marker-end="url(#dah)"/>
+    <rect class="d-box" x="130" y="74" width="280" height="40"/>
+    <text x="270" y="99" text-anchor="middle"><tspan font-weight="600">Juniper SRX</tspan> · edge firewall</text>
+    <line x1="270" y1="116" x2="270" y2="138" stroke="currentColor" stroke-width="3"/>
+    <rect class="d-core" x="0" y="140" width="540" height="44"/>
+    <text class="d-core-t" x="270" y="167" text-anchor="middle"><tspan font-weight="600">Cisco 3850</tspan> · core switch · BGP anycast</text>
+    <line x1="85" y1="184" x2="85" y2="214" stroke="currentColor" stroke-width="2"/>
+    <line x1="270" y1="184" x2="270" y2="214" stroke="currentColor" stroke-width="3"/>
+    <line x1="455" y1="184" x2="455" y2="214" stroke="currentColor" stroke-width="3"/>
+    <rect class="d-box" x="0" y="216" width="170" height="176"/>
+    <text x="14" y="242" font-weight="700" font-size="15">Core host</text>
+    <text x="14" y="270">Git + CI</text><text x="14" y="294">Single sign-on</text><text x="14" y="318">DNS primary</text><text x="14" y="342">Edge proxy, TLS</text><text x="14" y="366">Alerts</text>
+    <rect class="d-box" x="185" y="216" width="170" height="176"/>
+    <text x="199" y="242" font-weight="700" font-size="15">TrueNAS</text>
+    <text x="199" y="270">SSD + disk pools</text><text x="199" y="294">NFS on storage</text><text x="199" y="312">VLANs</text><text x="199" y="336">Daily snapshots</text>
+    <rect class="d-box" x="370" y="216" width="170" height="176"/>
+    <text x="384" y="242" font-weight="700" font-size="15">Proxmox ×2</text>
+    <rect class="d-hl" x="380" y="254" width="150" height="62"/>
+    <text class="d-hl-t" x="392" y="278" font-weight="700">k3s cluster</text>
+    <text x="392" y="302" font-size="13">Flux · MetalLB</text>
+    <text x="384" y="342">Anycast DNS</text><text x="384" y="366">Virtual machines</text>
+    <path d="M85 394 V414 H250 V398" fill="none" stroke="currentColor" stroke-dasharray="4 3" marker-end="url(#dah)"/>
+    <path d="M455 394 V414 H290 V398" fill="none" class="d-hl-s" stroke-width="2" marker-end="url(#dah)"/>
+    <text x="270" y="428" text-anchor="middle" font-size="12">NFS</text>
+  </g>
+</svg>
