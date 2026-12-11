@@ -1,5 +1,5 @@
 baseURL = "https://tyler.mcgeorge.us/"
-languageCode = "en-us"
+locale = "en-US"
 title = "Tyler McGeorge"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
