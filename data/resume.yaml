@@ -17,9 +17,8 @@ links:
 
 summary: >-
   Network engineering leader with 14 years across carrier, cloud and
-  enterprise networks, from Sprint's LTE and 5G wireless core to TierPoint,
-  where I lead the team that builds the networks behind clients' bespoke
-  managed environments. I led the GitOps provisioning pilot now spreading
+  enterprise networks. At TierPoint I lead the team that builds the
+  networks behind clients' bespoke managed environments. I led the GitOps provisioning pilot now spreading
   across teams, and our first Azure Local deployments as customers looked
   beyond VMware. As a former security architect, I design controls into the
   architecture rather than leave them to another team. I'm working toward
@@ -43,7 +42,7 @@ experience:
     team: Customer Network Implementation
     dates: Apr 2020 – Apr 2022
     bullets:
-      - "Designed, built and documented customer environments with sales engineers and project teams to security and design standards; automated implementation work in Python and shell, and trained engineers."
+      - "Designed, built and documented customer environments to security and design standards with sales engineers and project teams; automated implementation work in Python and shell, and trained engineers."
 
   - company: Sprint
     role: Network Security Specialist III (Security Architect)
@@ -58,7 +57,7 @@ experience:
     team: Test Operations, Routed Networks (via Apex Systems and Ericsson until 2016)
     dates: May 2012 – Sep 2017
     bullets:
-      - "Project lead for a nationwide Nexus 7000 deployment, data center modernization to Nexus and ASR, the 100G migration, and MX960-as-firewall migrations; subject-matter expert for core and wireless data center firewalls, routers and switches."
+      - "Project lead for a nationwide Nexus 7000 deployment, data center modernization to Nexus and ASR, the 100G migration, and MX960-as-firewall migrations; subject-matter expert for core and wireless data center network and firewalls."
 
 project:
   name: GitOps homelab
