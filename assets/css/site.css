@@ -35,7 +35,7 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
 /* Home: hello on the left, the terminal on the right, a horizon grid below. */
 .hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,64px) clamp(56px,8vw,110px);
   background:radial-gradient(ellipse 70% 60% at 75% 110%,rgba(255,90,31,.28),transparent 70%),var(--bg)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .hello{color:var(--blue);margin:0 0 .4em}.hello::before{content:"> ";color:var(--line)}
 .hero h1{color:#fff;text-shadow:0 0 18px rgba(255,90,31,.55)}
 .kicker{color:var(--mute);margin:0 0 1.2em}
@@ -53,15 +53,18 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
   mask-image:linear-gradient(to top,#000,transparent)}
 
 /* The terminal. */
-.term{background:#0f1215;border:1px solid var(--line);border-radius:6px;box-shadow:0 0 0 1px #000,0 18px 50px rgba(0,0,0,.45),0 0 32px rgba(63,182,255,.12);overflow:hidden}
-.term-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--panel2);color:var(--mute);font-size:13px}
-.term-bar i{width:11px;height:11px;border-radius:50%;background:var(--orange)}
-.term-bar i:nth-child(2){background:var(--yellow)}.term-bar i:nth-child(3){background:var(--blue)}
-.term-bar span{margin-left:8px}
+.term{background:#0f1215;border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:2px;box-shadow:0 0 0 1px #000,0 18px 50px rgba(0,0,0,.45),0 0 32px rgba(63,182,255,.12);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--panel2);color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}
+/* A tty tag, the title, and 80s racing stripes on the right. */
+.term-bar b{color:#14181c;background:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:1px 7px;font-size:12px}
+.term-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-bar .stripes{flex:none;width:64px;height:14px;transform:skewX(-20deg);
+  background:linear-gradient(90deg,var(--yellow) 0 22%,transparent 22% 26%,var(--orange) 26% 48%,transparent 48% 52%,var(--pink) 52% 74%,transparent 74% 78%,var(--blue) 78%)}
 .term-out{height:clamp(240px,40vh,360px);overflow-y:auto;padding:12px 14px 4px;font-size:14px;line-height:1.55;overscroll-behavior:contain}
 .term-out p{margin:0 0 .2em;white-space:pre-wrap;overflow-wrap:anywhere}
 .term-out pre{margin:0;font:inherit}
 .term-out .cmdline{margin-top:.5em}
+.term-out p.nowrap{white-space:pre;overflow-wrap:normal}
 .ps1{color:var(--orange-ink)}
 .k{color:var(--yellow)}.dim{color:var(--mute)}.art{color:var(--orange-ink);white-space:pre}
 .sw{letter-spacing:0}.c1{color:var(--orange)}.c2{color:var(--yellow)}.c3{color:var(--blue)}.c4{color:var(--pink)}.c5{color:var(--silver)}.c6{color:var(--line)}
@@ -77,6 +80,8 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
 .term-hint{display:none;margin:0;padding:0 14px 12px;font-size:13px;color:var(--mute)}
 .js .term-hint{display:block}
 kbd{font:inherit;color:var(--yellow)}
+.term-out .run{font:inherit;color:var(--yellow);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.term-out .run:hover{color:var(--orange-ink)}
 
 /* Cards. */
 .band{padding-block:clamp(28px,4vw,56px);background:var(--bg)}
@@ -144,3 +149,6 @@ kbd{font:inherit;color:var(--yellow)}
 .neon .grid{animation:grid-run 1.2s linear infinite}
 @keyframes grid-run{from{background-position:0 0,0 0,0 0}to{background-position:0 0,0 0,0 22px}}
 @media(prefers-reduced-motion:reduce){.neon .grid{animation:none}}
+
+/* The button row is for touch screens; with a mouse and keyboard, typing is the point. */
+@media(hover:hover) and (pointer:fine){.js .chips,.touch-only{display:none}}

@@ -12,9 +12,11 @@
   if (out && form && input && dataEl && chips) {
     const d = JSON.parse(dataEl.textContent);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Touch screens get the button row; mouse-and-keyboard ones don't (CSS).
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const PS1 = "tyler@mcgeorge:~$";
     const TITLE = title ? title.textContent : "";
-    const SHELL_CHIPS = ["help", "whoami", "neofetch", "open resume", "projects", "contact", "zork"];
+    const SHELL_CHIPS = ["help", "whoami", "neofetch", "open resume", "projects", "contact"];
     const GAME_CHIPS = ["look", "inventory", "north", "south", "east", "west", "up", "down", "open mailbox", "read leaflet", "take all", "save", "restore", "quit"];
     const history = [];
     let hpos = 0;
@@ -48,7 +50,26 @@
       a.textContent = text;
       return a;
     };
+    // A command name in the output that runs when tapped (help's list).
+    const runLink = (name, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "run";
+      b.dataset.cmd = name;
+      b.textContent = label || name;
+      return b;
+    };
     const scroll = () => { out.scrollTop = out.scrollHeight; };
+    // How many characters fit on one line of the terminal right now.
+    const cols = () => {
+      const probe = span("", "0".repeat(10));
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+      out.appendChild(probe);
+      const ch = probe.getBoundingClientRect().width / 10 || 8;
+      probe.remove();
+      const cs = getComputedStyle(out);
+      return Math.floor((out.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / ch);
+    };
     const setChips = (list) => {
       chips.replaceChildren(...list.map((c) => {
         const b = document.createElement("button");
@@ -102,7 +123,7 @@
         about: "list commands",
         run() {
           for (const [name, c] of Object.entries(cmds)) {
-            if (!c.hidden) line(span("k", name.padEnd(10)), c.about);
+            if (!c.hidden) line(runLink(name), " ".repeat(Math.max(1, 10 - name.length)), c.about);
           }
           line(span("dim", "Tab completes, ↑ and ↓ walk the history."));
           line(span("dim", "Not every command is listed. "), span("k", "eggs"), span("dim", " keeps score."));
@@ -173,17 +194,23 @@
           const info = [
             ["", "tyler@mcgeorge"],
             ["", "--------------"],
-            ["role", "network engineer, team lead"],
+            ["role", "network team lead"],
             ["core", "Cisco 3850 · Juniper SRX"],
             ["compute", "Proxmox ×2 · k3s"],
             ["storage", "TrueNAS, ZFS"],
             ["dns", "BGP anycast, 4 tiers"],
             ["config", "git, every bit of it"],
-            ["likes", "orange, fixed-width fonts"],
+            ["likes", "orange, monospace"],
           ];
+          // Art and info side by side only when the terminal is wide enough
+          // for both; otherwise (phones) the info alone. Lines never wrap.
+          const width = Math.max(...art.map((a) => a.length)) + 1;
+          const need = width + Math.max(...info.map(([k, v]) => 9 + v.length));
+          const showArt = cols() >= need;
           for (let i = 0; i < Math.max(art.length, info.length); i++) {
             const [k, v] = info[i] || ["", ""];
-            line(span("art", (art[i] || "").padEnd(20)), k ? span("k", k + ": ") : "", v);
+            if (!showArt && !k && !v) continue;
+            line(showArt ? span("art", (art[i] || "").padEnd(width)) : "", k ? span("k", (k + ":").padEnd(9)) : "", v).classList.add("nowrap");
           }
           const sw = line();
           for (const c of ["c1", "c2", "c3", "c4", "c5", "c6"]) sw.appendChild(span("sw " + c, "███"));
@@ -246,7 +273,7 @@
         run() {
           const on = !document.documentElement.classList.contains("neon");
           neon(on);
-          line(on ? "NEON MODE: ON. Welcome to 1986." : "Neon mode off. Back to the present.");
+          line(on ? "NEON MODE: ON. Welcome to 1986. (Same again, or neon, to turn it off.)" : "Neon mode off. Back to the present.");
           egg("neon");
         },
       },
@@ -269,7 +296,7 @@
     };
     const startZork = async () => {
       line(span("dim", "Zork I by Infocom. Source released under the MIT License, 2025: "), link(d.zorkLicense, "license"));
-      line(span("dim", "Type commands like "), span("k", "open mailbox"), span("dim", ", or tap them. "), span("k", "save"), span("dim", " keeps one slot in this browser. "), span("k", "quit"), span("dim", " to leave."));
+      line(span("dim", "Type commands like "), span("k", "open mailbox"), span("dim", touch ? ", or tap them. " : ". "), span("k", "save"), span("dim", " keeps one slot in this browser. "), span("k", "quit"), span("dim", " to leave."));
       egg("zork");
       try {
         if (!window.TermZork) {
@@ -352,6 +379,8 @@
     // A click in the output focuses the prompt (not on load: that would open
     // the keyboard on phones).
     out.addEventListener("click", (e) => {
+      const b = e.target.closest("button.run");
+      if (b) { run(b.dataset.cmd); return; }
       if (!(e.target instanceof HTMLAnchorElement) && !window.getSelection().toString()) input.focus();
     });
 
@@ -363,16 +392,16 @@
       kpos = k === KONAMI[kpos] ? kpos + 1 : k === KONAMI[0] ? 1 : 0;
       if (kpos === KONAMI.length) {
         kpos = 0;
-        if (!document.documentElement.classList.contains("neon")) {
-          if (!game) { input.value = ""; cmds.neon.run(); scroll(); }
-        }
+        // Toggles, like the command: enter it again to turn neon off.
+        if (!game) { input.value = ""; cmds.neon.run(); scroll(); }
+        else neon(!document.documentElement.classList.contains("neon"));
       }
     });
 
     // --- boot -------------------------------------------------------------
     setChips(SHELL_CHIPS);
     out.replaceChildren();
-    line(span("dim", "TylerOS 1.0 (tty1) · type "), span("k", "help"), span("dim", ", or tap a command below"));
+    line(span("dim", "TylerOS 1.0 (tty1) · type "), span("k", "help"), span("dim", touch ? ", or tap a command below" : ""));
     const first = "whoami";
     if (reduce) {
       run(first);

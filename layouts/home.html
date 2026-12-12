@@ -22,7 +22,7 @@
     </div>
 
     <div class="term" role="region" aria-label="Terminal: type a command, or tap one of the buttons">
-      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>tyler@mcgeorge: ~</span></div>
+      <div class="term-bar" aria-hidden="true"><b>tty1</b><span>tyler@mcgeorge: ~</span><i class="stripes"></i></div>
       <div class="term-out" id="term-out" aria-live="polite">
         <p><span class="ps1">tyler@mcgeorge:~$</span> whoami</p>
         <p>{{ $r.name }}, {{ lower $r.headline }}. {{ $r.location }}.</p>
@@ -34,9 +34,9 @@
         <input id="term-cmd" name="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="term-hint">
       </form>
       <div class="chips" aria-label="Commands">
-        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" "zork" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
+        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
       </div>
-      <p class="term-hint" id="term-hint">Type <kbd>help</kbd>, or tap a command.</p>
+      <p class="term-hint" id="term-hint">Type <kbd>help</kbd><span class="touch-only">, or tap a command</span>.</p>
     </div>
   </div>
   <div class="grid" aria-hidden="true"></div>
