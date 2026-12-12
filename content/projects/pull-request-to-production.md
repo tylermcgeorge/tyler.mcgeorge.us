@@ -1,7 +1,7 @@
 ---
 title: From pull request to production
 date: 2026-12-12
-description: One change followed through the pipeline, with mock Terraform, DNS and Ansible, the plan a reviewer sees, and the guardrails on the apply.
+description: One change followed through the pipeline, with mock Terraform, DNS and Ansible, the plan a reviewer sees, and the two-step, labeled process for deleting anything.
 ---
 Every change to my homelab goes through the same path: a branch, a pull request that shows exactly what will happen, a review, and a pipeline that applies what was reviewed. Here is one made-up change followed end to end. The names and addresses are examples (documentation ranges), but the shape of the code and the checks are the real ones.
 
@@ -61,16 +61,53 @@ The review is about that summary: is this the right network, the right name, the
 
 ## 3. Guardrails on the apply
 
-After the merge, the runner on the core host applies the change. A few rules keep that safe:
+After the merge, the runner on the core host applies exactly the plan it just made and showed, never a fresh guess. A few rules keep that safe:
 
-- **Destroys are refused** unless the pull request explicitly allows that resource. A typo that would delete a share fails the pipeline instead.
+- **Deleting needs a second, deliberate step.** See below: it's the guardrail that matters most.
+- **Some things can never be deleted from CI.** A short list of protected resources, such as the dataset holding the Git server's own data, is refused at every stage, with or without permission. Changing that list is itself a reviewed change to the pipeline.
 - **Adopting before managing.** Something built by hand is first imported into Terraform with an import block, unchanged, and only then changed in a later pull request. The first plan must say "1 to import, 0 to change".
 - **Secrets never enter the repository** in plain text: the pipeline reads them from CI secrets, and Kubernetes secrets are encrypted with SOPS.
 - **Checks use read-only accounts.** Looking at a host or a switch never needs the credentials that change it.
 
+### Deleting something on purpose
+
+A plan that destroys something is the one kind of change the pipeline won't apply on its own. That includes a *replacement*, where a changed setting makes Terraform delete a resource and create a new one: a dataset replaced is a dataset emptied. So a destroy is reviewed twice, and every step leaves a visible trail.
+
+Say a pull request (#42 here) retires the photo app's share. This is what happens:
+
+1. **The pull request is flagged.** The plan still passes, so it can be reviewed, but the summary comment opens with a warning and lists exactly what would be destroyed. CI labels the pull request `destroy/pending`. If a later push drops the destroy, the label comes off again.
+
+   ```text
+   > ⚠️ This PR destroys or replaces resources. After the merge, the run on
+   > main refuses to apply it: then run the workflow by hand, mode apply,
+   > with allow_destroy checked. Labeled destroy/pending until that run succeeds.
+
+   terraform/storage    Plan: 0 to add, 0 to change, 1 to destroy
+     - truenas_share_nfs.photos_media
+   ```
+
+2. **The merge doesn't apply it.** The run on `main` stops with "Refusing to apply a plan that destroys resources". That is expected, and it's on purpose: merging is not enough to delete anything.
+
+3. **CI opens a tracking issue**, *Apply the destroys merged in #42 (allow_destroy)*, also labeled `destroy/pending`. It lists the resources and how to apply them. Until it's done, `main` and the real infrastructure differ, so the nightly drift check fails, and it comments on the issue each night as a reminder.
+
+4. **A person applies it by hand.** From the Actions tab: **Run workflow** on `main`, mode **apply**, with **allow_destroy** checked. That is the second review: someone has to choose, on purpose, to delete.
+
+5. **CI closes the loop.** When that run succeeds:
+   - its summary on #42 says "✅ Destroys applied with allow_destroy";
+   - #42's label changes from `destroy/pending` to `destroy/applied`;
+   - the tracking issue gets a comment linking the run, the same label change, and is closed.
+
+   If the run fails instead, both stay `destroy/pending`, and the issue gets a comment saying it's still not applied.
+
+The labels make the state searchable at a glance: anything `destroy/pending` is a deletion that was approved in review but hasn't happened yet. Most of all, nothing is ever deleted as a side effect of merging something else.
+
 ## 4. After the merge, keep checking
 
-Every night the same pipelines run again with nothing to change. If the plan isn't empty, someone changed something outside Git, and an issue is opened with the difference. Each nightly job also pings an outside watchdog, so a job that silently stops running gets noticed too.
+Every night the same pipelines run again in check-only mode: a Terraform plan and an Ansible dry run, expecting no changes. If anything would change, something was changed outside Git (or a merged destroy is still waiting), and the run fails.
+
+- **One issue per failing check, not one per night.** The first failure opens an issue, assigned to me, with a push notification. Later failures update that same issue (the latest run, how many nights in a row) instead of piling up new ones.
+- **It closes itself.** The next passing check, or an apply on `main` that brings reality back in line, comments and closes it.
+- **A watchdog watches the watcher.** Each nightly job also pings an outside heartbeat service, so a check that silently stops running gets noticed too.
 
 ## Why bother
 
