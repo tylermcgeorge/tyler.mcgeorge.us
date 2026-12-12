@@ -46,7 +46,7 @@ games:
     format: Solo sandbox, campaign-capable
     stage: Concept
     tagline: From the VHS boom to the streaming bust.
-    premise: A crunchy, forgiving solo sandbox plastered in 80s retro, where every decision ripples. Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from era to era.
+    premise: A crunchy solo sandbox plastered in 80s retro, where every decision ripples: a bad call early costs you for years, but never dooms the store. Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from era to era.
 
 systems:
   - name: 18xx CEO Solo Mode
