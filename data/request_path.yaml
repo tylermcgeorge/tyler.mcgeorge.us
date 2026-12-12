@@ -1,0 +1,14 @@
+# The homelab page's request trace ({{< request-path >}}): one request for
+# this site, hop by hop.
+- hop: Your browser
+  check: Asks DNS for tyler.mcgeorge.us and gets the edge's public address. The zone lives in Git and is pushed to the registrar by a pipeline.
+- hop: Firewall
+  check: Translates the public address to the edge proxy. The policy allows web ports in and nothing else; everything else is dropped and counted.
+- hop: Edge proxy
+  check: Terminates TLS and matches the hostname to a route. Private apps are sent through single sign-on here; this site is public, so it passes straight on to the cluster's address.
+- hop: Load-balancer address
+  check: Announced to the core switch over BGP by both Kubernetes nodes, so the switch can reach it through either. If a node goes down, its route goes with it.
+- hop: Cluster ingress
+  check: Accepts connections only from the edge proxy, so nothing on the LAN can skip TLS or sign-in, then routes by hostname to the static web service.
+- hop: nginx
+  check: One web server for every static site in the lab. It serves this site from a copy that git-sync keeps in step with the repository's built branch.

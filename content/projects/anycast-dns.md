@@ -20,6 +20,10 @@ Clients use a single service address. Four tiers can answer for it, and each tak
 | 3 | The old BIND servers | Static routes with a high administrative distance, while they're being retired |
 | 4 | A public resolver | The firewall redirects the address only when nothing inside answers |
 
+Try it: break a node below and watch the switch's route change.
+
+{{< anycast-demo >}}
+
 Each DNS node runs PowerDNS Recursor with a local authoritative secondary, plus FRR to speak BGP to the core switch. A health check queries both every two seconds: the secondary, past the recursor's cache, and the recursor's blocklist with a known-bad test name. After three failures the node withdraws its route, in about five seconds. After three successes it announces again. Short BGP timers, and no graceful restart for these peers, make a dead node's route disappear at once or within nine seconds.
 
 Zones live in Git. A pipeline pushes them to a hidden primary on the core host and to the public registrar, and the nodes follow by NOTIFY and zone transfer. Every night the pipeline compares live answers with the repository, so a change made outside Git shows up the next morning.

@@ -18,11 +18,21 @@ The design starts from one question: **what do I need in order to fix things whe
 
 The layering isn't finished, and I track the gaps openly. The core host's container data still lives on TrueNAS NFS, so storage and the core host depend on each other. Moving that data to local disk is on the roadmap.
 
+Open a layer to see what's in it, how it's managed, and why it's there.
+
+{{< layers >}}
+
 ## The network
 
 A Cisco Catalyst 3850 routes every internal VLAN in a single VRF. A Juniper SRX is the internet edge. Guest and VPN traffic is routed on the firewall rather than the switch, so it always crosses a security policy.
 
 Services that need to survive a host failure are **anycast**: several servers announce the same address to the core switch over BGP, and each withdraws it when its own health check fails. DNS works this way ([how it fails over](/projects/anycast-dns/)), and so do the Kubernetes load balancers.
+
+## Following one request
+
+Here is what happens when you load this page, hop by hop. Each hop checks one thing, so a mistake in one place doesn't open the whole path.
+
+{{< request-path >}}
 
 ## Everything is code
 
@@ -33,7 +43,7 @@ Services that need to survive a host failure are **anycast**: several servers an
 | DNS | Zones in Git, pushed to the internal primary and to the public registrar |
 | Kubernetes | Flux reconciles a separate apps repository; secrets are SOPS-encrypted |
 
-A pull request shows the Terraform plan, a dry run of each playbook and a DNS preview before anyone merges. After a merge, the core host's runner applies exactly the plan that was reviewed, with a guard that refuses any destroy unless it was explicitly allowed. Every night the same pipelines check for drift, pending updates and expiring certificates. Each check pings an outside watchdog, so a check that silently stops running is caught too.
+A pull request shows the Terraform plan, a dry run of each playbook and a DNS preview before anyone merges. After a merge, the core host's runner applies exactly the plan that was reviewed, with a guard that refuses any destroy unless it was explicitly allowed. Every night the same pipelines check for drift, pending updates and expiring certificates. Each check pings an outside watchdog, so a check that silently stops running is caught too. [From pull request to production](/projects/pull-request-to-production/) follows one change through all of this, with example code.
 
 ## An AI pair engineer, with guardrails
 

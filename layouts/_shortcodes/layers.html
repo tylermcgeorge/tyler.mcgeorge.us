@@ -1,0 +1,14 @@
+{{- /* Clickable layer stack from data/layers.yaml. Native <details>, grouped
+       by name so one opens at a time; works without JavaScript. */ -}}
+<div class="layers" role="group" aria-label="The layers, top to bottom. Open one for details.">
+  {{ range $i, $l := hugo.Data.layers }}
+  <details class="layer layer-{{ $l.id }}" name="layers"{{ if eq $i 1 }} open{{ end }}>
+    <summary><span class="lname">{{ $l.name }}</span><span class="lsum">{{ $l.summary }}</span></summary>
+    <dl>
+      <dt>What</dt><dd>{{ $l.what }}</dd>
+      <dt>Managed by</dt><dd>{{ $l.managed }}</dd>
+      <dt>Why</dt><dd>{{ $l.why }}</dd>
+    </dl>
+  </details>
+  {{ end }}
+</div>

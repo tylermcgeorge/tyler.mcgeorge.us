@@ -1,0 +1,9 @@
+{{- /* One request, hop by hop, from data/request_path.yaml. Without
+       JavaScript it is an ordered list; with it, a button traces the hops. */ -}}
+<div class="trace">
+  <ol class="hops">
+    {{ range hugo.Data.request_path }}<li><strong>{{ .hop }}</strong><span>{{ .check }}</span></li>{{ end }}
+  </ol>
+  <p class="trace-ctl"><button type="button" class="btn ghost" hidden>Trace a request</button></p>
+</div>
+{{ with resources.Get "js/trace.js" | js.Build (dict "minify" true) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}

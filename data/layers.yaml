@@ -1,0 +1,38 @@
+# The homelab page's clickable layer stack ({{< layers >}}), top to bottom.
+# Facts only; no addresses or hostnames.
+- id: edge
+  name: Edge
+  summary: Firewall, reverse proxy, sign-in
+  what: A Juniper SRX does NAT, security zones and VPN. Behind it, a reverse proxy on the core host terminates TLS with an automatically renewed wildcard certificate and puts single sign-on in front of every private app.
+  managed: The proxy's routes and middlewares are files in Git. The firewall is still configured by hand and audited from configuration snapshots; bringing it into code is on the roadmap.
+  why: One place for TLS and login means no app is ever exposed without them, whichever host it runs on.
+- id: k3s
+  name: Kubernetes
+  summary: k3s, Flux, MetalLB
+  what: A two-node k3s cluster, one node per Proxmox host. MetalLB announces load-balancer addresses to the core switch over BGP from both nodes, and democratic-csi gives each volume claim its own ZFS dataset and NFS share.
+  managed: Flux reconciles a separate apps repository. Secrets are SOPS-encrypted in Git, and failed reconciliations raise an alert.
+  why: The newest layer, added one tested capability at a time; this site is one of its first apps.
+- id: compute
+  name: Compute
+  summary: Proxmox ×2, quorum device
+  what: Two Proxmox hosts in a cluster, with a quorum device on the core host so either can fail without losing quorum. They run the DNS nodes, CI workers, virtual machines and the Kubernetes nodes.
+  managed: Terraform creates the VMs, containers and backup jobs; Ansible configures what runs inside them.
+  why: Rebuilding a guest is a pipeline run, so nothing on this layer is precious.
+- id: storage
+  name: Storage
+  summary: TrueNAS, ZFS, NFS
+  what: A TrueNAS server with SSD and hard-disk pools. NFS is served only on storage VLANs that are never routed, and datasets are snapshotted daily.
+  managed: Terraform manages datasets, NFS shares, snapshot tasks and the NFS service itself.
+  why: Separate pools give fast and bulk tiers; separate VLANs keep storage traffic off everything else.
+- id: core
+  name: Core host
+  summary: Layer 0, needs nothing else
+  what: One small server holding Git and its CI runner, the databases, single sign-on, the hidden primary DNS server, the edge proxy and alerting.
+  managed: Its services are Compose stacks in Git, and the host itself is rebuilt from a runbook and a restore script, rehearsed on a VM first.
+  why: If everything above is broken, this is what I use to fix it, so it can't depend on anything above.
+- id: network
+  name: Network
+  summary: Cisco 3850 core, BGP, VLANs
+  what: A Catalyst 3850 routes every internal VLAN in one VRF and peers over BGP with the DNS nodes and the Kubernetes load balancers. Guest and VPN traffic is routed on the firewall instead, so it always crosses a policy.
+  managed: Configured by hand today and reviewed from snapshots; it is the next big piece to bring into code.
+  why: Anycast over BGP is what lets a service survive a host failure without clients noticing.
