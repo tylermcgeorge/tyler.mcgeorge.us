@@ -17,10 +17,11 @@
     const PS1 = "tyler@mcgeorge:~$";
     const TITLE = title ? title.textContent : "";
     const SHELL_CHIPS = ["help", "whoami", "neofetch", "open resume", "projects", "contact"];
+    const RC_CHIPS = ["↑", "↓", "←", "→", "hint", "quit"];
     const GAME_CHIPS = ["look", "inventory", "north", "south", "east", "west", "up", "down", "open mailbox", "read leaflet", "take all", "save", "restore", "quit"];
     const history = [];
     let hpos = 0;
-    let game = null; // the running Zork, while there is one
+    let game = null; // the running game (Zork or rootcause), while there is one
 
     // --- storage (private browsing can refuse it) -------------------------
     const store = {
@@ -83,7 +84,7 @@
 
     // --- easter eggs ------------------------------------------------------
     // Each hidden command counts once; `eggs` keeps score in this browser.
-    const EGGS = ["xyzzy", "sudo", "rm", "vim", "exit", "fortune", "traceroute", "ssh", "neon", "zork", "scramble"];
+    const EGGS = ["xyzzy", "sudo", "rm", "vim", "exit", "fortune", "traceroute", "ssh", "neon", "zork", "scramble", "rootcause"];
     const found = new Set((store.get("eggs") || "").split(",").filter((e) => EGGS.includes(e)));
     const egg = (name) => {
       if (found.has(name)) return;
@@ -288,6 +289,10 @@
         about: "play Zork I (Infocom, 1980)",
         run() { startZork(); },
       },
+      rootcause: {
+        about: "an outage, an AI agent, and a lot of evidence",
+        run() { startRootCause(); },
+      },
       clear: { about: "clear the screen", run() { out.replaceChildren(); } },
       history: {
         about: "commands so far",
@@ -376,6 +381,18 @@
       },
     };
 
+    // --- games ---------------------------------------------------------------
+    // Each game is its own script, loaded (with its integrity hash) only when
+    // someone starts it.
+    const loadScript = (src, integrity) => new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.integrity = integrity;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("could not load the game"));
+      document.head.appendChild(s);
+    });
+
     // --- Zork ---------------------------------------------------------------
     const gameText = (text) => {
       // The game ends its output with a ">" prompt; ours is on the input line.
@@ -383,29 +400,21 @@
       for (const l of lines) line(span("game", l || " "));
       scroll();
     };
-    const endGame = (err) => {
+    const endGame = (message) => {
       game = null;
       if (title) title.textContent = TITLE;
       setPrompt(PS1);
       setChips(SHELL_CHIPS);
-      line(err ? "zork: the game stopped: " + err.message : "Back in the shell. Thanks for playing.");
+      line(message);
       scroll();
     };
+    const endZork = (err) => endGame(err ? "zork: the game stopped: " + err.message : "Back in the shell. Thanks for playing.");
     const startZork = async () => {
       line(span("dim", "Zork I by Infocom. Source released under the MIT License, 2025: "), link(d.zorkLicense, "license"));
       line(span("dim", "Type commands like "), span("k", "open mailbox"), span("dim", touch ? ", or tap them. " : ". "), span("k", "save"), span("dim", " keeps one slot in this browser. "), span("k", "quit"), span("dim", " to leave."));
       egg("zork");
       try {
-        if (!window.TermZork) {
-          await new Promise((resolve, reject) => {
-            const s = document.createElement("script");
-            s.src = d.zork;
-            s.integrity = d.zorkIntegrity;
-            s.onload = resolve;
-            s.onerror = () => reject(new Error("could not load the game"));
-            document.head.appendChild(s);
-          });
-        }
+        if (!window.TermZork) await loadScript(d.zork, d.zorkIntegrity);
         game = { input: () => {} };
         setPrompt(">");
         setChips(GAME_CHIPS);
@@ -413,18 +422,51 @@
           story: d.zorkStory,
           print: gameText,
           status: (room, score, moves) => { if (title) title.textContent = room + "  ·  score " + score + "  ·  moves " + moves; },
-          done: endGame,
+          done: endZork,
         });
       } catch (e) {
-        endGame(e);
+        endZork(e);
       }
+    };
+
+    // --- root cause (rootcause.js) -------------------------------------------
+    // The board is one element kept at the bottom of the output; what the
+    // agent finds is printed just above it.
+    const startRootCause = async () => {
+      try {
+        if (!window.TermRootCause) await loadScript(d.rootcause, d.rootcauseIntegrity);
+      } catch (e) {
+        line("rootcause: " + e.message);
+        return;
+      }
+      const board = document.createElement("pre");
+      board.className = "rc-board";
+      board.setAttribute("aria-hidden", "true");
+      out.appendChild(board);
+      setPrompt(">");
+      setChips(RC_CHIPS);
+      game = window.TermRootCause.start({
+        board,
+        width: cols(),
+        height: 9,
+        say: (text) => { out.insertBefore(line(span("game", text)), board); scroll(); },
+        status: (text) => { if (title) title.textContent = text; },
+        done: (solved) => {
+          if (solved) egg("rootcause");
+          endGame("Back in the shell.");
+        },
+      });
+      scroll();
     };
 
     // --- input --------------------------------------------------------------
     const run = (raw) => {
       const text = raw.trim();
       if (game) {
-        line(span("ps1", ">"), " " + text).classList.add("cmdline");
+        const echo = line(span("ps1", ">"), " " + text);
+        echo.classList.add("cmdline");
+        const board = out.querySelector(".rc-board:last-of-type");
+        if (game.key && board) out.insertBefore(echo, board);
         game.input(text);
         scroll();
         return;
@@ -446,6 +488,8 @@
       input.value = "";
     });
     input.addEventListener("keydown", (e) => {
+      // A game that takes keys (rootcause's arrows) gets them first.
+      if (game && game.key && game.key(e)) { e.preventDefault(); scroll(); return; }
       if (e.key === "ArrowUp" && history.length && !game) {
         e.preventDefault();
         hpos = Math.max(0, hpos - 1);

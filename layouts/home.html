@@ -10,9 +10,10 @@
 {{ $jobs := slice }}
 {{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
 {{ $zork := resources.Get "js/zork.js" | js.Build (dict "minify" true) | fingerprint }}
+{{ $rootcause := resources.Get "js/rootcause.js" | js.Build (dict "minify" true) | fingerprint }}
 {{ $hobbies := slice }}
 {{ range hugo.Data.hobbies }}{{ $h := dict "name" .name "text" .text }}{{ with .link }}{{ $h = merge $h (dict "url" (relURL .)) }}{{ end }}{{ with .linkText }}{{ $h = merge $h (dict "linkText" .) }}{{ end }}{{ $hobbies = $hobbies | append $h }}{{ end }}
-{{ $data := dict "hobbies" $hobbies "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | htmlUnescape | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) "resumeTxt" ("/resume.txt" | relURL) }}
+{{ $data := dict "hobbies" $hobbies "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "rootcause" $rootcause.RelPermalink "rootcauseIntegrity" $rootcause.Data.Integrity "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | htmlUnescape | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) "resumeTxt" ("/resume.txt" | relURL) }}
 
 <section class="hero">
   <div class="wrap hero-grid">
