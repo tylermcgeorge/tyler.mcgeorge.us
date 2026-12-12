@@ -35,6 +35,16 @@ Services that need to survive a host failure are **anycast**: several servers an
 
 A pull request shows the Terraform plan, a dry run of each playbook and a DNS preview before anyone merges. After a merge, the core host's runner applies exactly the plan that was reviewed, with a guard that refuses any destroy unless it was explicitly allowed. Every night the same pipelines check for drift, pending updates and expiring certificates. Each check pings an outside watchdog, so a check that silently stops running is caught too.
 
+## An AI pair engineer, with guardrails
+
+Much of the recent work here was done with an AI agent (Claude Code), set up the way I'd want any new engineer set up:
+
+- **Its own account.** It works under a separate Git identity, signs its commits, and proposes every change as a pull request. I review and merge; it never does.
+- **Read-only on the hosts.** It can inspect switches, firewalls, hypervisors, storage and the cluster with read-only credentials. Anything that changes a host, it hands me as commands to run.
+- **Same pipeline as me.** Its pull requests get the same plans, dry runs and checks, and nothing reaches the lab except through a reviewed merge.
+
+The result is faster work without giving up the review and audit trail that make infrastructure as code worth doing. Local models run here too: Open WebUI for chat and ComfyUI for image generation.
+
 ## Kubernetes, added carefully
 
 The k3s cluster is the newest layer, and the first apps on it were chosen to test one thing each:

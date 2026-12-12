@@ -63,6 +63,7 @@ project:
   bullets:
     - "Self-hosted infrastructure built from pull requests: **Terraform** (TrueNAS, Proxmox) and **Ansible** applied by CI, with nightly drift checks and automated dependency updates."
     - "**BGP anycast DNS** across a Cisco 3850 core and Juniper SRX edge, plus **Kubernetes** (k3s) with Flux, MetalLB over BGP, and CSI storage on TrueNAS."
+    - "Built with an **AI agent as pair engineer** under guardrails: its own signed Git identity, read-only access to hosts, and every change a reviewed pull request through the same CI."
 
 skills:
   - area: Routing
@@ -75,5 +76,7 @@ skills:
     items: Python, Bash, Terraform, Ansible, Git, CI/CD, GitOps; Docker, Kubernetes
   - area: Telecom
     items: 3GPP LTE and 5G, IMS, EPC and UPF, Diameter, SIP
+  - area: AI
+    items: Claude Code for infrastructure code and review; Microsoft 365 Copilot; agent guardrails; self-hosted models (Open WebUI, ComfyUI)
   - area: Also
     items: Java, C and C++, C#, JavaScript
