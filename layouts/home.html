@@ -6,11 +6,12 @@
 {{ $projects := slice }}
 {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $projects = $projects | append (dict "name" .File.ContentBaseName "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ $pages = $pages | append (dict "name" "projects" "title" "Projects" "url" ("/projects/" | relURL) "desc" "Write-ups of specific pieces of work.") }}
+{{ with site.GetPage "/designs" }}{{ $pages = $pages | append (dict "name" "designs" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ $jobs := slice }}
 {{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
 {{ $zork := resources.Get "js/zork.js" | js.Build (dict "minify" true) | fingerprint }}
 {{ $hobbies := slice }}
-{{ range hugo.Data.hobbies }}{{ $hobbies = $hobbies | append (dict "name" .name "text" .text) }}{{ end }}
+{{ range hugo.Data.hobbies }}{{ $h := dict "name" .name "text" .text }}{{ with .link }}{{ $h = merge $h (dict "url" (relURL .)) }}{{ end }}{{ with .linkText }}{{ $h = merge $h (dict "linkText" .) }}{{ end }}{{ $hobbies = $hobbies | append $h }}{{ end }}
 {{ $data := dict "hobbies" $hobbies "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) "resumeTxt" ("/resume.txt" | relURL) }}
 
 <section class="hero">
@@ -59,7 +60,7 @@
   <div class="wrap">
     <h2 id="offclock">Off the clock</h2>
     <dl class="hobbies">
-      {{ range hugo.Data.hobbies }}<div><dt>{{ .name }}</dt><dd>{{ .text }}</dd></div>{{ end }}
+      {{ range hugo.Data.hobbies }}{{ $h := . }}<div><dt>{{ .name }}</dt><dd>{{ .text }}{{ with .link }} <a href="{{ relURL . }}">{{ $h.linkText }}</a>{{ end }}</dd></div>{{ end }}
     </dl>
   </div>
 </section>

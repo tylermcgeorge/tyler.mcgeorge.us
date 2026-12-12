@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ $d := hugo.Data.designs }}
+<article class="wrap prose designs">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="kicker">{{ . }}</p>{{ end }}
+  {{ .Content }}
+
+  <h2>Games</h2>
+  {{ range $d.games }}{{ partial "design.html" . }}{{ end }}
+
+  <h2>Systems</h2>
+  <p>Not a game of its own: a design for playing other games.</p>
+  {{ range $d.systems }}{{ partial "design.html" . }}{{ end }}
+</article>
+{{ end }}

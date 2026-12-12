@@ -1,0 +1,54 @@
+# Board game designs: the /designs/ page and the terminal's ls/open.
+# Premises are Tyler's own words or ones he approved. Stage uses the studio
+# stages (Concept, Systems design, Prototype, Solo self-test, Group playtest,
+# Blind playtest, Pitch ready). credit is Markdown. No target publishers here: that's pitch
+# strategy, not public.
+games:
+  - name: "WRAITH: Hard Science Stealth Warfare"
+    format: Solo campaign
+    stage: Prototype
+    premise: A hard-science campaign of stealth raiding in a colonised solar system, where hiding means managing your own heat. In the Engineering Edition your ship is a hex-grid hull of modules with honest physical inputs and outputs, so every tactic is one you engineered, not a combo the rules list.
+    credit: Heavily inspired by, and dedicated to, Gregory M. Smith's *The Hunters*.
+
+  - name: "18KS: The One-Hundredth Meridian"
+    format: 18xx, multiplayer and solo
+    stage: Prototype
+    premise: Kansas from 1860 to 1890, where railroads made and killed towns. A non-player Union Pacific races everyone to the 100th meridian and its result reshapes the map, and developing a town means choosing between a bond and a depot.
+
+  - name: NE Kansas 18xx
+    format: 18xx, 1–3 players, solo-first
+    stage: Concept
+    premise: The 1860s race to be Kansas's Missouri River gateway, where you get rich as an insider building the railroads, not by running them. Stock is bought in installments, so the pressure is cash timing; solo, you race eastern capital for the consolidation buyout.
+
+  - name: 18xx in New Zealand
+    format: 18xx, solo-first
+    stage: Concept
+    premise: New Zealand's 1860s provincial gauge war. You run a doomed province's railway on voter approval instead of share price, pushing debt-fuelled growth as far as you dare before a bad harvest, a lost election or the spreading national network brings you down ahead of the colony's buyout.
+
+  - name: "18RoW: What Hath God Wrought"
+    format: 18xx, multiplayer
+    stage: Systems design
+    premise: An 18xx that keeps going after the railroads. Telegraph wires strung along rail corridors become copper, then the fiber feeding 5G, each technology making the last obsolete the way new trains do. A 4G boom follows, then a 5G stumble that sinks anyone who didn't reinvest in time.
+
+  - name: Smuggler's Ring
+    format: 3–5 players, 30–45 minutes
+    stage: Systems design
+    premise: A bluffing game where every player is both a smuggler and the crooked inspector of one sector of a ring. You run goods through rivals' checkpoints while deciding whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
+
+  - name: "Rubbish! Bin Day in Far-Tolsturm"
+    format: 3–4 players, big box
+    stage: Systems design
+    premise: Rival rubbish collectors in a comic-fantasy walled city. Each day opens with a real-time scramble at the morning desk sorting bribes, summonses and paperwork, then you pack awkwardly shaped rubbish into grid carts and decide which laws are worth breaking.
+    credit: Heavily inspired by Terry Pratchett's Discworld. Far-Tolsturm is definitely not Ankh-Morpork; the city badges say so, at least when you look straight at them.
+
+  - name: Forever Video
+    format: Solo, campaign-capable
+    stage: Concept
+    tagline: From the VHS boom to the streaming bust.
+    premise: Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from one era to the next.
+
+systems:
+  - name: 18xx CEO Solo Mode
+    format: Universal solo system
+    stage: Concept
+    premise: Turns your existing 2-player 18xx games into solo games. You play the CEO of a holding company, answering to a board of directors and to outside investors with distinct personalities. One universal deck plus a one-page adapter per title replaces the hand-built bot that usually has to plan routes.

@@ -119,6 +119,14 @@ kbd{font:inherit;color:var(--yellow)}
 .list{list-style:none;padding:0}.list li{padding:14px 0;border-bottom:1px solid var(--line)}
 .list a{font-weight:800;font-size:18px;text-decoration:none}
 .list span{display:block;color:var(--mute);font-size:15px}
+/* Game designs: one entry per design, format and stage above the premise. */
+.design{padding:16px 0 10px;border-bottom:1px solid var(--line)}
+.design h3{margin:0 0 .15em;color:#fff}
+.design p{margin:0 0 .6em}
+.design .design-meta{color:var(--blue);font-size:14px;margin-bottom:.5em}
+.design .stage{color:var(--yellow)}
+.design .tagline{color:var(--silver);font-style:italic}
+.design .credit{color:var(--mute);font-size:14px}
 
 /* Resume. */
 .resume{padding-block:clamp(28px,4vw,56px);max-width:940px}

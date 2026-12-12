@@ -277,7 +277,11 @@
       hobbies: {
         about: "off the clock",
         run() {
-          for (const h of d.hobbies) { line(span("k", h.name)); line(span("dim", "  " + h.text)); }
+          for (const h of d.hobbies) {
+            line(span("k", h.name));
+            const p = line(span("dim", "  " + h.text));
+            if (h.url) p.append(" ", link(h.url, h.linkText || h.url));
+          }
         },
       },
       zork: {

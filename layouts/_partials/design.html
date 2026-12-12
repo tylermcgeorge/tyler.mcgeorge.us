@@ -1,0 +1,8 @@
+{{- /* One design on /designs/: name, format and stage, an optional tagline, the premise, an optional credit. */ -}}
+<section class="design" id="{{ .name | anchorize }}">
+  <h3>{{ .name }}</h3>
+  <p class="design-meta">{{ .format }} · <span class="stage">{{ .stage }}</span></p>
+  {{ with .tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+  <p>{{ .premise }}</p>
+  {{ with .credit }}<p class="credit">{{ . | markdownify }}</p>{{ end }}
+</section>
