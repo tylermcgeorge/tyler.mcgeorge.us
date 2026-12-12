@@ -31,9 +31,10 @@ games:
     premise: An 18xx that keeps going after the railroads. Telegraph wires strung along rail corridors become copper, then the fiber feeding 5G, each technology making the last obsolete the way new trains do. A 4G boom follows, then a 5G stumble that sinks anyone who didn't reinvest in time.
 
   - name: Smuggler's Ring
-    format: 3–5 players, 30–45 minutes
+    format: Bluffing pick-up-and-deliver, 3–5 players, 30–45 minutes
     stage: Systems design
-    premise: A bluffing game where every player is both a smuggler and the crooked inspector of one sector of a ring. You run goods through rivals' checkpoints while deciding whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
+    premise: Every player is both a smuggler and the crooked inspector of one sector of a ring. You run goods through rivals' checkpoints while deciding whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
+    credit: Inspired by Sérgio Halaban and André Zatz's *Sheriff of Nottingham*, taken onto a map.
 
   - name: "Rubbish! Bin Day in Far-Tolsturm"
     format: 3–4 players, big box
