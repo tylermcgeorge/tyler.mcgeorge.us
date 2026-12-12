@@ -302,7 +302,17 @@
       echo: { hidden: true, run(args) { line(args.join(" ")); } },
       date: { hidden: true, run() { line(new Date().toString()); } },
       pwd: { hidden: true, run() { line("/home/tyler"); } },
-      cd: { hidden: true, run(args) { if (args[0]) cmds.open.run(args); } },
+      cd: {
+        hidden: true,
+        run(args) {
+          const a = args[0];
+          // Home, up, root or back: there's only ~ here, so stay put, like a shell.
+          if (!a || /^(~\/?|\.{1,2}\/?|\/|-|\/home\/tyler\/?)$/.test(a)) return;
+          if (isTxt(a)) line("cd: " + a + ": Not a directory");
+          else if (find(a)) cmds.open.run([a]);
+          else line("cd: " + a + ": No such file or directory");
+        },
+      },
       cat: { hidden: true, run(args) { show("cat", args); } },
       less: { hidden: true, run(args) { show("less", args); } },
       more: { hidden: true, run(args) { show("more", args); } },
