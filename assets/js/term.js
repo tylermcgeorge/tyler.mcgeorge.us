@@ -246,7 +246,7 @@
         run() {
           const on = !document.documentElement.classList.contains("neon");
           neon(on);
-          line(on ? "NEON MODE: ON. Welcome to 1986." : "Neon mode off. Back to the present.");
+          line(on ? "NEON MODE: ON. Welcome to 1986. (Same again, or neon, to turn it off.)" : "Neon mode off. Back to the present.");
           egg("neon");
         },
       },
@@ -363,9 +363,9 @@
       kpos = k === KONAMI[kpos] ? kpos + 1 : k === KONAMI[0] ? 1 : 0;
       if (kpos === KONAMI.length) {
         kpos = 0;
-        if (!document.documentElement.classList.contains("neon")) {
-          if (!game) { input.value = ""; cmds.neon.run(); scroll(); }
-        }
+        // Toggles, like the command: enter it again to turn neon off.
+        if (!game) { input.value = ""; cmds.neon.run(); scroll(); }
+        else neon(!document.documentElement.classList.contains("neon"));
       }
     });
 
