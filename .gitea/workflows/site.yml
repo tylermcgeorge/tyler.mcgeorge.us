@@ -47,8 +47,17 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          remote="https://ci:${TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          # Two merges close together build in parallel, and the older build
+          # can finish last. Publish only if this commit is still main's head,
+          # so an older build never overwrites a newer one.
+          head=$(git ls-remote "$remote" refs/heads/main | cut -f1)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "main has moved on to ${head::7}; not publishing ${GITHUB_SHA::7}"
+            exit 0
+          fi
           cd public
           git init -q -b site
           git -c user.name="Site CI" -c user.email="ci@noreply.mcgeorge.us" add -A
           git -c user.name="Site CI" -c user.email="ci@noreply.mcgeorge.us" commit -q -m "Build of ${GITHUB_SHA::7}"
-          git push -q -f "https://ci:${TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git" site
+          git push -q -f "$remote" site
