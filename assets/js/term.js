@@ -49,6 +49,16 @@
       return a;
     };
     const scroll = () => { out.scrollTop = out.scrollHeight; };
+    // How many characters fit on one line of the terminal right now.
+    const cols = () => {
+      const probe = span("", "0".repeat(10));
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+      out.appendChild(probe);
+      const ch = probe.getBoundingClientRect().width / 10 || 8;
+      probe.remove();
+      const cs = getComputedStyle(out);
+      return Math.floor((out.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / ch);
+    };
     const setChips = (list) => {
       chips.replaceChildren(...list.map((c) => {
         const b = document.createElement("button");
@@ -173,17 +183,23 @@
           const info = [
             ["", "tyler@mcgeorge"],
             ["", "--------------"],
-            ["role", "network engineer, team lead"],
+            ["role", "network team lead"],
             ["core", "Cisco 3850 · Juniper SRX"],
             ["compute", "Proxmox ×2 · k3s"],
             ["storage", "TrueNAS, ZFS"],
             ["dns", "BGP anycast, 4 tiers"],
             ["config", "git, every bit of it"],
-            ["likes", "orange, fixed-width fonts"],
+            ["likes", "orange, monospace"],
           ];
+          // Art and info side by side only when the terminal is wide enough
+          // for both; otherwise (phones) the info alone. Lines never wrap.
+          const width = Math.max(...art.map((a) => a.length)) + 1;
+          const need = width + Math.max(...info.map(([k, v]) => 9 + v.length));
+          const showArt = cols() >= need;
           for (let i = 0; i < Math.max(art.length, info.length); i++) {
             const [k, v] = info[i] || ["", ""];
-            line(span("art", (art[i] || "").padEnd(20)), k ? span("k", k + ": ") : "", v);
+            if (!showArt && !k && !v) continue;
+            line(showArt ? span("art", (art[i] || "").padEnd(width)) : "", k ? span("k", (k + ":").padEnd(9)) : "", v).classList.add("nowrap");
           }
           const sw = line();
           for (const c of ["c1", "c2", "c3", "c4", "c5", "c6"]) sw.appendChild(span("sw " + c, "███"));

@@ -35,7 +35,7 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
 /* Home: hello on the left, the terminal on the right, a horizon grid below. */
 .hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,64px) clamp(56px,8vw,110px);
   background:radial-gradient(ellipse 70% 60% at 75% 110%,rgba(255,90,31,.28),transparent 70%),var(--bg)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .hello{color:var(--blue);margin:0 0 .4em}.hello::before{content:"> ";color:var(--line)}
 .hero h1{color:#fff;text-shadow:0 0 18px rgba(255,90,31,.55)}
 .kicker{color:var(--mute);margin:0 0 1.2em}
@@ -62,6 +62,7 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
 .term-out p{margin:0 0 .2em;white-space:pre-wrap;overflow-wrap:anywhere}
 .term-out pre{margin:0;font:inherit}
 .term-out .cmdline{margin-top:.5em}
+.term-out p.nowrap{white-space:pre;overflow-wrap:normal}
 .ps1{color:var(--orange-ink)}
 .k{color:var(--yellow)}.dim{color:var(--mute)}.art{color:var(--orange-ink);white-space:pre}
 .sw{letter-spacing:0}.c1{color:var(--orange)}.c2{color:var(--yellow)}.c3{color:var(--blue)}.c4{color:var(--pink)}.c5{color:var(--silver)}.c6{color:var(--line)}
