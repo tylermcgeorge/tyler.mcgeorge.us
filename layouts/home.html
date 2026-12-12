@@ -34,7 +34,7 @@
         <input id="term-cmd" name="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="term-hint">
       </form>
       <div class="chips" aria-label="Commands">
-        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" "zork" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
+        {{ range slice "help" "whoami" "neofetch" "open resume" "projects" "contact" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end }}
       </div>
       <p class="term-hint" id="term-hint">Type <kbd>help</kbd>, or tap a command.</p>
     </div>

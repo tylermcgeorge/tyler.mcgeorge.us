@@ -80,6 +80,8 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
 .term-hint{display:none;margin:0;padding:0 14px 12px;font-size:13px;color:var(--mute)}
 .js .term-hint{display:block}
 kbd{font:inherit;color:var(--yellow)}
+.term-out .run{font:inherit;color:var(--yellow);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.term-out .run:hover{color:var(--orange-ink)}
 
 /* Cards. */
 .band{padding-block:clamp(28px,4vw,56px);background:var(--bg)}

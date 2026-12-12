@@ -14,7 +14,7 @@
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const PS1 = "tyler@mcgeorge:~$";
     const TITLE = title ? title.textContent : "";
-    const SHELL_CHIPS = ["help", "whoami", "neofetch", "open resume", "projects", "contact", "zork"];
+    const SHELL_CHIPS = ["help", "whoami", "neofetch", "open resume", "projects", "contact"];
     const GAME_CHIPS = ["look", "inventory", "north", "south", "east", "west", "up", "down", "open mailbox", "read leaflet", "take all", "save", "restore", "quit"];
     const history = [];
     let hpos = 0;
@@ -47,6 +47,15 @@
       a.href = href;
       a.textContent = text;
       return a;
+    };
+    // A command name in the output that runs when tapped (help's list).
+    const runLink = (name, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "run";
+      b.dataset.cmd = name;
+      b.textContent = label || name;
+      return b;
     };
     const scroll = () => { out.scrollTop = out.scrollHeight; };
     // How many characters fit on one line of the terminal right now.
@@ -112,7 +121,7 @@
         about: "list commands",
         run() {
           for (const [name, c] of Object.entries(cmds)) {
-            if (!c.hidden) line(span("k", name.padEnd(10)), c.about);
+            if (!c.hidden) line(runLink(name), " ".repeat(Math.max(1, 10 - name.length)), c.about);
           }
           line(span("dim", "Tab completes, ↑ and ↓ walk the history."));
           line(span("dim", "Not every command is listed. "), span("k", "eggs"), span("dim", " keeps score."));
@@ -368,6 +377,8 @@
     // A click in the output focuses the prompt (not on load: that would open
     // the keyboard on phones).
     out.addEventListener("click", (e) => {
+      const b = e.target.closest("button.run");
+      if (b) { run(b.dataset.cmd); return; }
       if (!(e.target instanceof HTMLAnchorElement) && !window.getSelection().toString()) input.focus();
     });
 
