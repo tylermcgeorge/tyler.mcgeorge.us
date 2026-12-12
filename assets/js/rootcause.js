@@ -4,7 +4,7 @@
 // read it. One of them is the root cause. Everything is drawn with
 // textContent and createElement, never innerHTML.
 
-const AGENT = "◆";
+const AGENT = "@"; // in the site font, and the classic roguelike hero
 const GLYPHS = "!$%&*+=?~^:;<>[]{}()/|0123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
 
 // What the agent finds. It is good at this: the jokes are about the
