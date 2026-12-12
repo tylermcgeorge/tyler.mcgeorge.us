@@ -5,7 +5,7 @@
 #let mark = rgb("#c40d52")
 
 #set document(title: r.name + " — Resume", author: r.name)
-#set page(paper: "us-letter", margin: (x: 0.7in, y: 0.6in))
+#set page(paper: "us-letter", margin: (x: 0.7in, y: 0.5in))
 #set text(font: "Libertinus Serif", size: 10.5pt)
 #set par(leading: 0.55em, spacing: 0.7em)
 #set list(indent: 0.6em, body-indent: 0.5em, spacing: 0.45em)
