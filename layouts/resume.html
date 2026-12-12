@@ -1,12 +1,54 @@
 {{ define "main" }}
 {{ $r := hugo.Data.resume }}
+{{/* The same resume as plain text at /resume.txt, for pasting into an AI
+     assistant or anything else that wants words without layout. Built as a
+     string (never rendered as HTML, so nothing is escaped). */}}
+{{ $t := printf "%s\n%s · %s\n%s\n" $r.name $r.headline $r.location $r.email }}
+{{ range $r.links }}{{ $t = printf "%s%s: %s\n" $t .label .url }}{{ end }}
+{{ $t = printf "%s\nSUMMARY\n%s\n\nEXPERIENCE\n" $t $r.summary }}
+{{ range $r.experience }}
+  {{ $t = printf "%s\n%s, %s (%s)\n%s\n" $t .role .company .dates .team }}
+  {{ range .bullets }}{{ $t = printf "%s- %s\n" $t (replace . "**" "") }}{{ end }}
+{{ end }}
+{{ $t = printf "%s\nPROJECT\n%s (%s)\n" $t $r.project.name $r.project.url }}
+{{ range $r.project.bullets }}{{ $t = printf "%s- %s\n" $t (replace . "**" "") }}{{ end }}
+{{ $t = printf "%s\nSKILLS\n" $t }}
+{{ range $r.skills }}{{ $t = printf "%s%s: %s\n" $t .area .items }}{{ end }}
+{{ $t = printf "%s\nThis is the plain-text version of %s and the PDF at %s.\n" $t .Permalink ("/resume/tyler-mcgeorge-resume.pdf" | absURL) }}
+{{ $txt := resources.FromString "resume.txt" $t }}
+
+{{/* Structured data (schema.org ProfilePage + Person): the same facts in a
+     form search engines and AI tools read without guessing. */}}
+{{ $job := index $r.experience 0 }}
+{{ $topics := slice }}
+{{ range $r.skills }}{{ range split (replace .items "; " ", ") ", " }}{{ $topics = $topics | append . }}{{ end }}{{ end }}
+{{ $links := slice }}
+{{ range $r.links }}{{ if not (strings.HasPrefix site.BaseURL .url) }}{{ $links = $links | append .url }}{{ end }}{{ end }}
+{{ $place := split $r.location ", " }}
+{{ $person := dict
+  "@type" "Person"
+  "name" $r.name
+  "jobTitle" $job.role
+  "worksFor" (dict "@type" "Organization" "name" $job.company)
+  "description" $r.summary
+  "email" (printf "mailto:%s" $r.email)
+  "url" site.BaseURL
+  "sameAs" $links
+  "address" (dict "@type" "PostalAddress" "addressLocality" (index $place 0) "addressRegion" (index $place 1) "addressCountry" "US")
+  "knowsAbout" $topics
+}}
+{{ $ld := dict "@context" "https://schema.org" "@type" "ProfilePage" "url" .Permalink "mainEntity" $person }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 <article class="wrap resume">
   <header class="resume-head">
     <div>
       <h1>{{ $r.name }}</h1>
       <p class="kicker">{{ $r.headline }} · {{ $r.location }}</p>
     </div>
-    <a class="btn" href="{{ "/resume/tyler-mcgeorge-resume.pdf" | relURL }}">Download PDF</a>
+    <div class="resume-actions">
+      <a class="btn" href="{{ "/resume/tyler-mcgeorge-resume.pdf" | relURL }}">Download PDF</a>
+      <a class="btn ghost" href="{{ $txt.RelPermalink }}" type="text/plain">Plain text</a>
+    </div>
   </header>
   <p class="lede">{{ $r.summary }}</p>
 

@@ -118,6 +118,7 @@ kbd{font:inherit;color:var(--yellow)}
 .resume{padding-block:clamp(28px,4vw,56px);max-width:940px}
 .resume-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;padding-bottom:16px;border-bottom:4px solid;border-image:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink),var(--blue)) 1}
 .resume h1{color:#fff}
+.resume-actions{display:flex;flex-wrap:wrap;gap:14px}
 .resume .lede{margin-top:1.2em}
 .job{margin-bottom:1.6em}
 .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
