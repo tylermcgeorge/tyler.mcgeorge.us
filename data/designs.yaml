@@ -31,9 +31,10 @@ games:
     premise: An 18xx that keeps going after the railroads. Telegraph wires strung along rail corridors become copper, then the fiber feeding 5G, each technology making the last obsolete the way new trains do. A 4G boom follows, then a 5G stumble that sinks anyone who didn't reinvest in time.
 
   - name: Smuggler's Ring
-    format: 3–5 players, 30–45 minutes
+    format: Bluffing pick-up-and-deliver, 3–5 players, 30–45 minutes
     stage: Systems design
-    premise: A bluffing game where every player is both a smuggler and the crooked inspector of one sector of a ring. You run goods through rivals' checkpoints while deciding whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
+    premise: Every player is both a smuggler and the crooked inspector of one sector of a ring-shaped map. You can never sail through your own sector, so every run goes through a rival's checkpoint while you decide whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
+    credit: "Inspired by Sérgio Halaban and André Zatz's *Sheriff of Nottingham*: what if everyone were the inspector, all the time?"
 
   - name: "Rubbish! Bin Day in Far-Tolsturm"
     format: 3–4 players, big box
@@ -42,10 +43,10 @@ games:
     credit: Heavily inspired by Terry Pratchett's Discworld. Far-Tolsturm is definitely not Ankh-Morpork; the city badges say so, at least when you look straight at them.
 
   - name: Forever Video
-    format: Solo, campaign-capable
+    format: Solo sandbox, campaign-capable
     stage: Concept
     tagline: From the VHS boom to the streaming bust.
-    premise: Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from one era to the next.
+    premise: "A crunchy solo sandbox plastered in 80s retro, where every decision ripples: a bad call early costs you for years, but never dooms the store. Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from era to era."
 
 systems:
   - name: 18xx CEO Solo Mode
