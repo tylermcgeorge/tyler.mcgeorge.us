@@ -2,3 +2,6 @@
 /resources/_gen/
 /static/resume/*.pdf
 .hugo_build.lock
+
+# Local Claude Code settings: holds the claude-agent identity (keys, config paths)
+.claude/settings.local.json
