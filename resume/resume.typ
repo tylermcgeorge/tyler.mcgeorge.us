@@ -11,7 +11,7 @@
 #set list(indent: 0.6em, body-indent: 0.5em, spacing: 0.45em)
 #show link: set text(fill: accent)
 
-// Bullets are Markdown with **bold**; Typst's bold is *bold*.
+// Bullets are plain, but **bold** would still map to Typst's *bold*.
 #let md(s) = eval(s.replace("**", "*"), mode: "markup")
 
 #let section(title) = {
@@ -67,3 +67,9 @@
   row-gutter: 0.55em,
   ..r.skills.map(s => (text(weight: "bold", s.area), s.items)).flatten(),
 )
+
+// The resume is one page. If an edit pushes it onto a second, fail the build
+// (CI) rather than ship a page with a stray line on it.
+#context if counter(page).final().first() > 1 {
+  panic("the resume runs onto a second page: trim data/resume.yaml")
+}
