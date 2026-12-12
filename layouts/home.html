@@ -11,7 +11,7 @@
 {{ $zork := resources.Get "js/zork.js" | js.Build (dict "minify" true) | fingerprint }}
 {{ $hobbies := slice }}
 {{ range hugo.Data.hobbies }}{{ $hobbies = $hobbies | append (dict "name" .name "text" .text) }}{{ end }}
-{{ $data := dict "hobbies" $hobbies "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) }}
+{{ $data := dict "hobbies" $hobbies "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) "resumeTxt" ("/resume.txt" | relURL) }}
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -29,7 +29,7 @@
         <p><span class="ps1">tyler@mcgeorge:~$</span> whoami</p>
         <p>{{ $r.name }}, {{ lower $r.headline }}. {{ $r.location }}.</p>
         <p><span class="ps1">tyler@mcgeorge:~$</span> ls</p>
-        <p>{{ range $pages }}<a href="{{ .url }}">{{ .name }}/</a>  {{ end }}</p>
+        <p>{{ range $pages }}<a href="{{ .url }}">{{ .name }}/</a>  {{ end }}<a href="{{ "/resume.txt" | relURL }}">resume.txt</a></p>
       </div>
       <form class="term-in" id="term-form" autocomplete="off">
         <label for="term-cmd"><span class="ps1">tyler@mcgeorge:~$</span><span class="sr"> command</span></label>

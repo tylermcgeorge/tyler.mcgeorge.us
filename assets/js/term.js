@@ -149,6 +149,32 @@
       return targets().find((t) => t.name.toLowerCase() === n);
     };
 
+    // The one file in ~: the plain-text resume, fetched and printed line by
+    // line (textContent only). cat, less and more all print it, then scroll
+    // back to its first line so it reads from the top.
+    const TXT = "resume.txt";
+    const isTxt = (name) => (name || "").replace(/^(~|\.)?\/?/, "").toLowerCase() === TXT;
+    const show = (cmd, args) => {
+      if (!isTxt(args[0])) {
+        if (find(args[0])) cmds.open.run(args);
+        else if (!args[0]) line(cmd + ": missing file name. Try ", span("k", cmd + " " + TXT), ".");
+        else line(cmd + ": " + args[0] + ": No such file or directory");
+        return;
+      }
+      fetch(d.resumeTxt)
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then((text) => {
+          let first = null;
+          for (const l of text.replace(/\s+$/, "").split("\n")) {
+            const p = line(l || " ");
+            first = first || p;
+          }
+          if (cmd === "less") line(span("dim", "(END)"));
+          out.scrollTop += first.getBoundingClientRect().top - out.getBoundingClientRect().top - 8;
+        })
+        .catch(() => { line(cmd + ": " + TXT + ": could not read it just now. It's at ", link(d.resumeTxt, d.resumeTxt), "."); scroll(); });
+    };
+
     const cmds = {
       help: {
         about: "list commands",
@@ -176,6 +202,7 @@
         run() {
           const p = line();
           for (const t of d.pages) { p.appendChild(link(t.url, t.name + "/")); p.appendChild(document.createTextNode("  ")); }
+          p.appendChild(link(d.resumeTxt, TXT));
         },
       },
       open: {
@@ -275,8 +302,20 @@
       echo: { hidden: true, run(args) { line(args.join(" ")); } },
       date: { hidden: true, run() { line(new Date().toString()); } },
       pwd: { hidden: true, run() { line("/home/tyler"); } },
-      cd: { hidden: true, run(args) { if (args[0]) cmds.open.run(args); } },
-      cat: { hidden: true, run(args) { if (find(args[0])) cmds.open.run(args); else line("cat: " + (args[0] || "") + ": No such file"); } },
+      cd: {
+        hidden: true,
+        run(args) {
+          const a = args[0];
+          // Home, up, root or back: there's only ~ here, so stay put, like a shell.
+          if (!a || /^(~\/?|\.{1,2}\/?|\/|-|\/home\/tyler\/?)$/.test(a)) return;
+          if (isTxt(a)) line("cd: " + a + ": Not a directory");
+          else if (find(a)) cmds.open.run([a]);
+          else line("cd: " + a + ": No such file or directory");
+        },
+      },
+      cat: { hidden: true, run(args) { show("cat", args); } },
+      less: { hidden: true, run(args) { show("less", args); } },
+      more: { hidden: true, run(args) { show("more", args); } },
       xyzzy: { hidden: true, run() { line("A hollow voice says: \"Wrong cave. Try ", span("k", "zork"), ".\""); egg("xyzzy"); } },
       sudo: { hidden: true, run() { line("tyler is not in the sudoers file. This incident will be reported."); egg("sudo"); } },
       rm: { hidden: true, run() { line("rm: nice try. Every change here goes through a pull request."); egg("rm"); } },
@@ -413,7 +452,7 @@
         input.value = history[hpos] || "";
       } else if (e.key === "Tab" && input.value && !game) {
         const words = input.value.split(/\s+/);
-        const pool = words.length > 1 ? targets().map((t) => t.name) : Object.keys(cmds).filter((k) => !cmds[k].hidden);
+        const pool = words.length > 1 ? [...targets().map((t) => t.name), TXT] : Object.keys(cmds).filter((k) => !cmds[k].hidden);
         const hits = pool.filter((w) => w.startsWith(words[words.length - 1].toLowerCase()));
         if (hits.length === 1) {
           e.preventDefault();
