@@ -9,7 +9,9 @@
 {{ $jobs := slice }}
 {{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
 {{ $zork := resources.Get "js/zork.js" | js.Build (dict "minify" true) | fingerprint }}
-{{ $data := dict "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) }}
+{{ $hobbies := slice }}
+{{ range hugo.Data.hobbies }}{{ $hobbies = $hobbies | append (dict "name" .name "text" .text) }}{{ end }}
+{{ $data := dict "hobbies" $hobbies "zork" $zork.RelPermalink "zorkIntegrity" $zork.Data.Integrity "zorkStory" ("/games/zork1.z3" | relURL) "zorkLicense" ("/games/zork1-LICENSE.txt" | relURL) "name" $r.name "headline" $r.headline "location" $r.location "email" $r.email "links" $r.links "summary" $r.summary "about" (.Plain | strings.TrimSpace) "pages" $pages "projects" $projects "jobs" $jobs "pdf" ("/resume/tyler-mcgeorge-resume.pdf" | relURL) }}
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -50,6 +52,15 @@
     {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}
     <a class="card" href="{{ .RelPermalink }}"><span class="path">~/projects/{{ .File.ContentBaseName }}</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
+  </div>
+</section>
+
+<section class="band offclock" aria-labelledby="offclock">
+  <div class="wrap">
+    <h2 id="offclock">Off the clock</h2>
+    <dl class="hobbies">
+      {{ range hugo.Data.hobbies }}<div><dt>{{ .name }}</dt><dd>{{ .text }}</dd></div>{{ end }}
+    </dl>
   </div>
 </section>
 

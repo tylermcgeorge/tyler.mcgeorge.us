@@ -1,0 +1,19 @@
+# Off the clock: the home page's section and the terminal's `hobbies`.
+- name: Board games
+  cmd: boardgames
+  text: Complex hobby board games, the kind with a long rules teach and a lot of decisions.
+- name: Game design
+  cmd: design
+  text: A dozen or so unpublished board game designs, each somewhere between a sketch and a playtest.
+- name: Twisty puzzles
+  cmd: puzzles
+  text: Modern twisty puzzles, from big cubes like the 5×5 and 7×7 to non-cubes like the Megaminx.
+- name: Making things
+  cmd: making
+  text: 3D printing and woodworking.
+- name: The homelab
+  cmd: homelab
+  text: Compute, network and storage at home, run like production. This site is served from it.
+- name: Programming
+  cmd: code
+  text: Once a hobby; with infrastructure, network and configuration as code, now mostly a career skill.

@@ -83,7 +83,7 @@
 
     // --- easter eggs ------------------------------------------------------
     // Each hidden command counts once; `eggs` keeps score in this browser.
-    const EGGS = ["xyzzy", "sudo", "rm", "vim", "exit", "fortune", "traceroute", "ssh", "neon", "zork"];
+    const EGGS = ["xyzzy", "sudo", "rm", "vim", "exit", "fortune", "traceroute", "ssh", "neon", "zork", "scramble"];
     const found = new Set((store.get("eggs") || "").split(",").filter((e) => EGGS.includes(e)));
     const egg = (name) => {
       if (found.has(name)) return;
@@ -110,6 +110,37 @@
       "Rule one of the change window: have a rollback. Rule two: test it.",
       "Layer 8 issue detected. Please reboot the user.",
     ];
+
+    // --- twisty-puzzle scrambles (random moves, WCA-style notation) ----------
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const cubeScramble = (size) => {
+      const faces = ["U", "D", "L", "R", "F", "B"];
+      const axis = { U: 0, D: 0, L: 1, R: 1, F: 2, B: 2 };
+      const widths = size >= 7 ? ["", "w", "3w"] : size >= 4 ? ["", "w"] : [""];
+      const length = { 2: 9, 3: 20, 4: 40, 5: 60, 6: 80, 7: 100 }[size] || 20;
+      const moves = [];
+      let last = null, prev = null;
+      while (moves.length < length) {
+        const f = pick(faces);
+        // Not the same face twice, nor a third turn on one axis (U D U).
+        if (f === last || (last && prev && axis[f] === axis[last] && axis[last] === axis[prev])) continue;
+        const w = pick(widths);
+        moves.push((w === "3w" ? "3" + f + "w" : f + w) + pick(["", "'", "2"]));
+        prev = last;
+        last = f;
+      }
+      return moves;
+    };
+    const megaminxScramble = () => {
+      const lines = [];
+      for (let i = 0; i < 7; i++) {
+        const m = [];
+        for (let j = 0; j < 10; j++) m.push((j % 2 ? "D" : "R") + pick(["++", "--"]));
+        m.push(pick(["U", "U'"]));
+        lines.push(m.join(" "));
+      }
+      return lines;
+    };
 
     // --- commands ---------------------------------------------------------
     const targets = () => [...d.pages, ...d.projects];
@@ -216,6 +247,12 @@
           for (const c of ["c1", "c2", "c3", "c4", "c5", "c6"]) sw.appendChild(span("sw " + c, "███"));
         },
       },
+      hobbies: {
+        about: "off the clock",
+        run() {
+          for (const h of d.hobbies) { line(span("k", h.name)); line(span("dim", "  " + h.text)); }
+        },
+      },
       zork: {
         about: "play Zork I (Infocom, 1980)",
         run() { startZork(); },
@@ -232,7 +269,7 @@
         run() {
           line("easter eggs found: ", span("k", found.size + "/" + EGGS.length));
           if (found.size === EGGS.length) line("All of them. You'd make a good network engineer: you poked at everything.");
-          else line(span("dim", "Try the things you'd try on a real shell. And maybe an old cheat code."));
+          else line(span("dim", "Try the things you'd try on a real shell, an old cheat code, and something for cubers."));
         },
       },
       echo: { hidden: true, run(args) { line(args.join(" ")); } },
@@ -265,6 +302,23 @@
           line("traceroute to " + (args[0] || "tyler.mcgeorge.us") + ", 30 hops max");
           hops.forEach((h, i) => line(String(i + 1).padStart(2) + "  " + h.padEnd(22) + (1.2 + i * 2.7).toFixed(1) + " ms"));
           egg("traceroute");
+        },
+      },
+      scramble: {
+        hidden: true,
+        run(args) {
+          const want = (args[0] || "3x3").toLowerCase();
+          if (/^mega/.test(want)) {
+            line(span("k", "Megaminx"), span("dim", " scramble:"));
+            for (const l of megaminxScramble()) line(l);
+          } else {
+            const size = parseInt(want, 10);
+            if (!(size >= 2 && size <= 7)) { line("scramble: try 3x3, 5x5, 7x7 or megaminx"); return; }
+            line(span("k", size + "×" + size), span("dim", " scramble:"));
+            line(cubeScramble(size).join(" "));
+          }
+          line(span("dim", "Good luck."));
+          egg("scramble");
         },
       },
       ping: { hidden: true, run(args) { line("PING " + (args[0] || "tyler") + ": 64 bytes, time=0.042 ms. It's up."); } },
