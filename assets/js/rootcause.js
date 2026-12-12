@@ -193,7 +193,7 @@ window.TermRootCause = {
     };
 
     draw();
-    say("An outage. You are the agent " + AGENT + ", and everything else on screen is evidence. Bump into things to examine them; one of them is the root cause.");
+    say("An outage. You are the AI agent " + AGENT + ", and everything else on screen is evidence. Bump into things to examine them; one of them is the root cause.");
     say("Arrow keys or up, down, left, right to move. hint, help, quit.");
     return { input, key };
   },
