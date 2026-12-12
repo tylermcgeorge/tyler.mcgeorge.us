@@ -1,0 +1,18 @@
+{{- /* A simulation of anycast failover (assets/js/anycast-demo.js). Mock
+       names and documentation addresses only. Needs JavaScript; without it,
+       the explanation above stands on its own. */ -}}
+<figure class="anycast" data-anycast hidden>
+  <div class="ac-top">
+    <div class="ac-client"><strong>client</strong><span>asks 192.0.2.53</span></div>
+    <div class="ac-switch"><strong>core switch</strong><span class="ac-rib" aria-live="polite"></span></div>
+  </div>
+  <div class="ac-nodes"></div>
+  <div class="ac-ctl">
+    <button type="button" class="btn ghost" data-act="run">Pause</button>
+    <button type="button" class="btn ghost" data-act="step">One tick</button>
+    <button type="button" class="btn ghost" data-act="reset">Reset</button>
+  </div>
+  <ol class="ac-log" aria-live="polite" aria-label="Query log"></ol>
+  <figcaption>A simulation with made-up names and a documentation address, using the real timings: a health check every 2 seconds, withdraw after 3 failures, return after 3 successes. Break a node and watch its route go, and the few queries that time out before it does.</figcaption>
+</figure>
+{{ with resources.Get "js/anycast-demo.js" | js.Build (dict "minify" true) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
