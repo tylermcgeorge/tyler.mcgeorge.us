@@ -330,6 +330,14 @@
       rm: { hidden: true, run() { line("rm: nice try. Every change here goes through a pull request."); egg("rm"); } },
       exit: { hidden: true, run() { line("There is no exit. Try ", span("k", "open resume"), "."); egg("exit"); } },
       vim: { hidden: true, run() { line("You are now in vim. Just kidding: no ", span("k", ":q!"), " needed here."); egg("vim"); } },
+      robotfindskitten: {
+        hidden: true,
+        run() {
+          line("robotfindskitten: the original zen simulation, by Leonard Richardson, 1997. GPL, and still going: ",
+            link("https://codeberg.org/robotfindskitten/robotfindskitten", "codeberg.org/robotfindskitten"), ".");
+          line(span("dim", "Here, an AI agent is looking for something else. Try "), span("k", "rootcause"), span("dim", "."));
+        },
+      },
       emacs: { hidden: true, run() { line("emacs: a fine operating system, lacking only a good editor. Try ", span("k", "vim"), "."); } },
       fortune: {
         hidden: true,
