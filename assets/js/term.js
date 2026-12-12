@@ -447,6 +447,8 @@
         line("rootcause: " + e.message);
         return;
       }
+      line(span("dim", "After "), link("https://codeberg.org/robotfindskitten/robotfindskitten", "robotfindskitten"),
+        span("dim", " (Leonard Richardson, 1997), the original zen simulation."));
       const board = document.createElement("pre");
       board.className = "rc-board";
       board.setAttribute("aria-hidden", "true");
