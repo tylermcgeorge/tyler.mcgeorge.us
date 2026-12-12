@@ -188,27 +188,32 @@ window.TermRootCause = {
       if (t === "quit" || t === "q" || t === "exit") { over = true; say("You hand the incident to a human, with your notes."); done(false); return; }
       if (t === "hint") { say(nearest()); return; }
       if (t === "help" || t === "?") {
-        say("Move with the arrow keys, or type up, down, left, right (also w a s d, or h j k l). Bump into things to examine them. hint points at the nearest unexamined evidence. quit leaves.");
+        say("Move with the arrow keys, w a s d, or h j k l. Bump into things to examine them. n points at the nearest unexamined evidence, ? shows this help, q or Escape leaves.");
         return;
       }
       const m = MOVES[t];
       if (m) move(m[0], m[1]);
-      else say("The agent waits for a direction: up, down, left, right, hint or quit.");
+      else say("The agent waits for a direction. ? for help.");
     };
 
-    // Arrow keys move; Escape quits. Returns true when it used the key.
+    // While the game runs it takes the keyboard, so nothing types into the
+    // prompt: arrows, w a s d or h j k l move, n hints, ? helps, q or Escape
+    // quits. Other typing is swallowed. Keys with Ctrl, Alt or Cmd, and Tab,
+    // go to the browser. Returns true when it used the key.
     const key = (e) => {
-      if (over) return false;
-      if (e.key === "Escape") { input("quit"); return true; }
-      const dir = KEYS[e.key];
-      if (!dir) return false;
-      input(dir);
-      return true;
+      if (over || e.ctrlKey || e.metaKey || e.altKey) return false;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (k === "Escape" || k === "q") { input("quit"); return true; }
+      if (k === "?") { input("help"); return true; }
+      if (k === "n") { input("hint"); return true; }
+      const dir = KEYS[k] || ("wasdhjkl".includes(k) && k.length === 1 ? k : null);
+      if (dir) { input(dir); return true; }
+      return k.length === 1 || k === "Enter" || k === "Backspace";
     };
 
     draw();
     say("An outage. You are the AI agent " + AGENT + ", and everything else on screen is evidence. Bump into things to examine them; one of them is the root cause.");
-    say("Arrow keys or up, down, left, right to move. hint, help, quit.");
+    say("Move with the arrow keys, w a s d, or h j k l. n for a hint, ? for help, q to leave.");
     return { input, key };
   },
 };
