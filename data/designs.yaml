@@ -43,10 +43,10 @@ games:
     credit: Heavily inspired by Terry Pratchett's Discworld. Far-Tolsturm is definitely not Ankh-Morpork; the city badges say so, at least when you look straight at them.
 
   - name: Forever Video
-    format: Solo, campaign-capable
+    format: Solo sandbox, campaign-capable
     stage: Concept
     tagline: From the VHS boom to the streaming bust.
-    premise: Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from one era to the next.
+    premise: A crunchy, forgiving solo sandbox plastered in 80s retro, where every decision ripples. Run an independent video rental store, betting your cash, shelf space and staff time on what the town will rent this weekend. Each film is a stack of Studio, Star and Genre cards that loses a card as it ages, while the economy and studio collapses change the cost of running the store from era to era.
 
 systems:
   - name: 18xx CEO Solo Mode
