@@ -35,8 +35,8 @@ experience:
       - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained the entire network implementation team on it. The pilot earned the team autonomy to provision on its own, and other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
       - "Network lead for the first customer deployments of Azure Local. Brought high-availability testing and failure-scenario planning to the deployment process, and trained the engineers who supported later deployments."
       - "Helped launch new services: provisioned and supported FortiGate virtual firewalls in Azure, supported the launch of ADAPT MDR (managed detection and response), and was a major contributor to an OpenVPN remote-access service."
-      - "One of the few individual contributors at the company's AI workshop: submitted 8 of more than 220 ideas, 4 of which ranked in the top 20."
-      - "Lead and mentor the implementation team, and work with Architecture, Engineering, Product and the PMO to improve products and processes."
+      - "One of few individual contributors at the company AI workshop; 4 of my 8 ideas ranked in the top 20 of 220+."
+      - "Lead and mentor the implementation team; work with Architecture, Engineering, Product and the PMO on products and processes."
 
   - company: TierPoint
     role: Network Engineer III
