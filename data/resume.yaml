@@ -4,7 +4,7 @@
 # Skills are plain text, so C# is fine there. The PDF must fit one page:
 # resume.typ fails the build if it doesn't.
 name: Tyler McGeorge
-headline: Network Engineering Team Lead · Network and Security Architecture
+headline: Network Engineering Team Lead · Network and Infrastructure Architecture
 location: Overland Park, KS
 email: tyler@mcgeorge.us
 links:
@@ -17,8 +17,8 @@ links:
 
 summary: >-
   Network engineering leader with 14 years across carrier, cloud and
-  enterprise networks, including time as a security architect for
-  Sprint's wireless core. At TierPoint I lead the customer network
+  enterprise networks, from Sprint's LTE and 5G wireless core to data
+  center, cloud and automation work at TierPoint. There I lead the customer network
   implementation team and led the GitOps provisioning pilot that other groups
   are now adopting. I'm looking for a network or infrastructure architecture
   role that sets technical direction across teams.
@@ -31,7 +31,7 @@ experience:
     bullets:
       - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained the entire network implementation team on it. The pilot earned the team autonomy to provision on its own, and other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
       - "Network lead for the first customer deployments of Azure Local. Brought high-availability testing and failure-scenario planning to the deployment process, and trained the engineers who supported later deployments."
-      - "Helped launch security services: provisioned and supported FortiGate virtual firewalls in Azure, supported the launch of ADAPT MDR (managed detection and response), and was a major contributor to an OpenVPN remote-access service."
+      - "Helped launch new services: provisioned and supported FortiGate virtual firewalls in Azure, supported the launch of ADAPT MDR (managed detection and response), and was a major contributor to an OpenVPN remote-access service."
       - "Lead and mentor the implementation team, and work with Architecture, Engineering, Product and the PMO to improve products and processes."
 
   - company: TierPoint
@@ -66,10 +66,10 @@ project:
 skills:
   - area: Networking
     items: BGP, MP-BGP, OSPF, IS-IS, MPLS and VPLS, VRF, VXLAN, spine-leaf; Cisco, Juniper
-  - area: Security
-    items: Palo Alto, FortiGate, Juniper SRX; segmentation, IPsec and SSL VPN, PKI and TLS; F5, CyberArk, Vault
   - area: Cloud
     items: Azure, Azure Local, Megaport; Terraform, Ansible, GitOps, CI/CD, Docker, Kubernetes
+  - area: Security
+    items: Palo Alto, FortiGate, Juniper SRX; segmentation, IPsec and SSL VPN, PKI and TLS; F5, CyberArk, Vault
   - area: Code
     items: Python and Bash; also Java, C and C++, C#, JavaScript
   - area: Telecom
