@@ -77,6 +77,6 @@ skills:
   - area: Telecom
     items: 3GPP LTE and 5G, IMS, EPC and UPF, Diameter, SIP
   - area: AI
-    items: Claude Code and Copilot for code, configuration and review; agent guardrails; self-hosted models (Open WebUI, ComfyUI)
+    items: Claude Code for infrastructure code and review; Microsoft 365 Copilot; agent guardrails; self-hosted models (Open WebUI, ComfyUI)
   - area: Also
     items: Java, C and C++, C#, JavaScript
