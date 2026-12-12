@@ -1,6 +1,7 @@
 ---
 title: A homelab built from pull requests
 description: Layered infrastructure where every change is a reviewed pull request, from a core switch running BGP to a Kubernetes cluster managed by Flux.
+brief: "I run my home infrastructure the way I'd want a company's run. Every change is code, reviewed in a pull request and applied by a pipeline, so nothing depends on someone remembering how it was built. The design starts from one question, what do I need to fix things when everything is broken, and an AI agent works on it under the same guardrails as a person: its own identity, read-only access to hosts, and a human review of every change."
 ---
 My homelab runs the services my household uses every day: Git hosting, single sign-on, DNS, file storage, home automation, and a growing set of web apps. I run it the way I'd want a production network run. Every change is written as code, reviewed in a pull request, and applied by a pipeline.
 

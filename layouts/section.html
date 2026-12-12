@@ -2,6 +2,7 @@
 <article class="wrap prose">
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="kicker">{{ . }}</p>{{ end }}
+  {{ partial "brief.html" . }}
   {{ .Content }}
   {{ with .RegularPages.ByDate.Reverse }}
   <ul class="list">

@@ -2,6 +2,7 @@
 title: From pull request to production
 date: 2026-12-12
 description: One change followed through the pipeline, with mock Terraform, DNS and Ansible, the plan a reviewer sees, and the two-step, labeled process for deleting anything.
+brief: "How a change reaches production without surprises. The reviewer sees exactly what will happen before it happens, the pipeline applies only what was reviewed, and deleting anything takes a deliberate second step. It's the pattern behind GitOps provisioning at any scale: changes are fast because they're visible, and safe because nothing happens that wasn't reviewed."
 ---
 Every change to my homelab goes through the same path: a branch, a pull request that shows exactly what will happen, a review, and a pipeline that applies what was reviewed. Here is one made-up change followed end to end. The names and addresses are examples (documentation ranges), but the shape of the code and the checks are the real ones.
 

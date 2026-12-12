@@ -1,0 +1,6 @@
+{{- with .Params.brief }}
+<aside class="brief" aria-labelledby="brief-h">
+  <h2 id="brief-h">In brief</h2>
+  {{ . | markdownify }}
+</aside>
+{{- end }}
