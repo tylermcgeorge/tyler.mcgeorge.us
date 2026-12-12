@@ -17,3 +17,6 @@
 - name: Programming
   cmd: code
   text: Once a hobby; with infrastructure, network and configuration as code, now mostly a career skill.
+- name: AI, locally
+  cmd: ai
+  text: Running models on my own hardware, Open WebUI for chat and ComfyUI for images, and pairing with Claude on this lab.
