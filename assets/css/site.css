@@ -155,8 +155,7 @@ kbd{font:inherit;color:var(--yellow)}
 .term-out .game{color:var(--silver)}
 /* rootcause: the board, and the agent in orange. */
 .term-out .rc-board{margin:.5em 0;line-height:1.25;color:var(--mute);white-space:pre;overflow-x:auto}
-/* ◆ comes from a fallback font with its own width: hold it to one cell. */
-.rc-agent{display:inline-block;width:1ch;text-align:center;color:var(--orange-ink);font-weight:800}
+.rc-agent{color:var(--orange-ink);font-weight:800}
 .egg{color:var(--pink);font-weight:600}
 
 /* Neon mode (an easter egg): scanlines, glow, and the grid starts moving. */
