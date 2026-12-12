@@ -82,6 +82,12 @@ nav a:hover,nav a[aria-current]{color:var(--yellow)}
 kbd{font:inherit;color:var(--yellow)}
 .term-out .run{font:inherit;color:var(--yellow);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .term-out .run:hover{color:var(--orange-ink)}
+/* The 404 page: a short terminal, the missing path in yellow, a blinking cursor. */
+.term-out.short{height:auto;padding-bottom:12px}
+.nf-path{color:var(--yellow)}
+.cursor{color:var(--orange-ink);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 
 /* Cards. */
 .band{padding-block:clamp(28px,4vw,56px);background:var(--bg)}
