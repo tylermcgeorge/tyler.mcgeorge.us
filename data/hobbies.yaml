@@ -1,10 +1,13 @@
 # Off the clock: the home page's section and the terminal's `hobbies`.
+# link and linkText are optional: a link after the text.
 - name: Board games
   cmd: boardgames
   text: Heavy economic games above all, 18xx, Splotter Spellen, Vital Lacerda and Reiner Knizia. Mostly solo these days, but happiest at a table, from a long game to something light with friends.
 - name: Game design
   cmd: design
-  text: A dozen or so unpublished board game designs, each somewhere between a sketch and a playtest.
+  text: Eight unpublished board games and a solo system for 18xx, each built on a premise I haven't seen done before.
+  link: /designs/
+  linkText: See the designs.
 - name: Twisty puzzles
   cmd: puzzles
   text: Modern twisty puzzles, from big cubes like the 5×5 and 7×7 to non-cubes like the Megaminx.
