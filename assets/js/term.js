@@ -12,6 +12,8 @@
   if (out && form && input && dataEl && chips) {
     const d = JSON.parse(dataEl.textContent);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Touch screens get the button row; mouse-and-keyboard ones don't (CSS).
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const PS1 = "tyler@mcgeorge:~$";
     const TITLE = title ? title.textContent : "";
     const SHELL_CHIPS = ["help", "whoami", "neofetch", "open resume", "projects", "contact"];
@@ -294,7 +296,7 @@
     };
     const startZork = async () => {
       line(span("dim", "Zork I by Infocom. Source released under the MIT License, 2025: "), link(d.zorkLicense, "license"));
-      line(span("dim", "Type commands like "), span("k", "open mailbox"), span("dim", ", or tap them. "), span("k", "save"), span("dim", " keeps one slot in this browser. "), span("k", "quit"), span("dim", " to leave."));
+      line(span("dim", "Type commands like "), span("k", "open mailbox"), span("dim", touch ? ", or tap them. " : ". "), span("k", "save"), span("dim", " keeps one slot in this browser. "), span("k", "quit"), span("dim", " to leave."));
       egg("zork");
       try {
         if (!window.TermZork) {
@@ -399,7 +401,7 @@
     // --- boot -------------------------------------------------------------
     setChips(SHELL_CHIPS);
     out.replaceChildren();
-    line(span("dim", "TylerOS 1.0 (tty1) · type "), span("k", "help"), span("dim", ", or tap a command below"));
+    line(span("dim", "TylerOS 1.0 (tty1) · type "), span("k", "help"), span("dim", touch ? ", or tap a command below" : ""));
     const first = "whoami";
     if (reduce) {
       run(first);

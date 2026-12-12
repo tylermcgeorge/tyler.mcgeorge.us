@@ -149,3 +149,6 @@ kbd{font:inherit;color:var(--yellow)}
 .neon .grid{animation:grid-run 1.2s linear infinite}
 @keyframes grid-run{from{background-position:0 0,0 0,0 0}to{background-position:0 0,0 0,0 22px}}
 @media(prefers-reduced-motion:reduce){.neon .grid{animation:none}}
+
+/* The button row is for touch screens; with a mouse and keyboard, typing is the point. */
+@media(hover:hover) and (pointer:fine){.js .chips,.touch-only{display:none}}
