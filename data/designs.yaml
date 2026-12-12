@@ -33,8 +33,8 @@ games:
   - name: Smuggler's Ring
     format: Bluffing pick-up-and-deliver, 3–5 players, 30–45 minutes
     stage: Systems design
-    premise: Every player is both a smuggler and the crooked inspector of one sector of a ring. You run goods through rivals' checkpoints while deciding whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
-    credit: Inspired by Sérgio Halaban and André Zatz's *Sheriff of Nottingham*, taken onto a map.
+    premise: Every player is both a smuggler and the crooked inspector of one sector of a ring-shaped map. You can never sail through your own sector, so every run goes through a rival's checkpoint while you decide whether to wave theirs through or search them, and honest captains have reasons to hide their cargo too.
+    credit: "Inspired by Sérgio Halaban and André Zatz's *Sheriff of Nottingham*: what if everyone were the inspector, all the time?"
 
   - name: "Rubbish! Bin Day in Far-Tolsturm"
     format: 3–4 players, big box
