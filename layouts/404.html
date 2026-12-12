@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- /* Served by nginx for any missing path (error_page 404 /404.html), so the
+     address bar still shows what was asked for. Works without JavaScript; with
+     it, the terminal names the path, set with textContent only. */ -}}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <p class="hello">404</p>
+      <h1>Nothing here</h1>
+      <p class="kicker">That page doesn't exist, or it moved.</p>
+      <div class="lede">
+        <p>If you were guessing addresses to hunt for easter eggs: good instinct, wrong place. They're in the terminal on the home page. Start with <kbd>help</kbd>.</p>
+      </div>
+      <p class="cta"><a class="btn" href="{{ "/" | relURL }}">Home</a><a class="btn ghost" href="{{ "/resume/" | relURL }}">Resume</a></p>
+    </div>
+
+    <div class="term" role="region" aria-label="Terminal: the page was not found">
+      <div class="term-bar" aria-hidden="true"><b>tty1</b><span>tyler@mcgeorge: ~</span><i class="stripes"></i></div>
+      <div class="term-out short">
+        <p><span class="ps1">tyler@mcgeorge:~$</span> cd <span class="nf-path">that-page</span></p>
+        <p>bash: cd: <span class="nf-path">that-page</span>: No such file or directory</p>
+        <p><span class="ps1">tyler@mcgeorge:~$</span> ls</p>
+        <p><a href="{{ "/resume/" | relURL }}">resume/</a>  <a href="{{ "/homelab/" | relURL }}">homelab/</a>  <a href="{{ "/projects/" | relURL }}">projects/</a></p>
+        <p><span class="ps1">tyler@mcgeorge:~$</span> <span class="cursor" aria-hidden="true">_</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="grid" aria-hidden="true"></div>
+</section>
+<script>
+(() => {
+  let p = location.pathname;
+  try { p = decodeURIComponent(p); } catch (e) {}
+  if (p.length > 60) p = p.slice(0, 57) + "...";
+  for (const el of document.querySelectorAll(".nf-path")) el.textContent = p;
+})();
+</script>
+{{ end }}
