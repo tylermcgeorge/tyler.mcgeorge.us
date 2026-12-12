@@ -1,9 +1,16 @@
 {{- /* One request, hop by hop, from data/request_path.yaml. Without
-       JavaScript it is an ordered list; with it, a button traces the hops. */ -}}
+       JavaScript it is an ordered list with every hop's check showing; with
+       it, the reader steps through it (trace.js): each hop's check appears as
+       they reach it. */ -}}
 <div class="trace">
   <ol class="hops">
     {{ range hugo.Data.request_path }}<li><strong>{{ .hop }}</strong><span>{{ .check }}</span></li>{{ end }}
   </ol>
-  <p class="trace-ctl"><button type="button" class="btn ghost" hidden>Trace a request</button></p>
+  <div class="trace-ctl" hidden>
+    <button type="button" class="btn trace-start">Trace a request</button>
+    <button type="button" class="btn ghost trace-back" hidden>← Back</button>
+    <button type="button" class="btn trace-next" hidden>Next hop →</button>
+    <p class="trace-status" role="status"></p>
+  </div>
 </div>
 {{ with resources.Get "js/trace.js" | js.Build (dict "minify" true) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}

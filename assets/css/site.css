@@ -6,6 +6,8 @@
   --orange:#ff5a1f;--orange-ink:#ff7a45;--yellow:#ffd23f;--blue:#3fb6ff;--pink:#ff3d9a;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
+/* hidden means hidden, even on elements whose class sets a display. */
+[hidden]{display:none!important}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--mono);overflow-x:clip}
 a{color:var(--orange-ink);text-underline-offset:3px}
@@ -205,7 +207,12 @@ kbd{font:inherit;color:var(--yellow)}
 .hops li.done{border-left-color:var(--orange)}
 .hops li.here::before{border-color:var(--yellow);color:var(--yellow);box-shadow:0 0 12px var(--yellow)}
 .hops li.here strong{color:var(--yellow)}
-.trace-ctl{margin:0}
+/* Hops not reached yet show only their name; the check appears on arrival. */
+.hops li.ahead strong{color:var(--mute)}
+.hops li.ahead span{display:none}
+.trace-ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.trace-ctl button:disabled{opacity:.45;cursor:default;transform:none}
+.trace-status{margin:0;color:var(--yellow);flex-basis:100%}
 
 /* Anycast simulation. */
 .anycast{margin:1.6em 0;background:#0f1215;border:1px solid var(--line);border-top:3px solid var(--blue);padding:16px;font-size:14px}
