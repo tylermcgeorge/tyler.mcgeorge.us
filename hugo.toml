@@ -5,7 +5,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Tyler McGeorge, network engineer: resume, a GitOps homelab, and write-ups on network design and automation."
+  description = "Tyler McGeorge, network engineering leader: resume, a GitOps homelab, and writing on network architecture, automation and AI in operations."
 
 [menus]
   [[menus.main]]
@@ -20,6 +20,10 @@ disableKinds = ["taxonomy", "term"]
     name = "Projects"
     pageRef = "/projects"
     weight = 30
+  [[menus.main]]
+    name = "Writing"
+    pageRef = "/writing"
+    weight = 40
 
 [outputs]
   home = ["HTML"]

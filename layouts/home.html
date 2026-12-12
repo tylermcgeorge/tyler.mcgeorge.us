@@ -6,6 +6,7 @@
 {{ $projects := slice }}
 {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $projects = $projects | append (dict "name" .File.ContentBaseName "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ $pages = $pages | append (dict "name" "projects" "title" "Projects" "url" ("/projects/" | relURL) "desc" "Write-ups of specific pieces of work.") }}
+{{ with site.GetPage "/writing" }}{{ $pages = $pages | append (dict "name" "writing" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ with site.GetPage "/designs" }}{{ $pages = $pages | append (dict "name" "designs" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ $jobs := slice }}
 {{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
@@ -48,6 +49,9 @@
 
 <section class="band">
   <div class="wrap cards">
+    {{ range (site.GetPage "/writing").RegularPages.ByDate.Reverse }}
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/writing/{{ .File.ContentBaseName }}</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    {{ end }}
     {{ with site.GetPage "/homelab" }}
     <a class="card" href="{{ .RelPermalink }}"><span class="path">~/homelab</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
