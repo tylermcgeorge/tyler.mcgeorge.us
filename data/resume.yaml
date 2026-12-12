@@ -17,14 +17,15 @@ links:
 
 summary: >-
   Network engineering leader with 14 years across carrier, cloud and
-  enterprise networks, from Sprint's LTE and 5G wireless core to data
-  center, cloud and automation work at TierPoint. Time as a security
-  architect taught me to design security controls into the architecture
-  rather than leave them to a separate team. At TierPoint I lead the
-  customer network implementation team and led the GitOps provisioning
-  pilot that other groups are now adopting. I'm working toward architecture
-  and technical leadership, including how AI fits into running
-  infrastructure and services.
+  enterprise networks, from Sprint's LTE and 5G wireless core to TierPoint,
+  where I lead the team that builds the networks behind clients' bespoke
+  managed environments. I led the pilot that brought GitOps provisioning to
+  my organization, now spreading to other teams, and our first Azure Local
+  deployments as customers looked beyond VMware. A background in security
+  architecture means I design controls into the architecture instead of
+  leaving them to another team. I'm working toward architecture and
+  technical leadership, including how AI fits into running infrastructure
+  and services.
 
 experience:
   - company: TierPoint
@@ -32,9 +33,9 @@ experience:
     team: Customer Network Implementation
     dates: Apr 2022 – present
     bullets:
-      - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained the entire network implementation team on it. The pilot earned the team autonomy to provision on its own, and other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
-      - "Network lead for the first customer deployments of Azure Local. Brought high-availability testing and failure-scenario planning to the deployment process, and trained the engineers who supported later deployments."
-      - "Helped launch new services: provisioned and supported FortiGate virtual firewalls in Azure, supported the launch of ADAPT MDR (managed detection and response), and was a major contributor to an OpenVPN remote-access service."
+      - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained all six of my team's network engineers on it. Its success moved that provisioning work from the public cloud team to mine, and other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
+      - "Network lead for TierPoint's first Azure Local deployments, positioned as an alternative to VMware after Broadcom upended the virtualization market: five bespoke production environments and a proof of concept. Brought the high-availability testing and failure-scenario planning the process lacked, and trained the engineers who followed."
+      - "Helped launch new services: FortiGate virtual firewalls in Azure, the ADAPT MDR managed detection and response service, and an OpenVPN remote-access service as a major contributor."
       - "One of few individual contributors at the company AI workshop; 4 of my 8 ideas ranked in the top 20 of 220+."
       - "Lead and mentor the implementation team; work with Architecture, Engineering, Product and the PMO on products and processes."
 
