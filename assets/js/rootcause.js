@@ -100,6 +100,8 @@ window.TermRootCause = {
     let [ax, ay] = free();
     let moves = 0;
     let examined = 0;
+    let tokens = 0; // an estimate: each piece of evidence read is one tool call
+    const started = Date.now();
     let over = false;
 
     const draw = () => {
@@ -125,6 +127,15 @@ window.TermRootCause = {
         if (y < H - 1) board.append("\n");
       });
       status("incident open  ·  evidence examined " + examined + "  ·  moves " + moves);
+    };
+
+    // Real time spent playing, in words.
+    const elapsed = () => {
+      const t = Math.max(1, Math.round((Date.now() - started) / 1000));
+      const m = Math.floor(t / 60);
+      const sec = t % 60;
+      const part = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+      return m ? part(m, "minute") + (sec ? " " + part(sec, "second") : "") : part(sec, "second");
     };
 
     const nearest = () => {
@@ -155,12 +166,15 @@ window.TermRootCause = {
       if (!it || (it.seen && !it.cause)) { ax = nx; ay = ny; draw(); return; }
       it.seen = true;
       examined++;
+      tokens += 1200 + Math.floor(Math.random() * 600);
       if (it.cause) {
         over = true;
         draw();
         say("Root cause: " + cause + ".");
         say("You write up the evidence, open a pull request with the fix, and wait for a human to review it.");
-        say("Incident resolved in " + moves + " moves, with " + examined + " pieces of evidence examined.");
+        tokens += 2500; // the write-up and the pull request
+        say("Incident resolved in " + elapsed() + ": " + examined + " tool call" + (examined === 1 ? "" : "s") +
+          ", about " + (Math.round(tokens / 1000) * 1000).toLocaleString("en-US") + " tokens, " + moves + " moves.");
         done(true);
         return;
       }
