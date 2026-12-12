@@ -15,6 +15,9 @@
 {{ $t = printf "%s\nSKILLS\n" $t }}
 {{ range $r.skills }}{{ $t = printf "%s%s: %s\n" $t .area .items }}{{ end }}
 {{ $t = printf "%s\nThis is the plain-text version of %s and the PDF at %s.\n" $t .Permalink ("/resume/tyler-mcgeorge-resume.pdf" | absURL) }}
+{{/* ASCII only: nginx serves .txt without a charset, so browsers would
+     misread UTF-8 (a middle dot shows as "Â·"). */}}
+{{ range slice (slice " · " " | ") (slice "·" "-") (slice "–" "-") (slice "—" "-") (slice "’" "'") (slice "‘" "'") (slice "“" "\"") (slice "”" "\"") }}{{ $t = replace $t (index . 0) (index . 1) }}{{ end }}
 {{ $txt := resources.FromString "resume.txt" $t }}
 
 {{/* Structured data (schema.org ProfilePage + Person): the same facts in a
