@@ -1,5 +1,7 @@
 # tyler.mcgeorge.us
 
+**Live at [tyler.mcgeorge.us](https://tyler.mcgeorge.us)** · [Resume](https://tyler.mcgeorge.us/resume/) ([PDF](https://tyler.mcgeorge.us/resume/tyler-mcgeorge-resume.pdf)) · [Homelab](https://tyler.mcgeorge.us/homelab/)
+
 My personal site: resume, a write-up of my homelab, and project write-ups. Built with [Hugo](https://gohugo.io/); the resume PDF is built with [Typst](https://typst.app/) from the same data.
 
 - `data/resume.yaml`: the resume, the single source for `/resume/` and the PDF.
