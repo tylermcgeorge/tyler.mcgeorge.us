@@ -17,13 +17,14 @@ links:
 
 summary: >-
   Network engineering leader with 14 years across carrier, cloud and
-  enterprise networks. At TierPoint I lead the team that builds the
-  networks behind clients' bespoke managed environments. I led the GitOps provisioning pilot now spreading
-  across teams, and our first Azure Local deployments as customers looked
-  beyond VMware. As a former security architect, I design controls into the
-  architecture rather than leave them to another team. I'm working toward
-  architecture and technical leadership, including how AI fits into running
-  infrastructure.
+  enterprise networks. At TierPoint I lead the team that designs and builds
+  the networks behind clients' bespoke managed environments, connecting
+  data centers and public clouds. I led the GitOps provisioning pilot now
+  spreading across teams, and was network lead on our first Azure Local
+  deployments. As a former security architect, I design controls into the
+  architecture rather than leave them to another team. I treat
+  infrastructure as reviewed code, test how it fails before anyone depends
+  on it, and bring AI into operations under the same guardrails.
 
 experience:
   - company: TierPoint
@@ -32,7 +33,7 @@ experience:
     dates: Apr 2022 – present
     bullets:
       - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained all six of my team's engineers on it. Its success moved that work from the public cloud team to mine; other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
-      - "Network lead for TierPoint's first Azure Local deployments, a VMware alternative after Broadcom upended the market: five bespoke production environments and a proof of concept. Brought the HA testing and failure-scenario planning the process lacked, and trained the engineers who followed."
+      - "Network lead for TierPoint's first Azure Local deployments, a hybrid option for customers reassessing their VMware platform: five bespoke production environments and a proof of concept. Brought the HA testing and failure-scenario planning the process lacked, and trained the engineers who followed."
       - "Helped launch new services: FortiGate virtual firewalls in Azure, the ADAPT MDR managed detection and response service, and an OpenVPN remote-access service as a major contributor."
       - "One of few individual contributors at the company AI workshop; 4 of my 8 ideas ranked in the top 20 of 220+."
       - "Lead and mentor the implementation team; work with Architecture, Engineering, Product and the PMO on products and processes."
