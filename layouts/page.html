@@ -4,5 +4,6 @@
   {{ with .Description }}<p class="kicker">{{ . }}</p>{{ end }}
   {{ partial "brief.html" . }}
   {{ .Content }}
+  {{ with .CurrentSection.Params.madeWith }}<p class="made-with">{{ . | markdownify }}</p>{{ end }}
 </article>
 {{ end }}
