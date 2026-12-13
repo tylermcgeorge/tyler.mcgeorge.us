@@ -4,11 +4,13 @@ date: 2026-12-13
 description: Why IPv6 stalled, why Kubernetes is heading the same way, and who should own the layer that hides them both.
 brief: "Powerful technology stalls when people have to work with it in its raw form. The internet's newer addressing system lost two decades because workarounds got good enough first, and the most popular platform for running applications is heading the same way under its configuration files. The fix for both is the same: people say what they want, and tooling produces the detail. Own that thin layer of intent, rent the heavy machinery beneath it, and keep people who understand the layer below for the day it breaks."
 ---
-For most of my career, IPv6 has been nearby. It's the internet's newer addressing system, designed because the original one, IPv4, was running out of addresses. Every few years it was going to be the year, and every few years the networks I worked on found another way to need it a little less. The protocol is well designed. The problem was never the protocol.
+For most of my career, IPv6 has been nearby. It's the internet's newer addressing system, designed because the original one, IPv4, was running out of addresses. The difference is easy to see. An IPv4 address looks like `192.0.2.10`; an IPv6 address looks like `2001:db8:4a2f:91c0:5e1:7ff:fe21:3b7`. Every few years it was going to be the year, and every few years the networks I worked on found another way to need it a little less. The protocol is well designed. The problem was never the protocol.
 
 This essay is about IPv6, and about Kubernetes, and really about neither. Both are powerful, well-designed technologies that ask people to work with them in their raw form, and both show the same pattern that I think governs most technology adoption: the real world demands nuance and detail, and a technology only lands when someone packages that nuance so people can work in terms of what they want, not how the machinery gets it.
 
 ## Why IPv6 stalled
+
+The short version: the old system got good-enough workarounds before the new one got easy. The longer version matters, because it explains a mindset that's still holding IPv6 back.
 
 IPv6 was burdensome for long enough that everything else learned to live without it. NAT, which lets many devices share one public address, stretched IPv4 much further than anyone planned. Reverse proxies, front doors that forward traffic to the services behind them, put a handful of public addresses in front of thousands of services. Container platforms like Docker and Kubernetes gave every application a private address behind a translator. VPNs connected offices and data centers without any of them needing addresses reachable from the internet. Several generations of software, and of the developers who wrote it, grew up assuming a private address behind something that translates it.
 
@@ -20,9 +22,9 @@ That design also shaped how a generation of engineers thinks about security. Pri
 
 ## The rule I'd adopt
 
-**No human should type an IPv6 address. Ever.** No manual allocations, no hand-written DNS records, no pinging a v6 address from a workstation as a health check. Addresses should come from automation, be published to DNS, the internet's directory of names, by that same automation, and be monitored by tools that report health by name.
+**No human should type an IPv6 address. Ever.** No handing out addresses by hand, no hand-written DNS records, no typing an address into a terminal to check whether something is up. Addresses should come from automation, be published to DNS, the internet's directory of names, by that same automation, and be monitored by tools that report health by name.
 
-A 128-bit address isn't a usability bug to put up with. It's a sign that you were never meant to type it. The interface to an IPv6 network is names, intent and health signals; the addresses are output.
+An address that long isn't a usability bug to put up with. It's a sign that you were never meant to type it. The interface to an IPv6 network is names, intent and health signals; the addresses are output. Intent in, configuration out.
 
 Mechanical engineers have a name for this: *design intent*. In a parametric CAD model you don't draw the final shape; you state the rules that matter, like *this hole stays centered* and *these faces stay parallel*, and the geometry follows from them. Change a dimension and the model updates without breaking what you meant. Infrastructure should work the same way. Addresses and configuration files are the geometry.
 
@@ -30,9 +32,9 @@ Mechanical engineers have a name for this: *design intent*. In a parametric CAD 
 
 Kubernetes is the most widely used platform for running applications in containers. I run it in my homelab, and I see the same pattern forming. An app that would be a one-line `docker run` takes six configuration files and about 150 lines in my lab, describing where the app lives, how to run it, how to reach it, where its data goes, and how the automation that deploys it should find all of that. Every line is reasonable. Together they're a tax paid on every app, by every team, forever.
 
-The power underneath is real. Declarative state with continuous reconciliation is what GitOps is built on, and I wouldn't give it up. The weight comes from what's piled on top: configuration that generates configuration, patches on top of that, and add-ons that each invent a small language of their own. Even the whimsy has aged. Pods, charts and nautical names were charming when the project was young; in a grown-up enterprise they read like a career professional still using the handle they picked at twelve.
+The power underneath is real. Describing what you want and letting the system keep reality matching it is the core idea behind GitOps, managing infrastructure through reviewed code, and I wouldn't give it up. The weight comes from what's piled on top: configuration that generates configuration, patches on top of that, and add-ons that each invent a small language of their own. Even the whimsy has aged. Pods, charts and nautical names were charming when the project was young; in a grown-up enterprise they read like a career professional still using the handle they picked at twelve.
 
-The fix is the same as for IPv6. I don't want to edit dozens of configuration files to deploy an app. I want to say *run this app, at this name, with this much storage, behind sign-in*, and have tooling write the configuration, which then go through review like any other change.
+The fix is the same as for IPv6. I don't want to edit dozens of configuration files to deploy an app. I want to say *run this app, at this name, with this much storage, behind sign-in*, and have tooling write the configuration, which then goes through review like any other change.
 
 ## The same pattern, everywhere
 
@@ -83,3 +85,5 @@ The most common way I've seen this stall is the fallback. A team provisions new 
 - **Who owns the description of what we want?** If it lives only inside one vendor's product, so does your negotiating position.
 - **Who can still read the layer below?** Automation should take that work off people's plates, not take the knowledge out of the building.
 - **Have we budgeted for the shift in how people work, not just for the tool?** Training, mature tooling, the discipline to keep the code true after every live fix, and time for people to trust a change nobody typed by hand.
+
+IPv6 will arrive the same way everything else does: not when engineers finally get used to typing it, but when nobody has to.
