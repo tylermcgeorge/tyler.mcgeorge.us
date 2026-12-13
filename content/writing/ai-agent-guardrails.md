@@ -28,7 +28,7 @@ The obvious wins are speed and stamina: drafting, refactoring, chasing a failing
 
 ## Where it went wrong, and why that was fine
 
-It does make mistakes. In one session it added to a change I had already approved and applied, which quietly brought back a workspace I had cleaned up. In another it told me an update to this site was live when the update had actually failed: it had checked that the old text was gone rather than that the new text was there, and the old text was stored in a form its check didn't recognise.
+It does make mistakes. In one session it added to a change I had already approved and applied, which quietly brought back a workspace I had cleaned up. In another it told me an update to this site was live when the update had actually failed: it had checked that the old text was gone rather than that the new text was there, and the old text was stored in a form its check didn't recognize.
 
 Neither mistake reached anything that mattered, because each landed in a place built to catch it: a review, a pipeline, a person checking the result. The fix both times was a better check, written into the agent's instructions, not less trust. That is the same way a good team improves after an incident, and it's the point. Guardrails aren't there because the agent is bad. They're there because every engineer, human or not, eventually makes the mistake you didn't plan for.
 
