@@ -1,0 +1,22 @@
+{{- /* The schema.org Person for Tyler, built from data/resume.yaml and
+     shared by the home page and /resume/, so both publish the same facts. */ -}}
+{{- $r := hugo.Data.resume -}}
+{{- $job := index $r.experience 0 -}}
+{{- $topics := slice -}}
+{{- range $r.skills -}}{{- range split (replace .items "; " ", ") ", " -}}{{- $topics = $topics | append . -}}{{- end -}}{{- end -}}
+{{- $links := slice -}}
+{{- range $r.links -}}{{- if not (strings.HasPrefix site.BaseURL .url) -}}{{- $links = $links | append .url -}}{{- end -}}{{- end -}}
+{{- $place := split $r.location ", " -}}
+{{- $person := dict
+  "@type" "Person"
+  "name" $r.name
+  "jobTitle" $job.role
+  "worksFor" (dict "@type" "Organization" "name" $job.company)
+  "description" $r.summary
+  "email" (printf "mailto:%s" $r.email)
+  "url" site.BaseURL
+  "sameAs" $links
+  "address" (dict "@type" "PostalAddress" "addressLocality" (index $place 0) "addressRegion" (index $place 1) "addressCountry" "US")
+  "knowsAbout" $topics
+}}
+{{- return $person -}}

@@ -1,4 +1,20 @@
 {{ define "main" }}
+{{ $res := hugo.Data.resume }}
+{{/* Structured data: the same Person as /resume/. */}}
+{{ $ld := dict "@context" "https://schema.org" "@type" "ProfilePage" "url" .Permalink "mainEntity" (partial "person.html" .) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{/* /llms.txt: a plain summary for AI assistants (llmstxt.org), built from
+     the same data as the resume so it can't drift. */}}
+{{ $l := printf "# %s\n\n> %s, %s. %s\n\n%s\n" $res.name $res.headline $res.location $res.email $res.summary }}
+{{ $l = printf "%s\n## Resume\n\n- [Resume](%s): experience, a homelab project and skills\n- [Plain-text resume](%s)\n- [PDF resume](%s)\n" $l ("/resume/" | absURL) ("/resume.txt" | absURL) ("/resume/tyler-mcgeorge-resume.pdf" | absURL) }}
+{{ with site.GetPage "/writing" }}{{ $l = printf "%s\n## Writing\n\n" $l }}{{ range .RegularPages.ByDate.Reverse }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}{{ with .Params.madeWith }}{{ $l = printf "%s\n%s\n" $l (replace (replace . "[How and why](/writing/)." "") "  " " " | strings.TrimSpace) }}{{ end }}{{ end }}
+{{ $l = printf "%s\n## Work and projects\n\n" $l }}
+{{ with site.GetPage "/homelab" }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
+{{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
+{{ with site.GetPage "/designs" }}{{ $l = printf "%s\n## Optional\n\n- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
+{{ $l = printf "%s\n## Contact\n\n- Email: %s\n" $l $res.email }}{{ range $res.links }}{{ $l = printf "%s- %s: %s\n" $l .label .url }}{{ end }}
+{{ $llms := resources.FromString "llms.txt" $l }}
+<link rel="alternate" type="text/plain" href="{{ $llms.RelPermalink }}" title="Summary for AI assistants">
 {{ $r := hugo.Data.resume }}
 {{- /* What the terminal knows: built from the resume data and the pages. */ -}}
 {{ $pages := slice (dict "name" "resume" "title" "Resume" "url" ("/resume/" | relURL) "desc" "Experience, a homelab project and skills.") }}
