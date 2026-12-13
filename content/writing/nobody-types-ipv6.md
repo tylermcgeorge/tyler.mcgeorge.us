@@ -68,7 +68,7 @@ Hiding the verbose layer means something has to generate it, and someone has to 
 
 That reframes the buy-or-build decision every infrastructure leader knows. Vendors solve the nuance problem by packaging their opinions into a platform: convenient, supported, and theirs, along with the lock-in and the next contract revision. Open source gives you a superb engine and no opinions at all, so your own team has to supply the same nuance and design a vendor would, and the enterprise now depends on that team. Either way, you're choosing whose opinions run your business.
 
-My answer is **own the intent, rent the engine**: keep the opinions that are specific to your business, and buy or adopt the machinery that isn't.
+My answer is **own the intent, rent the engine**: keep the opinions that are specific to your business, and buy or adopt the machinery that isn't. I take that question further, into how businesses buy tools and whose opinions they end up running on, in [You're not buying software. You're buying opinions.](/writing/buying-opinions/)
 
 - **Rent the heavy machinery.** Platforms like Kubernetes, deployment automation, DNS and address management: buy them or adopt open source. Building them yourself means owning a software product forever.
 - **Own the thin layer.** Your naming and addressing standards, the one-line description of an app, what "a service" means in your business. No vendor sells that, and it's small enough to keep.
