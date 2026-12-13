@@ -10,7 +10,13 @@ This essay is about IPv6, and about Kubernetes, and really about neither. Both a
 
 ## Why IPv6 stalled
 
-The short version: the old system got good-enough workarounds before the new one got easy. The longer version matters, because it explains a mindset that's still holding IPv6 back.
+If you've spent your career hearing that IPv6 was about to arrive, and never noticed it happen, there are two answers to "what happened?"
+
+The first is that the predictions assumed running out of IPv4 addresses would force everyone to switch. It never did. The workarounds kept working, so the deadline kept moving, and each year's "this is the year" was right about the shortage and wrong about the pain.
+
+The second is that in places, IPv6 did arrive, and nobody noticed. A large share of the traffic from phones to the biggest websites already runs over it, managed entirely by carriers' and providers' automation, and no user ever sees an address. Where IPv6 is invisible, it succeeded. Where people have to manage it by hand, as in most enterprise networks, it stalled. That's the pattern this essay is about.
+
+The longer history matters too, because it explains a mindset that's still holding IPv6 back.
 
 IPv6 was burdensome for long enough that everything else learned to live without it. NAT, which lets many devices share one public address, stretched IPv4 much further than anyone planned. Reverse proxies, front doors that forward traffic to the services behind them, put a handful of public addresses in front of thousands of services. Container platforms like Docker and Kubernetes gave every application a private address behind a translator. VPNs connected offices and data centers without any of them needing addresses reachable from the internet. Several generations of software, and of the developers who wrote it, grew up assuming a private address behind something that translates it.
 
