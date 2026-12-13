@@ -67,8 +67,15 @@ AI changes the maths, but not all of it. Agents make the thin layer much cheaper
 
 Abstractions leak, usually at 2 a.m. When the layer on top breaks, someone has to read the raw configuration, or trace the traffic hop by hop. So the rule is that no human should *have* to type the verbose layer, not that no human *can*. The organization still needs people who understand what's underneath; it just stops spending their days on it.
 
-## Three questions for any platform
+## The hardest shift is in people
+
+The "private is safe" habit is one example of a wider pattern: the mental models that made us good at the old way are what slow us down in the new one. I'm not exempt. After years as a network engineer, I'm still more comfortable at a Junos command prompt than in a configuration file in a code editor, even though I argue for the second. That comfort isn't a flaw; it's where the expertise lives. It does mean that adopting a new way of working is a people problem before it's a technology problem, and the people who need to shift most are often the most senior.
+
+The most common way I've seen this stall is the fallback. A team provisions new services through code, then fixes something urgent by changing the live service directly, and the code quietly stops matching reality. There are usually three causes. The tooling isn't mature enough yet to express every change, so people reach around it. The live fix isn't followed up with the matching code, because the urgent part is over. And underneath both, the team hasn't yet absorbed that the code owns the service's whole life, every change until it's retired, not just its first day. My homelab runs a nightly check that fails whenever the code and reality disagree, because good intentions don't catch drift; checks do.
+
+## Four questions for any platform
 
 - **What does an engineer actually have to type?** If the answer includes addresses, configuration files, or anything a machine could have produced from a sentence of intent, the platform isn't finished yet.
 - **Who owns the description of what we want?** If it lives only inside one vendor's product, so does your negotiating position.
 - **Who can still read the layer below?** Automation should take that work off people's plates, not take the knowledge out of the building.
+- **Have we budgeted for the shift in how people work, not just for the tool?** Training, mature tooling, the discipline to keep the code true after every live fix, and time for people to trust a change nobody typed by hand.
