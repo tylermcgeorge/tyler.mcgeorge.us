@@ -18,13 +18,12 @@ links:
 summary: >-
   Network engineering leader with 14 years across carrier, cloud and
   enterprise networks. At TierPoint I lead the team that designs and builds
-  the networks behind clients' bespoke managed environments, connecting
-  data centers and public clouds. I led the GitOps provisioning pilot now
-  spreading across teams, and was network lead on our first Azure Local
-  deployments. As a former security architect, I design controls into the
-  architecture rather than leave them to another team. I treat
-  infrastructure as reviewed code, test how it fails before anyone depends
-  on it, and bring AI into operations under the same guardrails.
+  the networks behind clients' bespoke managed environments. I led the
+  GitOps provisioning pilot now spreading across teams and was network lead
+  on our first Azure Local deployments. A former security architect, I
+  design controls in rather than leave them to another team. I run
+  infrastructure as reviewed code, test failure first, and bring AI into
+  operations under the same guardrails.
 
 experience:
   - company: TierPoint
