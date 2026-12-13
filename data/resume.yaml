@@ -33,7 +33,7 @@ experience:
     bullets:
       - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained all six of my team's engineers on it. Its success moved that work from the public cloud team to mine; other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
       - "Network lead for TierPoint's first Azure Local deployments, a hybrid option for customers reassessing their VMware platform: five bespoke production environments and a proof of concept. Brought the HA testing and failure-scenario planning the process lacked, and trained the engineers who followed."
-      - "Helped launch new services: FortiGate virtual firewalls in Azure, the ADAPT MDR managed detection and response service, and an OpenVPN remote-access service as a major contributor."
+      - "Implementation lead on new service launches (FortiGate virtual firewalls in Azure, ADAPT MDR, OpenVPN remote access), working with product architecture to turn designs made in isolation into services my team could deliver."
       - "One of few individual contributors at the company AI workshop; 4 of my 8 ideas ranked in the top 20 of 220+."
       - "Lead and mentor the implementation team; work with Architecture, Engineering, Product and the PMO on products and processes."
 
@@ -67,10 +67,12 @@ project:
     - "Built with an AI coding agent as pair engineer under guardrails: its own signed Git identity, read-only access to hosts, and every change a pull request I review through the same CI."
 
 skills:
+  - area: Architecture
+    items: HA and failure-scenario design; design review and risk assessment; security architecture and roadmaps
   - area: Networking
     items: BGP, MP-BGP, OSPF, IS-IS, MPLS and VPLS, VRF, VXLAN, spine-leaf; Cisco, Juniper
   - area: Cloud
-    items: Azure, Azure Local, Megaport; Terraform, Ansible, GitOps, CI/CD, Docker, Kubernetes
+    items: Azure, Azure Local, Megaport; Terraform, Ansible, GitOps, CI/CD; Docker, Kubernetes, Proxmox, ZFS
   - area: Security
     items: Palo Alto, FortiGate, Juniper SRX; segmentation, IPsec and SSL VPN, PKI and TLS; F5, CyberArk, Vault
   - area: Code
