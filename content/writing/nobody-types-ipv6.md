@@ -10,7 +10,11 @@ For most of my career, IPv6 has been nearby. Every few years it was going to be 
 
 IPv6 was burdensome for long enough that everything else learned to live without it. NAT stretched IPv4 much further than anyone planned. Reverse proxies put a handful of public addresses in front of thousands of services. Docker and Kubernetes gave every workload a private address pool behind a translator. VPNs and stretched networks connected sites without anyone having to think about global routability. Several generations of software, and of the developers who wrote it, grew up assuming a private address behind something that translates it.
 
-IPv6 also arrived carrying weight. The original standard required every IPv6 node to implement IPsec, a requirement that wasn't relaxed until 2011, and that made early stacks heavier to build and ship. By the time the burden came off, the workarounds had become the architecture.
+IPv6 also arrived carrying weight. IPsec was developed alongside it, and every IPv6 node was required to implement it, with the promise that any two hosts could talk securely end to end. The requirement wasn't relaxed until 2011, and it made early stacks heavier to build and ship.
+
+The bigger effect came from IPsec's other life. It was also defined for IPv4, where it became the tunnel that let organizations stretch their networks around the world, relatively securely, without ever adopting globally routable addressing. Private RFC 1918 space inside, a few public addresses at the edge and encrypted tunnels in between became the standard enterprise design. By the time IPv6's burden came off, the workarounds had become the architecture.
+
+That design also shaped how a generation of engineers thinks about security. Private addresses came to feel safe and public addresses dangerous, as if the address itself were the control. Apply that model to IPv6, where every address is globally routable, and the whole network looks dangerous, so adoption stalls again. But the address was never the control; the policy at the boundary was. That's still true in IPv6: a stateful firewall that denies inbound traffic by default protects a public address just as well as a private one.
 
 ## The rule I'd adopt
 
