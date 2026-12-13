@@ -7,7 +7,7 @@ games:
   - name: "WRAITH: Hard Science Stealth Warfare"
     format: Solo campaign
     stage: Prototype
-    premise: A hard-science campaign of stealth raiding in a colonised solar system, where hiding means managing your own heat. In the Engineering Edition your ship is a hex-grid hull of modules with honest physical inputs and outputs, so every tactic is one you engineered, not a combo the rules list.
+    premise: A hard-science campaign of stealth raiding in a colonized solar system, where hiding means managing your own heat. In the Engineering Edition your ship is a hex-grid hull of modules with honest physical inputs and outputs, so every tactic is one you engineered, not a combo the rules list.
     credit: Heavily inspired by, and dedicated to, Gregory M. Smith's *The Hunters*.
 
   - name: "18KS: The One-Hundredth Meridian"
@@ -23,7 +23,7 @@ games:
   - name: 18xx in New Zealand
     format: 18xx, solo-first
     stage: Concept
-    premise: New Zealand's 1860s provincial gauge war. You run a doomed province's railway on voter approval instead of share price, pushing debt-fuelled growth as far as you dare before a bad harvest, a lost election or the spreading national network brings you down ahead of the colony's buyout.
+    premise: New Zealand's 1860s provincial gauge war. You run a doomed province's railway on voter approval instead of share price, pushing debt-fueled growth as far as you dare before a bad harvest, a lost election or the spreading national network brings you down ahead of the colony's buyout.
 
   - name: "18RoW: What Hath God Wrought"
     format: 18xx, multiplayer

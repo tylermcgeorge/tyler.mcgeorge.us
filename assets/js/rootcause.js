@@ -19,15 +19,15 @@ const EVIDENCE = [
   "A firewall rule with the comment \"temporary\". It is four years old.",
   "An alert that fires every five minutes. Everyone has muted it. You read it: unrelated.",
   "A spreadsheet titled \"source of truth (old)\". You prefer the one in Git.",
-  "A chat thread with 140 replies. You summarise it in three lines and attach it to the incident.",
+  "A chat thread with 140 replies. You summarize it in three lines and attach it to the incident.",
   "A packet capture. The handshake completes cleanly. Not the network, then.",
   "A BGP session: established, with every prefix it should have. You note it and keep looking.",
-  "One unlabelled cable in a tidy rack. Suspicious, but innocent.",
+  "One unlabeled cable in a tidy rack. Suspicious, but innocent.",
   "A YAML file indented with a tab. Not today's problem, but you open a ticket.",
   "The status page says \"All systems operational\". You draft an honest update for a human to approve.",
   "A disk at 97 percent. Not the cause, but it will be next week. You note it.",
   "A pull request titled \"small fix\", 2,300 lines changed. Merged after the outage began, so not this.",
-  "A coffee mug labelled \"production\". You leave it exactly where it is.",
+  "A coffee mug labeled \"production\". You leave it exactly where it is.",
   "An expired API token in a test environment. Harmless there. You flag it anyway.",
   "A Terraform plan showing no changes. Reassuring.",
   "A latency graph like a mountain range. The peaks line up with the backups, not the outage.",
@@ -114,7 +114,7 @@ window.TermRootCause = {
         }
         rows.push(row);
       }
-      // The agent in its own span, so it can be coloured; all text, no HTML.
+      // The agent in its own span, so it can be colored; all text, no HTML.
       board.replaceChildren();
       rows.forEach((row, y) => {
         if (y === ay) {
