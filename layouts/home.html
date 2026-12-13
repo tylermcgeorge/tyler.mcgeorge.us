@@ -23,6 +23,7 @@
 {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $projects = $projects | append (dict "name" .File.ContentBaseName "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ $pages = $pages | append (dict "name" "projects" "title" "Projects" "url" ("/projects/" | relURL) "desc" "Write-ups of specific pieces of work.") }}
 {{ with site.GetPage "/writing" }}{{ $pages = $pages | append (dict "name" "writing" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
+{{ with site.GetPage "/about" }}{{ $pages = $pages | append (dict "name" "about" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ with site.GetPage "/designs" }}{{ $pages = $pages | append (dict "name" "designs" "title" .Title "url" .RelPermalink "desc" .Description) }}{{ end }}
 {{ $jobs := slice }}
 {{ range $r.experience }}{{ $jobs = $jobs | append (dict "role" .role "company" .company "dates" .dates) }}{{ end }}
@@ -63,6 +64,20 @@
   <div class="grid" aria-hidden="true"></div>
 </section>
 
+<section class="band principles" aria-labelledby="principles">
+  <div class="wrap">
+    <h2 id="principles">Principles that scale</h2>
+    <p>My homelab and my day job run on the same few rules. The shapes change with scale; the rules don't.</p>
+    <ul>
+      <li><strong>Everything is code, and every change is reviewed</strong> before it's applied, by a person, whoever or whatever wrote it.</li>
+      <li><strong>Design for failure first.</strong> Decide what takes over, and test it, before anything depends on it.</li>
+      <li><strong>Recovery comes from somewhere else.</strong> At home, one small host that needs nothing else; at enterprise scale, sister sites that can rebuild or cover for each other.</li>
+      <li><strong>Security is part of the design,</strong> not a layer added afterward.</li>
+      <li><strong>People state intent; tooling produces the detail.</strong> <a href="{{ "/writing/nobody-types-ipv6/" | relURL }}">Why nobody should type an IPv6 address</a>.</li>
+    </ul>
+    <p><a href="{{ "/homelab/" | relURL }}#what-id-build-differently-at-enterprise-scale">What I'd build differently at enterprise scale</a></p>
+  </div>
+</section>
 <section class="band">
   <div class="wrap cards">
     {{ range (site.GetPage "/writing").RegularPages.ByDate.Reverse }}
@@ -77,12 +92,9 @@
   </div>
 </section>
 
-<section class="band offclock" aria-labelledby="offclock">
+<section class="band offclock" aria-label="Off the clock">
   <div class="wrap">
-    <h2 id="offclock">Off the clock</h2>
-    <dl class="hobbies">
-      {{ range hugo.Data.hobbies }}{{ $h := . }}<div><dt>{{ .name }}</dt><dd>{{ .text }}{{ with .link }} <a href="{{ relURL . }}">{{ $h.linkText }}</a>{{ end }}</dd></div>{{ end }}
-    </dl>
+    <p>Off the clock: heavy board games and my own game designs, twisty puzzles, 3D printing and woodworking. <a href="{{ "/about/" | relURL }}">More about that</a>.</p>
   </div>
 </section>
 

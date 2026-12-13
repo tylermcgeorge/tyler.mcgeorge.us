@@ -1,4 +1,4 @@
-# Off the clock: the home page's section and the terminal's `hobbies`.
+# Off the clock: the /about/ page and the terminal's `hobbies`.
 # link and linkText are optional: a link after the text.
 - name: Board games
   cmd: boardgames
