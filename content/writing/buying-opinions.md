@@ -42,7 +42,7 @@ The protection is the same one I argue for elsewhere: [own the intent, rent the 
 
 ## The five-year lease
 
-Contracts make this worse, because they outlast the requirements they were signed against. A business signs a five-year term for a tool that fits well enough. Two years in, priorities have shifted, the market has moved, and the tool that was never quite right now needs real changes to keep up. The vendor understands, and offers customization services, at a price many times what you negotiated, because, they point out, *you* changed the terms.
+Contracts make this worse, because they outlast the requirements they were signed against. A business signs a five-year term for a tool that fits well enough. Two years in, priorities have shifted, the market has moved, and the tool that was never quite right now needs real changes to keep up. The vendor understands, and offers customization services, at a price many times what you negotiated, sometimes ten times or more, because, they point out, *you* changed the terms.
 
 And they're right about the terms. You were renting all along. You never owned the wallpaper or the stove, so when your needs change, the vendor takes them away and offers to install new ones for a new monthly fee.
 
