@@ -24,7 +24,7 @@ That design also shaped how a generation of engineers thinks about security. Pri
 
 A 128-bit address isn't a usability bug to put up with. It's a sign that you were never meant to type it. The interface to an IPv6 network is names, intent and health signals; the addresses are output.
 
-Mechanical engineers have a name for this: *design intent*. In a parametric CAD model you don't draw the final shape; you state the rules that matter, like *this hole stays centred* and *these faces stay parallel*, and the geometry follows from them. Change a dimension and the model updates without breaking what you meant. Infrastructure should work the same way. Addresses and configuration files are the geometry.
+Mechanical engineers have a name for this: *design intent*. In a parametric CAD model you don't draw the final shape; you state the rules that matter, like *this hole stays centered* and *these faces stay parallel*, and the geometry follows from them. Change a dimension and the model updates without breaking what you meant. Infrastructure should work the same way. Addresses and configuration files are the geometry.
 
 ## Kubernetes is next
 

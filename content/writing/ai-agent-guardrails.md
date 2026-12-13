@@ -18,7 +18,7 @@ My answer turned out to be unexciting: the agent gets the same controls I'd give
 
 **Read-only by default.** The agent can look at my servers and network equipment to diagnose a problem, but it changes them only through code that goes through review. Seeing is cheap and safe; changing goes through the front door.
 
-**Written rules for what's sensitive.** The agent works from written instructions: what may never appear in public, such as internal addresses, credentials and personal details; how to organise its work; when to ask before acting. Rules that live in someone's head don't apply to an agent, and writing them down turned out to improve them for people too.
+**Written rules for what's sensitive.** The agent works from written instructions: what may never appear in public, such as internal addresses, credentials and personal details; how to organize its work; when to ask before acting. Rules that live in someone's head don't apply to an agent, and writing them down turned out to improve them for people too.
 
 **Memory you can audit.** What the agent remembers between sessions is plain text kept under version control, the same change history used for code, so I can read it, correct it and see when it changed. An agent's assumptions are part of the system, and they belong under version control like everything else.
 
@@ -37,6 +37,6 @@ Neither mistake reached anything that mattered, because each landed in a place b
 - **Treat an agent as a team member with a badge, not as a tool with a license.** Give it an identity, scope its access, and make its work attributable.
 - **Use the controls you already have.** Change review, automated checks, minimum necessary access and written standards already govern people. Agents fit inside them; they don't need a separate rulebook.
 - **Start where change is already reviewed.** Teams that already manage systems as reviewed code, where every change is a proposal someone approves, can adopt agents with almost no new risk. Teams that change production by hand should fix that first, for people as much as for agents.
-- **Make the cost visible.** Agents spend time and usage; AI services bill by how much text they process. Measure them as you would any other resource, and favour focused work over wandering.
+- **Make the cost visible.** Agents spend time and usage; AI services bill by how much text they process. Measure them as you would any other resource, and favor focused work over wandering.
 
 The agent isn't trustworthy because it's clever. The system is trustworthy because every change is visible, reviewed and reversible, and that was true before the agent arrived.
