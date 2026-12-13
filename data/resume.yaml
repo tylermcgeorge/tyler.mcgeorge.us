@@ -77,7 +77,5 @@ skills:
     items: Palo Alto, FortiGate, Juniper SRX; segmentation, IPsec and SSL VPN, PKI and TLS; F5, CyberArk, Vault
   - area: Code
     items: Python and Bash; also Java, C and C++, C#, JavaScript
-  - area: Telecom
-    items: 3GPP LTE and 5G, IMS, EPC and UPF, Diameter, SIP
   - area: AI
     items: Claude Code under guardrails; Microsoft 365 Copilot; self-hosted models (Open WebUI, ComfyUI)
