@@ -40,12 +40,21 @@ This is also why leaving a tool costs far more than the license. Over a few year
 
 The protection is the same one I argue for elsewhere: [own the intent, rent the engine](/writing/nobody-types-ipv6/). Keep the description of how your business wants things done in a form you control, such as code, data you can export, and standards written in your own words. Then tools carry out your opinions instead of replacing them, and the engine underneath can change without everyone's workflow changing with it.
 
+## The five-year lease
+
+Contracts make this worse, because they outlast the requirements they were signed against. A business signs a five-year term for a tool that fits well enough. Two years in, priorities have shifted, the market has moved, and the tool that was never quite right now needs real changes to keep up. The vendor understands, and offers customization services, at a price many times what you negotiated, because, they point out, *you* changed the terms.
+
+And they're right about the terms. You were renting all along. You never owned the wallpaper or the stove, so when your needs change, the vendor takes them away and offers to install new ones for a new monthly fee.
+
+That isn't the vendor failing the business. It's the business failing to honor its own requirements when it signed, and the most important requirement was always that the business would change. It just took two years to learn it.
+
 ## Before you buy
 
 - **Who will use this every day, and were they in the evaluation?** Ask for a demonstration of the most boring, most frequent task, not the dashboard.
 - **What does changing one value take?** If the answer is a sequence of clicks, multiply it by every change for the next five years.
 - **Can it be driven by code and reviewed like code?** A tool that can only be operated by hand can't be automated, audited or tested.
 - **Can we get all of our data out, in a form we can use without the vendor?** If not, the vendor owns part of how your business works.
+- **When our priorities change in two years, how do we change this tool, and what will it cost?** Get that answer before you sign, because afterward the vendor sets the price.
 - **Are we buying an idea we understand, or a percentage we can't explain?**
 - **Whose process is this?** If the honest answer is "the vendor's", decide on purpose whether you want it, before you sign, not after.
 
