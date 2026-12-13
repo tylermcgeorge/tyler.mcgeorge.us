@@ -2,7 +2,7 @@
 title: You're not buying software. You're buying opinions.
 date: 2026-12-13
 description: Every tool encodes someone's decisions about how work should be done. Why the business should make those decisions, and what to look for before you buy.
-brief: "Every tool arrives with opinions about how your people should work. The good ones sell a way of thinking you've chosen; the bad ones replace your process without anyone deciding to. Decide how you want to work, then buy tools that agree. And evaluate them where the work happens, not where the charts are: the cost of a tool is paid by the people clicking through it every day."
+brief: "Every tool arrives with opinions about how your people should work. Buying someone else's opinions is dangerous, but planning, clear intent and a real understanding of your own processes can make it work. Rent what isn't your core business so your talent can focus on what is; the closer a tool sits to your flagship product, the more you need to own its opinions. And buy the ability to adapt the tool to how your business works, and to change it when the business changes, not just the demo."
 ---
 Every tool you buy arrives with opinions. It has decided how a change should be requested, what a standard configuration looks like, which steps need approval and which data matters. Engineers have names for this, such as opinionated software and golden paths, and in the right place it's a gift: someone else has already made a hundred small decisions well.
 
@@ -16,7 +16,7 @@ My conclusion is simple: **the business knows its business, and tools shouldn't 
 
 That doesn't mean tools can't change how you work for the better. Some of the best ones sell a way of thinking that genuinely improves a process. Reviewed, code-driven change is one I've championed myself. The difference is who decided. When the business chooses a new way of working and buys a tool that carries it, the change has an owner, a reason and a plan. When the change arrives as a side effect of buying something for another reason, nobody owns it, and the organization bends to the tool's opinions without ever agreeing to them.
 
-So: **decide how you want to work, then buy tools that agree with you.** Never let a purchase make that decision for you.
+So: **decide how you want to work, then buy tools that agree with you.** Never let a purchase make that decision for you. Business practices should reflect what the business needs, grow with it, and let the people doing the work work the way that works, not the way that looked good in a demo.
 
 ## Buy the innovation, not the percentage
 
@@ -48,14 +48,31 @@ And they're right about the terms. You were renting all along. You never owned t
 
 That isn't the vendor failing the business. It's the business failing to honor its own requirements when it signed, and the most important requirement was always that the business would change. It just took two years to learn it.
 
+## Rent what isn't your core
+
+None of this is an argument against buying. Buying is often exactly right, for one big reason: most of what a company buys isn't its core competency. Renting a ticketing system, a monitoring platform or an identity service lets the business spend its talent and money on whatever actually makes it different.
+
+The question is how much of a tool's opinion you can afford to accept, and that depends on how close it sits to what you sell.
+
+- **Far from the flagship** (payroll, expenses, the office wiki): accept the vendor's opinions and adapt to them. Your way of doing expenses is not why customers choose you.
+- **In the middle** (operations, delivery, support tooling): buy the engine, but keep the opinions that reflect how your business serves customers. This is where most of the trouble in this essay happens.
+- **Close to the flagship:** the tooling has to be highly opinionated, and the opinions have to be yours. Whether you build it or buy it, the business must own how it works, because that is the product.
+
+## Buy the interface, not just the tool
+
+Whatever you buy, the most important feature isn't on the dashboard. It's the layer between the tool and your business: a way to connect it to your other systems, drive it from code, get your data out, and reshape it as your requirements change. Call it a shim, a manifold or an interface; without it, every change in your business becomes a change request to the vendor.
+
+A tool with a strong interface can carry your opinions even when its defaults don't match them. A tool without one can only ever carry its own.
+
 ## Before you buy
 
 - **Who will use this every day, and were they in the evaluation?** Ask for a demonstration of the most boring, most frequent task, not the dashboard.
 - **What does changing one value take?** If the answer is a sequence of clicks, multiply it by every change for the next five years.
 - **Can it be driven by code and reviewed like code?** A tool that can only be operated by hand can't be automated, audited or tested.
+- **How close is this to what we sell?** The closer it is, the more of its opinions we need to own.
 - **Can we get all of our data out, in a form we can use without the vendor?** If not, the vendor owns part of how your business works.
 - **When our priorities change in two years, how do we change this tool, and what will it cost?** Get that answer before you sign, because afterward the vendor sets the price.
 - **Are we buying an idea we understand, or a percentage we can't explain?**
 - **Whose process is this?** If the honest answer is "the vendor's", decide on purpose whether you want it, before you sign, not after.
 
-Tools are at their best when they make your way of working easier. They're at their most expensive when they quietly become it.
+Buying another company's opinions is dangerous. Buying them deliberately, with a plan, a clear statement of intent and a real understanding of how your whole business works, is how good companies rent everything they don't need to own. Tools are at their best when they make your way of working easier. They're at their most expensive when they quietly become it.
