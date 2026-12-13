@@ -66,3 +66,14 @@ The k3s cluster is the newest layer, and the first apps on it were chosen to tes
 - **Failures:** Flux pushes failed reconciliations to the same alerting as everything else.
 
 This site is served by that cluster: one shared web server for every static site in the lab, rather than a container per site.
+
+## What I'd build differently at enterprise scale
+
+This lab is built on the principles I'd use anywhere, and limited by things no enterprise should accept: one site, one person's budget, and hardware a generation or two behind. The principles carry over; the shapes don't.
+
+- **Recovery comes from sites, not a special box.** Layer 0 exists because the lab has one site, and something has to survive the rest being down. An enterprise shouldn't have a single host that everything depends on. The same rule, *you can always fix it from somewhere*, becomes N+1 sites: each runs its own control plane and tooling, and any site can be rebuilt or covered by its sister sites.
+- **Core routers hand off to fabrics.** The classic three-tier access, distribution and core design has had its day. One Catalyst 3850 routing every VLAN is fine for a house. At scale, core routers own the WAN, internet and inter-site edge, and hand off to EVPN-VXLAN spine-leaf fabrics: every leaf is one hop from every spine, capacity grows by adding switches, and segmentation crosses the fabric as VRFs instead of stretched VLANs.
+- **No single device where one sits today.** Paired firewalls, diverse carriers, dual-homed hosts, and storage replicated between sites instead of one TrueNAS with snapshots.
+- **More than one person on every change.** At home I review my own work and the agent's. An enterprise needs separation of duties: authors never approve their own changes, policy is enforced by the pipeline, and change windows are kept for the changes that truly need them.
+
+What doesn't change: everything is code, every change is reviewed and applied by a pipeline, dependencies are explicit, and failure is tested before anyone depends on it. Those habits are cheap at home, and they're worth even more at scale.
