@@ -112,4 +112,4 @@ Every night the same pipelines run again in check-only mode: a Terraform plan an
 
 ## Why bother
 
-For a homelab, this is more process than strictly needed. That's the point: it's where I practise the habits I want in production networks. Every change is visible before it happens, reviewed against its effect, applied the same way every time, and checked afterwards. The same pipeline also lets me work with an [AI agent as a pair engineer](/homelab/#an-ai-pair-engineer-with-guardrails), because its changes go through exactly the same gates as mine.
+For a homelab, this is more process than strictly needed. That's the point: it's where I practice the habits I want in production networks. Every change is visible before it happens, reviewed against its effect, applied the same way every time, and checked afterwards. The same pipeline also lets me work with an [AI agent as a pair engineer](/homelab/#an-ai-pair-engineer-with-guardrails), because its changes go through exactly the same gates as mine.

@@ -65,7 +65,7 @@ My answer is **own the intent, rent the engine**: keep the opinions that are spe
 - **That's also the answer to lock-in.** If the description of intent is yours, the engine underneath can be replaced. When a vendor rewrites the contract, you swap the engine, not every engineer's workflow. Recent licensing changes across the virtualization market showed the whole industry what it costs when operations are written in one vendor's terms.
 - **Keep it thin.** If the custom layer needs a dedicated development team, you've built a product, and you should cost it like one.
 
-AI changes the maths, but not all of it. Agents make the thin layer much cheaper to build and maintain. They don't remove ownership: someone still reviews it, carries the pager and decides what it should do.
+AI changes the math, but not all of it. Agents make the thin layer much cheaper to build and maintain. They don't remove ownership: someone still reviews it, carries the pager and decides what it should do.
 
 ## When the abstraction leaks
 
