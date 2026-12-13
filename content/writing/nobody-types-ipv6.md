@@ -6,6 +6,8 @@ brief: "Powerful technology stalls when people have to work with it in its raw f
 ---
 For most of my career, IPv6 has been nearby. It's the internet's newer addressing system, designed because the original one, IPv4, was running out of addresses. Every few years it was going to be the year, and every few years the networks I worked on found another way to need it a little less. The protocol is well designed. The problem was never the protocol.
 
+This essay is about IPv6, and about Kubernetes, and really about neither. Both are powerful, well-designed technologies that ask people to work with them in their raw form, and both show the same pattern that I think governs most technology adoption: the real world demands nuance and detail, and a technology only lands when someone packages that nuance so people can work in terms of what they want, not how the machinery gets it.
+
 ## Why IPv6 stalled
 
 IPv6 was burdensome for long enough that everything else learned to live without it. NAT, which lets many devices share one public address, stretched IPv4 much further than anyone planned. Reverse proxies, front doors that forward traffic to the services behind them, put a handful of public addresses in front of thousands of services. Container platforms like Docker and Kubernetes gave every application a private address behind a translator. VPNs connected offices and data centers without any of them needing addresses reachable from the internet. Several generations of software, and of the developers who wrote it, grew up assuming a private address behind something that translates it.
@@ -52,9 +54,11 @@ The gap is just as visible. My one standalone app is the 150 lines above, writte
 
 ## Who owns the layer in between
 
-Hiding the verbose layer means something has to generate it, and someone has to own that something. That's the buy-or-build decision every infrastructure leader knows: buy a vendor platform and accept lock-in and the next contract revision, or build your own and accept that the enterprise now depends on a software team.
+Hiding the verbose layer means something has to generate it, and someone has to own that something. That layer is where the nuance lives, and turning nuance into something usable means making decisions: how things are named, what a standard service looks like, which options exist and which don't. In other words, opinions.
 
-My answer is **own the intent, rent the engine.**
+That reframes the buy-or-build decision every infrastructure leader knows. Vendors solve the nuance problem by packaging their opinions into a platform: convenient, supported, and theirs, along with the lock-in and the next contract revision. Open source gives you a superb engine and no opinions at all, so your own team has to supply the same nuance and design a vendor would, and the enterprise now depends on that team. Either way, you're choosing whose opinions run your business.
+
+My answer is **own the intent, rent the engine**: keep the opinions that are specific to your business, and buy or adopt the machinery that isn't.
 
 - **Rent the heavy machinery.** Platforms like Kubernetes, deployment automation, DNS and address management: buy them or adopt open source. Building them yourself means owning a software product forever.
 - **Own the thin layer.** Your naming and addressing standards, the one-line description of an app, what "a service" means in your business. No vendor sells that, and it's small enough to keep.
