@@ -14,7 +14,9 @@ If you've spent your career hearing that IPv6 was about to arrive, and never not
 
 The first is that the predictions assumed running out of IPv4 addresses would force everyone to switch. It never did. The workarounds kept working, so the deadline kept moving, and each year's "this is the year" was right about the shortage and wrong about the pain.
 
-The second is that in places, IPv6 did arrive, and nobody noticed. A large share of the traffic from phones to the biggest websites already runs over it, managed entirely by carriers' and providers' automation, and no user ever sees an address. Where IPv6 is invisible, it succeeded. Where people have to manage it by hand, as in most enterprise networks, it stalled. That's the pattern this essay is about.
+The second is that in places, IPv6 did arrive, and nobody noticed. A large share of the traffic from phones to the biggest websites already runs over it, managed entirely by carriers' and providers' automation, and no user ever sees an address. Most people were using IPv6 on their phones long before they realized it, if they realize it even now. For a business that's no longer a curiosity: being mobile-friendly increasingly means publishing services that work natively over IPv6, or surviving the large shared translators, carrier-grade NAT, that carriers put in front of the old addresses.
+
+Where IPv6 is invisible, it succeeded. Where people have to manage it by hand, as in most enterprise networks, it stalled. That's the pattern this essay is about.
 
 The longer history matters too, because it explains a mindset that's still holding IPv6 back.
 
