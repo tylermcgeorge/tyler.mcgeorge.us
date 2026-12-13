@@ -17,13 +17,13 @@ links:
 
 summary: >-
   Network engineering leader with 14 years across carrier, cloud and
-  enterprise networks. At TierPoint I lead the team that builds the
-  networks behind clients' bespoke managed environments. I led the GitOps provisioning pilot now spreading
-  across teams, and our first Azure Local deployments as customers looked
-  beyond VMware. As a former security architect, I design controls into the
-  architecture rather than leave them to another team. I'm working toward
-  architecture and technical leadership, including how AI fits into running
-  infrastructure.
+  enterprise networks. At TierPoint I lead the team that designs and builds
+  the networks behind clients' bespoke managed environments. I led the
+  GitOps provisioning pilot now spreading across teams and was network lead
+  on our first Azure Local deployments. A former security architect, I
+  design controls in rather than leave them to another team. I run
+  infrastructure as reviewed code, test failure first, and bring AI into
+  operations under the same guardrails.
 
 experience:
   - company: TierPoint
@@ -32,8 +32,8 @@ experience:
     dates: Apr 2022 – present
     bullets:
       - "Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform and the public cloud team's pipeline, and trained all six of my team's engineers on it. Its success moved that work from the public cloud team to mine; other groups are now adopting GitOps, including the Azure Local skill transfer and managed AWS and Azure."
-      - "Network lead for TierPoint's first Azure Local deployments, a VMware alternative after Broadcom upended the market: five bespoke production environments and a proof of concept. Brought the HA testing and failure-scenario planning the process lacked, and trained the engineers who followed."
-      - "Helped launch new services: FortiGate virtual firewalls in Azure, the ADAPT MDR managed detection and response service, and an OpenVPN remote-access service as a major contributor."
+      - "Network lead for TierPoint's first Azure Local deployments, a hybrid option for customers reassessing their VMware platform: five bespoke production environments and a proof of concept. Brought the HA testing and failure-scenario planning the process lacked, and trained the engineers who followed."
+      - "Implementation lead for the FortiGate in Azure, ADAPT MDR and OpenVPN launches, working with product architecture to make their designs deliverable."
       - "One of few individual contributors at the company AI workshop; 4 of my 8 ideas ranked in the top 20 of 220+."
       - "Lead and mentor the implementation team; work with Architecture, Engineering, Product and the PMO on products and processes."
 
@@ -67,6 +67,8 @@ project:
     - "Built with an AI coding agent as pair engineer under guardrails: its own signed Git identity, read-only access to hosts, and every change a pull request I review through the same CI."
 
 skills:
+  - area: Design
+    items: HA and failure-scenario design, design review, risk assessment, security architecture
   - area: Networking
     items: BGP, MP-BGP, OSPF, IS-IS, MPLS and VPLS, VRF, VXLAN, spine-leaf; Cisco, Juniper
   - area: Cloud
@@ -75,7 +77,5 @@ skills:
     items: Palo Alto, FortiGate, Juniper SRX; segmentation, IPsec and SSL VPN, PKI and TLS; F5, CyberArk, Vault
   - area: Code
     items: Python and Bash; also Java, C and C++, C#, JavaScript
-  - area: Telecom
-    items: 3GPP LTE and 5G, IMS, EPC and UPF, Diameter, SIP
   - area: AI
     items: Claude Code under guardrails; Microsoft 365 Copilot; self-hosted models (Open WebUI, ComfyUI)
