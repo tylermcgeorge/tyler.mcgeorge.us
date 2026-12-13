@@ -18,9 +18,11 @@ IPv6 also arrived carrying weight. The original standard required every IPv6 nod
 
 A 128-bit address isn't a usability bug to put up with. It's a sign that you were never meant to type it. The interface to an IPv6 network is names, intent and health signals; the addresses are output.
 
+Mechanical engineers have a name for this: *design intent*. In a parametric CAD model you constrain what matters, such as this hole stays centred and these faces stay parallel, and the geometry follows. Change a dimension and the model updates without breaking what you meant. Infrastructure should work the same way. Addresses and manifests are the geometry.
+
 ## Kubernetes is next
 
-I run Kubernetes in my homelab, and I see the same pattern forming. An app that would be a one-line `docker run` takes 50 to 100 lines of YAML: a deployment, a service, an ingress, a volume claim, and the Flux wiring that ties them to Git. Every line is reasonable. Together they're a tax paid on every app, by every team, forever.
+I run Kubernetes in my homelab, and I see the same pattern forming. An app that would be a one-line `docker run` takes six files and about 150 lines of YAML in my lab: a namespace, a deployment, a service, an ingress, a volume claim, and the Kustomize wiring that lets Flux apply them from Git. Every line is reasonable. Together they're a tax paid on every app, by every team, forever.
 
 The power underneath is real. Declarative state with continuous reconciliation is what GitOps is built on, and I wouldn't give it up. The weight comes from what's piled on top: YAML that templates YAML, patches on the templates, and custom resources that each invent a small language of their own. Even the whimsy has aged. Pods, charts and nautical names were charming when the project was young; in a grown-up enterprise they read like a career professional still using the handle they picked at twelve.
 
@@ -35,6 +37,14 @@ Once you see it, it's the direction of most infrastructure work:
 - **AI agents:** the newest way to turn intent into the verbose middle layer, with review as the safety net.
 
 Intent in, configuration out, review in between. The verbose layer still exists; people just stop writing it by hand.
+
+Networking tried to sell this idea as *intent-based networking*, mostly inside one vendor's controller. The idea was right. Owning the intent yourself is the part that matters.
+
+## Where I've done it, and where I haven't
+
+My homelab has small versions of this already. DNS records are code on an open-source engine, and a helper of my own turns one line, a name and an address, into both the forward record and its matching reverse record, so one can't exist without the other. A pipeline pushes the result, and a nightly check fails if anyone changes a record by hand. Static sites on Kubernetes share one web server, so adding a site is one short file instead of a new set of manifests.
+
+The gap is just as visible. My one standalone app is the 150 lines above, written by hand. My DNS helper still takes an IPv4 address that a person typed, and the lab doesn't run IPv6 yet. A tool that turns a one-line app description into reviewed Flux manifests is the next thing I want to build.
 
 ## Who owns the layer in between
 
