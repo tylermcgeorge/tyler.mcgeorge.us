@@ -67,8 +67,8 @@ project:
     - "Built with an AI coding agent as pair engineer under guardrails: its own signed Git identity, read-only access to hosts, and every change a pull request I review through the same CI."
 
 skills:
-  - area: Architecture
-    items: HA and failure-scenario design; design review and risk assessment; security architecture and roadmaps
+  - area: Design
+    items: HA and failure-scenario design, design review, risk assessment, security architecture
   - area: Networking
     items: BGP, MP-BGP, OSPF, IS-IS, MPLS and VPLS, VRF, VXLAN, spine-leaf; Cisco, Juniper
   - area: Cloud
