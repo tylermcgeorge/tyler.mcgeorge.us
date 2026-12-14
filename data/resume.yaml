@@ -21,9 +21,9 @@ summary: >-
   the networks behind clients' bespoke managed environments. I led the
   GitOps provisioning pilot now spreading across teams and was network lead
   on our first Azure Local deployments. A former security architect, I
-  design controls in rather than leave them to another team. I run
-  infrastructure as reviewed code, test failure first, and bring AI into
-  operations under the same guardrails.
+  design controls in rather than leave them to another team. I'm
+  bringing NetDevOps and GitOps to my organization: infrastructure as
+  reviewed code, failure tested first, and AI under the same guardrails.
 
 experience:
   - company: TierPoint
