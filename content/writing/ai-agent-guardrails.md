@@ -39,4 +39,13 @@ Neither mistake reached anything that mattered, because each landed in a place b
 - **Start where change is already reviewed.** Teams that already manage systems as reviewed code, where every change is a proposal someone approves, can adopt agents with almost no new risk. Teams that change production by hand should fix that first, for people as much as for agents.
 - **Make the cost visible.** Agents spend time and usage; AI services bill by how much text they process. Measure them as you would any other resource, and favor focused work over wandering.
 
+## For the people who sign off
+
+If you're the person deciding whether your organization lets agents near its infrastructure, the guardrails above answer four questions you'll be asked.
+
+- **Risk.** The risk is set less by the model than by what it can touch. An agent that can only propose changes for review has a worst case of a rejected proposal, not an outage. Two risks are new with AI: an agent can be misled by instructions hidden in something it reads, such as a web page, a ticket or a log, and it can state something false with complete confidence, as mine did when it reported a failed update as live. The answers are the same: limit what it can reach, treat what it reads as information rather than orders, and verify its claims the way you'd verify anyone's.
+- **Compliance.** Separation of duties, change approval and audit trails already exist for people. An agent with its own identity, whose every change is a reviewed proposal, produces exactly the evidence auditors already ask for. The new decision is about data: what the agent may see, and which outside service processes it.
+- **Cost.** AI services bill by use, so cost scales with how much work, and how much wandering, you allow. The larger cost is often review: every proposal still needs a person's time. Budget for the reviewers, not just the subscription.
+- **Rollout.** Start with one team that already works through reviewed code. Give the agent read access and the ability to propose, nothing more. Widen its scope as its track record builds, the way you would a new hire's, and write down each mistake's fix as a rule.
+
 The agent isn't trustworthy because it's clever. The system is trustworthy because every change is visible, reviewed and reversible, and that was true before the agent arrived.
