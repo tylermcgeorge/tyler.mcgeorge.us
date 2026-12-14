@@ -16,7 +16,7 @@ In most of business, the same word is a judgment, and usually a judgment about a
 
 When those two meanings meet in a meeting, an engineer reporting a fact sounds like someone assigning blame, and a leader hearing blame reacts to it. Both are acting in good faith, and the conversation still goes wrong.
 
-## A success without failure is untested
+## Nothing works until it's failed
 
 Here's the belief underneath my use of the word: any story of success that never mentions failure is a hollow success.
 
