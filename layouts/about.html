@@ -2,9 +2,9 @@
 <article class="wrap prose">
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="kicker">{{ . }}</p>{{ end }}
-  {{ .Content }}
   <dl class="hobbies">
     {{ range hugo.Data.hobbies }}{{ $h := . }}<div><dt>{{ .name }}</dt><dd>{{ .text }}{{ with .link }} <a href="{{ relURL . }}">{{ $h.linkText }}</a>{{ end }}</dd></div>{{ end }}
   </dl>
+  {{ .Content }}
 </article>
 {{ end }}
