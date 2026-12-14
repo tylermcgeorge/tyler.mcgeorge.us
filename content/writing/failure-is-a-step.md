@@ -16,6 +16,14 @@ In most of business, the same word is a judgment, and usually a judgment about a
 
 When those two meanings meet in a meeting, an engineer reporting a fact sounds like someone assigning blame, and a leader hearing blame reacts to it. Both are acting in good faith, and the conversation still goes wrong.
 
+## Softer words
+
+After that feedback, I went looking for gentler words, and I overcorrected. These days I hear myself say things like "it didn't go anywhere" or "it didn't meet expectations, so they went another way". They're pleasantries. They keep the room comfortable, but they're closer to political positioning than to honest engineering, and they bury the one thing worth keeping: what we learned.
+
+I'd rather be upfront. A failure is an obstacle to navigate, and sometimes the right way around it is to shelve the idea or throw it out entirely. That's still progress, because the failure brought new information we didn't have before, and that information is invaluable. Softening the word makes it easier to skip the learning, and the learning is the whole point.
+
+The best answer I've found isn't a softer word but a more specific one: describe what happened. "The pilot ended without meeting its goal." "The failover didn't take over when the link dropped." Neither judges anyone, and neither hides anything.
+
 ## Nothing works until it's failed
 
 Here's the belief underneath my use of the word: any story of success that never mentions failure is a hollow success.
