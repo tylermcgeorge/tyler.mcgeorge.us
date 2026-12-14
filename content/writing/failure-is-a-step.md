@@ -40,6 +40,8 @@ I've spent much of my career being asked for designs that can't fail. I've alway
 
 What I took from them is the reason I still argue for simple designs, sometimes more firmly than people expect. A design is judged by how it behaves on its worst day and by how easy it is for someone else to run, not by how impressive it looked on the whiteboard.
 
+I haven't stopped asking "what if?", though. I've moved where I ask it. My [homelab](/homelab/) is where I have the freedom and the equipment to try a new pattern end to end, and to fail on purpose: pull the cable, stop the server, break the thing that's supposed to take over, and see what really happens. When something fails there, the only person it costs is me, and what I learn comes with me to the next design. That's the [failure planning](/projects/anycast-dns/) I'd want behind any design I hand to someone else.
+
 ## "Fail fast" isn't the whole of it
 
 For a while my status in our company's chat tool read "Fail fast to learn fast". I removed it when I discovered it was showing up as a notice in every conversation I was part of. That was a small failure of its own, and I learned from it quickly.
