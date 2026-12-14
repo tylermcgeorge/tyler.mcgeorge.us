@@ -6,7 +6,7 @@
   {{ .Content }}
   {{ with .RegularPages.ByDate.Reverse }}
   <ul class="list">
-    {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<span>{{ . }}</span>{{ end }}</li>{{ end }}
+    {{ range . }}<li>{{ with .Params.context }}<span class="context">{{ . }}</span>{{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<span>{{ . }}</span>{{ end }}</li>{{ end }}
   </ul>
   {{ end }}
 </article>

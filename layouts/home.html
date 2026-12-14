@@ -10,7 +10,7 @@
 {{ with site.GetPage "/writing" }}{{ $l = printf "%s\n## Writing\n\n" $l }}{{ range .RegularPages.ByDate.Reverse }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}{{ with .Params.madeWith }}{{ $l = printf "%s\n%s\n" $l (replace (replace . "[How and why](/writing/)." "") "  " " " | strings.TrimSpace) }}{{ end }}{{ end }}
 {{ $l = printf "%s\n## Work and projects\n\n" $l }}
 {{ with site.GetPage "/homelab" }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
-{{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
+{{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $ctx := "" }}{{ with .Params.context }}{{ $ctx = printf "(%s project) " . }}{{ end }}{{ $l = printf "%s- [%s](%s): %s%s\n" $l .Title .Permalink $ctx .Description }}{{ end }}
 {{ with site.GetPage "/designs" }}{{ $l = printf "%s\n## Optional\n\n- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
 {{ $l = printf "%s\n## Contact\n\n- Email: %s\n" $l $res.email }}{{ range $res.links }}{{ $l = printf "%s- %s: %s\n" $l .label .url }}{{ end }}
 {{ $llms := resources.FromString "llms.txt" $l }}
@@ -87,7 +87,7 @@
     <a class="card" href="{{ .RelPermalink }}"><span class="path">~/homelab</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
     {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}
-    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/projects/{{ .File.ContentBaseName }}</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/projects/{{ .File.ContentBaseName }}</span>{{ with .Params.context }}<span class="context">{{ . }}</span>{{ end }}<h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
   </div>
 </section>

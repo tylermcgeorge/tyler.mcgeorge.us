@@ -3,6 +3,7 @@ title: Anycast DNS with four layers of failover
 date: 2026-12-06
 description: Replacing a pair of hand-built DNS servers with health-checked anycast nodes built from code, and planning what answers when each layer fails.
 brief: "A single point of failure replaced with a service that keeps answering when servers fail, and servers rebuilt from code instead of repaired by hand. The real work was the planning: for every layer, deciding what answers when it fails before it happens, not during an outage."
+context: Homelab
 ---
 ## The problem
 
