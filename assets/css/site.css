@@ -103,6 +103,8 @@ kbd{font:inherit;color:var(--yellow)}
 .card{display:block;background:var(--panel);color:var(--ink);text-decoration:none;padding:20px 22px;border:1px solid var(--line);border-radius:4px}
 .card:hover{border-color:var(--orange);color:var(--ink)}
 .card .path{color:var(--blue);font-size:14px}
+/* Where a project was done: Homelab now, Professional later. */
+.context{display:block;width:fit-content;color:var(--yellow);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .4em}
 .card h2{font-size:20px;margin:.35em 0 .5em;color:var(--ink)}.card h2::before{content:none}
 .card:hover h2{color:var(--orange-ink)}
 .card p{margin:0;color:var(--mute);font-size:15px}

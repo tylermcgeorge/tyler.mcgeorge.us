@@ -1,5 +1,6 @@
 {{ define "main" }}
 <article class="wrap prose">
+  {{ with .Params.context }}<p class="context">{{ . }} project</p>{{ end }}
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="kicker">{{ . }}</p>{{ end }}
   {{ partial "brief.html" . }}
