@@ -24,6 +24,8 @@ I'd rather be upfront. A failure is an obstacle to navigate, and sometimes the r
 
 The best answer I've found isn't a softer word but a more specific one: describe what happened. "The pilot ended without meeting its goal." "The failover didn't take over when the link dropped." Neither judges anyone, and neither hides anything.
 
+So I'll keep saying *failure*. Not often, and not carelessly, but on purpose, because it's how I think about getting to success. When you hear me say something failed, I'm not passing a verdict. I'm pointing at the step we just took.
+
 ## Nothing works until it's failed
 
 Here's the belief underneath my use of the word: any story of success that never mentions failure is a hollow success.
