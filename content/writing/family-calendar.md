@@ -16,6 +16,14 @@ Breaches aren't the only risk. For many of those companies, the data is the busi
 
 And the trade is getting harder to refuse. More and more, convenience comes only with an account, an app and a data-sharing agreement nobody reads. Schools require their apps, appliances stop working without their cloud service, and saying no often means doing without. Most families, mine included, end up choosing which trades to make, not whether to make any.
 
+## The engineer and the parent
+
+My kids' sports leagues organize practices, games and team messages on online platforms. The engineer in me reads the sign-up form and sees what a breach would expose: a child's name, where they'll be and when, the names of the adults they trust, and, if you take the platform up on its offer, a photo.
+
+The parent in me wants my kids to have a childhood with their friends. Schedule changes, team news and get-togethers all go through that platform. Refusing to sign up means being out of the loop, and my kids missing out.
+
+And what would I say to the other parents? I don't have the time or the platform to explain personal data governance from the sidelines, and I doubt I could do it without sounding like a lunatic. That's the trade at its sharpest: there's no option that is both private and part of the team.
+
 ## Count the hands
 
 What worries me isn't whether one of those companies will have a breach. It's *how often* I'll be caught up in one. Every company that holds your data is another chance for it to leak, and the chances add up. Ten companies mean roughly ten times the exposure, and the smallest, newest one usually has the weakest security.
