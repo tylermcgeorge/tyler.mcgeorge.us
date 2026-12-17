@@ -24,6 +24,8 @@ The parent in me wants my kids to have a childhood with their friends. Schedule 
 
 And what would I say to the other parents? I don't have the time or the platform to explain personal data governance from the sidelines, and I doubt I could do it without sounding like a lunatic. That's the trade at its sharpest: there's no option that is both private and part of the team.
 
+So we sign up, and we give the platform as little as it needs: no photos, and first names only where we can. We'd leave out our RSVPs too, if the coaches didn't need them all in one place. Then we cross our fingers that the company takes security seriously, while the realist in me repeats that a breach is a question of *when*, not *if*. What we don't hand over can't leak.
+
 ## Count the hands
 
 What worries me isn't whether one of those companies will have a breach. It's *how often* I'll be caught up in one. Every company that holds your data is another chance for it to leak, and the chances add up. Ten companies mean roughly ten times the exposure, and the smallest, newest one usually has the weakest security.
