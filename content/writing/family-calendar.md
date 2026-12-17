@@ -36,7 +36,7 @@ The lesson is one I've seen at work many times: a tool's privacy setting is a pr
 
 ## Least privilege, at kid height
 
-The shopping list used to be editable from the kitchen screen. The kids found that out quickly, and the list kept changing. On the kitchen screen it's now read-only, and grown-ups edit it from their phones. It'll stay that way until the screen can tell who is using it.
+The shopping list used to be editable from the kitchen screen. The kids found that out quickly. Among the groceries we found "111111111111", "pet cat" and "farts". On the kitchen screen it's now read-only, and grown-ups edit it from their phones. It'll stay that way until the screen can tell who is using it.
 
 The parent views of the lunch and chores pages sit behind a PIN. *Least privilege*, the security principle that everyone gets only the access they need, turns out to apply at home too. The difference is that at home you learn it from the shopping list, not an audit finding.
 
