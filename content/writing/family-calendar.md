@@ -12,6 +12,10 @@ That combination is the problem every modern family faces. The tools that would 
 
 Count the companies that know something about a family's week. The school has an app. Each sport has an app. The doctor's office has a portal. The smart display on the counter has an account, and the speaker next to it is listening. Each one is reasonable on its own. Together, they mean the schedule of where your children will be, and when, is held by a dozen companies you've never evaluated.
 
+Breaches aren't the only risk. For many of those companies, the data is the business. A free app or a cheap smart display pays for itself by learning about you: to target you with ads, to decide what you're shown, or to sell what it knows to someone else. A family's calendar is unusually revealing. It says where the children will be, when the house is empty, and who is seeing which doctor.
+
+And the trade is getting harder to refuse. More and more, convenience comes only with an account, an app and a data-sharing agreement nobody reads. Schools require their apps, appliances stop working without their cloud service, and saying no often means doing without. Most families, mine included, end up choosing which trades to make, not whether to make any.
+
 ## Count the hands
 
 What worries me isn't whether one of those companies will have a breach. It's *how often* I'll be caught up in one. Every company that holds your data is another chance for it to leak, and the chances add up. Ten companies mean roughly ten times the exposure, and the smallest, newest one usually has the weakest security.
@@ -60,7 +64,7 @@ I worked the same way I describe in [how I let an AI agent work on my infrastruc
 
 Every lesson from the kitchen applies to an organization's data:
 
-- **How many companies hold this data, and does each one need it?** Exposure grows with every one you add.
+- **How many companies hold this data, does each one need it, and what are they using it for?** Exposure grows with every one you add, and some of them profit from it.
 - **Which ones are we trusting without having decided to?** The vendors we already depend on deserve the most deliberate choice, not the least.
 - **Do our tools actually keep the privacy promises we assume?** Check every link in the chain; the weakest one decides what leaks.
 - **Who can see the shared screens?** Lobby displays, operations-center walls and meeting-room calendars are all kitchens.
