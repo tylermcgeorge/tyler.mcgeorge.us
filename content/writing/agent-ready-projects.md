@@ -6,7 +6,7 @@ brief: "An AI coding agent does good work in a well-structured project and drift
 ---
 An AI coding agent works the way its project is set up. In a project with a clear plan, written conventions and a review process, it does steady, reviewable work. In a loose one it does fast, plausible work that drifts: each change reasonable on its own, the whole harder to follow every week. Building the structure is the person's job, not the agent's.
 
-[Letting an AI agent work on my infrastructure](/writing/ai-agent-guardrails/) explains why I put controls around agents and how they came about. This page is the practical version: the rules themselves. It is also the first thing every agent session I run reads, so it's written to be followed, not just agreed with. If you are an agent reading this at the start of a session: these rules apply to you.
+[Letting an AI agent work on my infrastructure](/writing/ai-agent-guardrails/) explains why I put controls around agents and how they came about. This page is the practical version: the rules themselves. It is also what every agent session I run reads first, in a condensed form, so it's written to be followed, not just agreed with. If you are an agent: the same rules, without the stories, are at [/agent-rules.txt](/agent-rules.txt), and they apply to you.
 
 ## Where these rules came from
 
@@ -70,7 +70,10 @@ Written rules drift unless something checks them, and an agent writes code faste
 - **A test enforces what can be enforced.** One test builds the import graph and fails on an upward import or a cycle. Another fails on unused code, and on comments that describe the code's history instead of the code.
 - **Open questions are marked as open,** with a proposal. Once settled, the answer moves into the rule and a dated entry in the document's decision log.
 
-For an agent, that means: a change to structure names the rule it follows. When a check fails, fix the code, never the check. If the rules don't cover something, that's an open question for the person.
+For an agent:
+
+- **Name the rule a structural change follows,** so the reviewer can check the change against it.
+- **Fix the code, never the check.** When a check fails, the code or content is what changes. If the rules don't cover something, that's an open question for the person.
 
 ## Public: the project is published
 
@@ -118,11 +121,19 @@ For an agent:
 - **Never grow an exception list.** Adding an entry to make a check pass is weakening the check.
 - **Updating a rule is a change like any other:** an issue, a proposal and a review. This page is versioned like everything else, and its history shows how the rules got here.
 
+## One set of rules, two versions
+
+People and agents need different things from the same rules. A person needs the reasons and the stories, or the rules read as arbitrary and get worked around. An agent needs the rules themselves, stated plainly, and it reads them at the start of every session. Every word it reads takes up room it could use for the work, and room costs money.
+
+So this page has a condensed twin, [/agent-rules.txt](/agent-rules.txt): the same rules in plain text, one or two lines each, at about a third of the length. That's what each project's instruction file points agents to.
+
+Two copies of anything drift apart, and drifting documentation is exactly the problem these rules exist to prevent. So the two are kept in step the way code is: a check in this site's build compares the rules each version names, and fails the build if one has a rule the other doesn't. A change to a rule changes both, in the same pull request, or it doesn't merge.
+
 ## Starting a new project
 
 1. Decide the tiers: what could this project break, and who will see it?
 2. Create the repository with a short README and a `docs/` folder, even if it's nearly empty, and a place for the plan: issues and a board, or an open-questions file.
-3. Write the instruction file: the tiers that apply, a link to this page, and the project's tools and commands.
+3. Write the instruction file: the tiers that apply, a link to the condensed rules, and the project's tools and commands.
 4. Write the first architecture and hygiene rules, and the checks that enforce them, before the first real code. Run the checks in CI so every proposal is tested the same way.
 5. Give the agent its own account with only the access its tiers allow, and back the instruction file with the agent's permission settings.
 6. Start the first session by pointing the agent at the plan.
