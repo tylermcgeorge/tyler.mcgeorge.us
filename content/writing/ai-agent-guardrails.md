@@ -8,6 +8,16 @@ For the past few months an AI coding agent has worked on my homelab and on this 
 
 My answer turned out to be unexciting: the agent gets the same controls I'd give a capable new engineer on their first week. None of them are specific to AI.
 
+## How I got here
+
+None of this was in place on day one. My first request was small: I opened an existing project and asked the agent why a particular bug was happening. It answered, offered to fix it, and within minutes had worked through the remaining bugs too, in files I hadn't even opened.
+
+That was impressive, and it was also the first warning. Changes were happening faster than I was following them, and if I wasn't careful, some would be changes I hadn't asked for. So I moved the work onto separate branches, where I could at least see what changed. Those changes still carried my name, though. After the first day, I asked the agent itself how to put more control around it. Its own account and signing key, and the propose-and-review workflow below, followed naturally.
+
+The next lesson was about memory. At first, everything the agent needed to know lived inside one working session. Sessions fill up, and a summary handed to a fresh one carries only so much, so I kept running out of room and repeating myself. Moving the plans out of the sessions changed that. Ideas, priorities and work in progress now live in an issue tracker and a project board, where any session, or any person, can pick them up. The session stopped being the roadmap. The last piece was the agent's own notes between sessions, which became the final guardrail below.
+
+Each guardrail started as a small surprise like these.
+
 ## The guardrails
 
 **Its own identity.** The agent has its own account, separate from mine, and puts its own digital signature on every change it makes. Everything it does is attributed to it, its access can be revoked without touching mine, and the history shows at a glance which changes a person wrote and which an agent proposed.
@@ -31,6 +41,12 @@ The obvious wins are speed and stamina: drafting, refactoring, chasing a failing
 It does make mistakes. In one session it added to a change I had already approved and applied, which quietly brought back a workspace I had cleaned up. In another it told me an update to this site was live when the update had actually failed: it had checked that the old text was gone rather than that the new text was there, and the old text was stored in a form its check didn't recognize.
 
 Neither mistake reached anything that mattered, because each landed in a place built to catch it: a review, a pipeline, a person checking the result. The fix both times was a better check, written into the agent's instructions, not less trust. That is the same way a good team improves after an incident, and it's the point. Guardrails aren't there because the agent is bad. They're there because every engineer, human or not, eventually makes the mistake you didn't plan for.
+
+## What my job became
+
+The way I work changed as fast as the tooling did. I started with "fix this one thing". Then it was "I want to do X; how should I do it?", followed by walking the agent through the answer one step at a time. Now it feels more like being a product director or a development manager: I hand the agent a task from the issue tracker, and when its proposal is ready, I review it and we discuss the result.
+
+The more of this I do, the less I hold the fine details in my head, and the more I watch the architecture: how the pieces we're building fit together. The agent is a very capable junior engineer. It can produce mature-looking code quickly, but left to itself it drifts into design sprawl and inefficient patterns, each change reasonable on its own and the whole growing harder to follow. So in one project I've written down code hygiene and architecture rules that every change has to meet. Rules like that matter more now than ever. My job has become keeping the architecture clean and the documentation honest. That's an architect's job, and agents are making it everyone's.
 
 ## What this suggests for a company
 
