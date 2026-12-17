@@ -2,21 +2,29 @@
 title: How I set up a project for an AI agent
 date: 2026-12-17
 description: The rules every AI agent follows in my projects, stacked in tiers by what a project can break, and the parts of the work that stay with the person.
-brief: "An AI coding agent does good work in a well-structured project and drifts in a loose one, and building that structure is the person's job. Mine is one short set of rules every agent reads first: plans live in the project, not in a chat; the person makes the decisions and approves every change; documentation is part of the change; and decisions are written down. Every change is proposed for a person to review, and architecture rules are backed by tests. Projects that can break more add stricter tiers on top: publishing rules, and hands off live systems. The rules cost little to write, and they make an agent's work as reviewable as anyone else's."
+brief: "An AI coding agent does good work in a well-structured project and drifts in a loose one, and building that structure is the person's job. Mine is one short set of rules every agent reads first: plans live in the project, not in a chat; the person makes the decisions and approves every change; documentation is part of the change; and decisions are written down. Every change is proposed for a person to review, and architecture rules are backed by tests. Where a small mistake could ripple into wider disruption or cause a catastrophic failure, the controls get stronger: an additional tier of rules on top, for anything published and for anything that changes live systems. The rules cost little to write, and they make an agent's work as reviewable as anyone else's."
 ---
 An AI coding agent works the way its project is set up. In a project with a clear plan, written conventions and a review process, it does steady, reviewable work. In a loose one it does fast, plausible work that drifts: each change reasonable on its own, the whole harder to follow every week. Building the structure is the person's job, not the agent's.
 
 [Letting an AI agent work on my infrastructure](/writing/ai-agent-guardrails/) explains why I put controls around agents and how they came about. This page is the practical version: the rules themselves. It is also the first thing every agent session I run reads, so it's written to be followed, not just agreed with. If you are an agent reading this at the start of a session: these rules apply to you.
 
+## Where these rules came from
+
+My first project with Claude Code was Boardroom Live, an on-screen overlay and console for recording board games. It started before I used a coding assistant at all, as a single-file overlay for one game. With the agent, it grew within weeks into real software, with all the concerns of any mature codebase: several games, a web API, sign-in, and separate development, QA (quality assurance, for testing) and production instances.
+
+The agent did amazing work, unbelievably quickly. It also showed me its limits. The architecture got muddy, one reasonable change at a time. The documentation described behavior that had since changed, listed features as future work that were already built, and still described approaches we had explored and then abandoned. The code was outrunning everything meant to explain it.
+
+The working practices on this page started there, as fixes for those problems, and they have kept evolving since.
+
 ## One baseline, stricter tiers on top
 
 My projects range from my homelab's core infrastructure (the code that defines my servers, network and storage) to board game designs and 3D-printed organizers. One rulebook for all of them would be too strict for a game or too loose for the network. A separate rulebook per kind of project would multiply and drift apart.
 
-So the rules come in tiers, chosen by what a project can break rather than by what kind of project it is:
+So the rules come in tiers, chosen not by what kind of project it is but by how far a small mistake could spread. A slip in a board game's rules costs an evening's playtest. The same slip in DNS or storage can take down everything that depends on it, or lose data for good. Where a small mistake could ripple into wider disruption or cause a catastrophic failure, the project needs stronger controls: an additional tier of rules on top of the baseline.
 
 - **Baseline:** every project. How work is planned, proposed, reviewed, decided and documented.
 - **Public:** the project is published, so everything in it is visible to anyone.
-- **Live systems:** the project changes real infrastructure that other things depend on.
+- **Live systems:** the project changes real infrastructure that other things depend on, where one mistake can spread or be impossible to undo.
 
 Tiers stack. A board game I design alone in a private repository needs only the baseline, and that baseline already includes review: even there, the agent proposes and I approve. A public tool adds the publishing rules; my homelab's infrastructure adds the rules for live systems. Each project has its own instruction file, `CLAUDE.md` (`AGENTS.md` for other agents), at the top of its repository. That file says which tiers apply and adds what's specific to the project: its accounts and tools, its design rules, its decisions so far.
 
@@ -56,7 +64,7 @@ Tiers answer what a project can break. A second question is whose work it is. A 
 
 ## Architecture rules that check themselves
 
-Written rules drift unless something checks them, and an agent writes code faster than a person can check by eye. The project where I learned this, a console for running board games on stream, keeps its architecture in one document and backs it with tests. Its rules came after a lot of its code; in a new project they come first, before there's code to break them.
+Written rules drift unless something checks them, and an agent writes code faster than a person can check by eye. Boardroom Live is where I learned this. Its architecture now lives in one document, backed by tests. Its rules came after a lot of its code; in a new project they come first, before there's code to break them.
 
 - **The rules describe structure, not files.** Which layers exist, what each may import, where state changes, how a new game plugs in. Each rule says why it exists, often naming the bug that prompted it.
 - **A test enforces what can be enforced.** One test builds the import graph and fails on an upward import or a cycle. Another fails on unused code, and on comments that describe the code's history instead of the code.
@@ -102,7 +110,7 @@ The rules above tell an agent how to work. These are the parts I don't hand over
 
 These rules aren't finished, and they won't be. They change for two reasons. I learn: my thinking has moved quickly, and some of my projects predate an agent account, a tracker or this page. And the tools change: agents gain features, handle more on their own, and develop their own ways of working. A rule written for last year's agent can be unnecessary for this year's, or a check the tool now does better itself, while new abilities need rules nobody had to write before.
 
-The board-game console shows how to bring a new rule into existing work without stopping everything. When its architecture tests arrived, the code already broke some of the rules. Rather than fix everything at once or exempt the old code forever, the test lists each existing violation, with the change expected to remove it. A new violation fails the test, and so does an entry that's been fixed but not removed. The list can only shrink: old debt stays visible, and it can't grow. The same pattern works for any new rule: record what doesn't meet it today, allow nothing new, and pay the rest down.
+Boardroom Live also shows how to bring a new rule into existing work without stopping everything. When its architecture tests arrived, the code already broke some of the rules. Rather than fix everything at once or exempt the old code forever, the test lists each existing violation, with the change expected to remove it. A new violation fails the test, and so does an entry that's been fixed but not removed. The list can only shrink: old debt stays visible, and it can't grow. The same pattern works for any new rule: record what doesn't meet it today, allow nothing new, and pay the rest down.
 
 For an agent:
 
