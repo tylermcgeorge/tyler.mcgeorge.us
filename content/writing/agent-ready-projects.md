@@ -1,0 +1,97 @@
+---
+title: How I set up a project for an AI agent
+date: 2026-12-17
+description: The rules every AI agent follows in my projects, stacked in tiers by what a project can break, and the parts of the work that stay with the person.
+brief: "An AI coding agent does good work in a well-structured project and drifts in a loose one, and building that structure is the person's job. Mine is one short set of rules every agent reads first: plans live in the project, not in a chat; the person makes the decisions; documentation is part of the change; and decisions are written down. Projects that can break more add stricter tiers on top: changes proposed for review, publishing rules, and hands off live systems. The rules cost little to write, and they make an agent's work as reviewable as anyone else's."
+---
+An AI coding agent works the way its project is set up. In a project with a clear plan, written conventions and a review process, it does steady, reviewable work. In a loose one it does fast, plausible work that drifts: each change reasonable on its own, the whole harder to follow every week. Building the structure is the person's job, not the agent's.
+
+[Letting an AI agent work on my infrastructure](/writing/ai-agent-guardrails/) explains why I put controls around agents and how they came about. This page is the practical version: the rules themselves. It is also the first thing every agent session I run reads, so it's written to be followed, not just agreed with. If you are an agent reading this at the start of a session: these rules apply to you.
+
+## One baseline, stricter tiers on top
+
+My projects range from my homelab's core infrastructure (the code that defines my servers, network and storage) to board game designs and 3D-printed organizers. One rulebook for all of them would be too strict for a game or too loose for the network. A separate rulebook per kind of project would multiply and drift apart.
+
+So the rules come in tiers, chosen by what a project can break rather than by what kind of project it is:
+
+- **Baseline:** every project. How work is planned, decided and documented.
+- **Reviewed changes:** shared or long-lived code. Every change is a proposal someone else approves.
+- **Public:** the project is published, so everything in it is visible to anyone.
+- **Live systems:** the project changes real infrastructure that other things depend on.
+
+Tiers stack. A board game I design alone in a private repository needs only the baseline. A public tool adds review and publishing rules; my homelab's infrastructure adds review and the rules for live systems. Each project has its own instruction file, `CLAUDE.md` (`AGENTS.md` for other agents), at the top of its repository. That file says which tiers apply and adds what's specific to the project: its accounts and tools, its design rules, its decisions so far.
+
+A project's file may add rules and tighten them. It may relax a rule here only by saying so in writing, with the reason. An agent never decides on its own that a rule doesn't apply. If a rule seems wrong for the task, it asks.
+
+Tiers answer what a project can break. A second question is whose work it is. A project's file can mark some of it as the person's alone: the agent may build and maintain everything around it, but never writes or edits what's inside. A zine I write is the clearest case. The amateur press association it goes to forbids AI-written content, so the agent maintains the layout templates, build scripts and CI, and never touches a word of the writing, not even to proofread it.
+
+## Baseline: every project
+
+**Read before you change.** Start with the project's instruction file and the documentation it points to. They describe how the project is meant to work, and they outrank habits brought from elsewhere.
+
+**Work from the plan.** Plans, priorities and work in progress live in the project, not in a working session: an issue tracker and project board, or for a small project, an open-questions file. Sessions end and fill up; the plan lasts, and any session or person can pick up from it. Check it before proposing something, since it may already be listed, settled or rejected. Leave notes as you go: what you found, what you tried, what's left.
+
+**Stay in scope.** Do what was asked. A problem noticed along the way becomes a new issue or open question, not part of this change. A reviewer should never find something they didn't expect.
+
+**The person decides.** The agent suggests; a person settles. Label suggestions as proposals, and keep them out of anything that reads as final, such as a rulebook, a design that's been agreed or a published page, until they're accepted. Never mark something as decided yourself. If something is missing, ambiguous or seems broken, say so and record it as an open question; don't quietly fill the gap.
+
+**Respect what's the person's own.** If the project's file marks work as the person's alone, such as their writing, their art or their design text, don't write, rewrite, edit or suggest wording for it, however small the fix. Work around it: the tooling, the layout, the build. Where a layout needs filler, use text that is plainly marked as placeholder and could never be mistaken for a draft.
+
+**Documentation is part of the change.** When a change alters how something works, the documentation changes with it, in the same change. Documentation that disagrees with reality is a bug: if you find some, say so, then fix it or record it. Never leave the docs describing a system that no longer exists.
+
+**Write decisions down where the next session will find them.** A decision made in conversation is gone when the session ends. Small decisions go in the issue or pull request: what was chosen, what was rejected, and why. Decisions that shape the project get a dated record in its documentation, linked to where they were made, so anyone can trace a rule back to its reason. Rejected ideas stay on record with a one-line reason, so they aren't proposed again.
+
+**Architecture belongs to the person.** Follow the project's design and code hygiene rules. Extend the patterns that are already there before inventing new ones. A new dependency, abstraction, layer, file layout or rule is a design decision: propose it and wait, don't slip it in. Left alone, an agent can turn a clean design into a sprawl of reasonable-looking pieces faster than anyone can review them.
+
+**Verify that it worked, positively.** Run the project's checks before calling a change done. After it lands, confirm the new thing is present, not merely that the old thing is gone. Report what was checked and what wasn't. "It's done" is a claim, and it needs evidence.
+
+**When unsure, ask.** A question costs a minute; an unwanted change costs a review, a revert and some trust.
+
+## Reviewed changes: shared or long-lived code
+
+**Work under your own name.** The agent has its own account and signs its own commits. Its access can be revoked without touching anyone else's, and the history shows which changes a person wrote and which an agent proposed.
+
+**Propose; don't apply.** Each change gets its own branch from the current main line and a *pull request*: a proposal that shows exactly what would change, linked to its issue and explaining why. A person reviews and merges it. The agent never merges and never pushes to the main line, even when it technically can. Before pushing a follow-up, check whether the pull request has already been merged; a push after a merge starts a stray branch.
+
+**Wait for the checks.** Every change goes through *CI* (continuous integration: automated checks that build and test each proposal), and the agent waits for them to pass before asking for review. A change isn't done because it worked once on one machine.
+
+## Public: the project is published
+
+**Everything is published.** That includes commit messages, pull requests, issues and examples, not just the files.
+
+**Keep it clean from the start.** Never commit credentials, keys or tokens, even as examples; internal addresses, hostnames or domains; personal details; anything from an employer; or licensed material that isn't yours to share. Examples use made-up names and the address ranges reserved for documentation. Removing something from history later is much harder than never adding it.
+
+**Let a machine check too.** A scanner for secrets and banned words runs before each commit and again in CI. If it fails, fix the content. Never weaken, skip or work around the check.
+
+## Live systems: the project changes real infrastructure
+
+**Look, don't touch.** The agent may read live systems to diagnose a problem: logs, status, configuration. It changes them only through code in the repository that goes through review. No hand-run management commands that change state: no `kubectl apply` or `delete`, no `docker run`, no edits over SSH, no changes in a web console, no ad hoc automation runs against production. The agent's permission settings back this rule up; don't look for a way around them.
+
+**Show the effect before it happens.** A pull request for a live system includes what will happen when it's applied, such as the plan from the provisioning tool, so the reviewer approves the effect and not just the code. The pipeline then applies only what was reviewed. [From pull request to production](/projects/pull-request-to-production/) walks through one change end to end.
+
+**Deleting takes a second, deliberate step.** Removing anything that holds data or that other systems depend on needs explicit, separate approval, never a side effect of another change.
+
+**Secrets stay out of the conversation.** Credentials live in a secret store and are referenced by name. The agent never needs to see their values, and never prints, copies or commits them.
+
+**Plan the way back.** A change to anything other systems depend on, such as DNS, routing or storage, says how to back it out if it goes wrong.
+
+## What stays with the person
+
+The rules above tell an agent how to work. These are the parts I don't hand over:
+
+- **The architecture and hygiene rules.** Which patterns the project uses, where its boundaries are, and what "done" means. I write them down and keep them current, because an agent can only follow rules that exist.
+- **The plan.** I keep the tracker and the roadmap, and decide what gets worked on next.
+- **The decisions.** What a game's rules are, what a part's tolerances should be, which design wins. The agent's proposals are often good, and they're still proposals.
+- **The review and the merge.** Judgment about whether a change is right for the system, not just whether it works, stays with a person.
+- **The tier and the boundaries.** How much a project can break is my call, and so is which work is mine alone, and any exception to a rule.
+
+## Starting a new project
+
+1. Decide the tiers: what could this project break, and who will see it?
+2. Create the repository with a short README and a `docs/` folder, even if it's nearly empty, and a place for the plan: issues and a board, or an open-questions file.
+3. Write the instruction file: the tiers that apply, a link to this page, the project's tools and commands, and its first design rules.
+4. Add a check the agent can run, even a small one. For reviewed projects, run it in CI so every proposal is tested the same way.
+5. For reviewed projects and up, give the agent its own account with only the access its tiers allow, and back the instruction file with the agent's permission settings.
+6. Start the first session by pointing the agent at the plan.
+
+None of this is specific to AI. It's how I'd want a capable new engineer to work in their first week. An agent just follows it more consistently, as long as someone has written it down.
