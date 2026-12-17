@@ -6,11 +6,15 @@ pull requests and issues, is published.
 
 ## The rules
 
-Read **https://tyler.mcgeorge.us/agent-rules.txt** first (the full version,
-with reasons: https://tyler.mcgeorge.us/writing/agent-ready-projects/). This
-repository follows the **baseline** and **public** tiers. This file adds what's
-specific to it. Where this file disagrees with those rules, point out the
-difference and propose an update.
+The shared agent rules load at the start of every session, from a local copy
+that the user-level `~/.claude/CLAUDE.md` imports and a session-start hook
+refreshes from the GitHub mirror. If they haven't loaded, read
+https://raw.githubusercontent.com/tylermcgeorge/tyler.mcgeorge.us/main/static/agent-rules.txt
+(the full version, with reasons, is
+https://tyler.mcgeorge.us/writing/agent-ready-projects/). This repository
+follows the **baseline** and **public** tiers. This file adds what's specific
+to it. Where this file disagrees with those rules, point out the difference
+and propose an update.
 
 ## Public content
 
