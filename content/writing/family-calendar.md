@@ -68,7 +68,7 @@ This is the part that applies most directly to work. People don't adopt a tool b
 
 What I started with was a partly working copy of a commercial display's look, running on a different platform. It showed a calendar, and not much else. Everything since, from the lunch menu and printer to the chores, night mode and the privacy filtering, I built with Claude as my coding partner.
 
-I worked the same way I describe in [how I let an AI agent work on my infrastructure](/writing/ai-agent-guardrails/). Every change is a pull request I review, and an automated check confirms the configuration is valid before anything goes live. New features go on a test copy of the dashboard before they reach the kitchen. Claude takes a backup before larger changes and asks before installing anything. The ideas and the privacy rules are mine; Claude made it possible to build them in weeks, in evenings, rather than over years.
+I worked the same way I describe in [how I let an AI agent work on my infrastructure](/writing/ai-agent-guardrails/). Every change is a pull request I review, and an automated check confirms the configuration is valid before anything goes live. New features go on a test copy of the dashboard before they reach the kitchen. Claude takes a backup before larger changes and asks before installing anything. The ideas and the privacy rules are mine; Claude made it possible to build them in weeks rather than years.
 
 ## What it means beyond the kitchen
 
