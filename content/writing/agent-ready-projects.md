@@ -72,7 +72,11 @@ For an agent, that means: a change to structure names the rule it follows. When 
 
 ## Live systems: the project changes real infrastructure
 
-**Look, don't touch.** The agent may read live systems to diagnose a problem: logs, status, configuration. It changes them only through code in the repository that goes through review. No hand-run management commands that change state: no `kubectl apply` or `delete`, no `docker run`, no edits over SSH, no changes in a web console, no ad hoc automation runs against production. The agent's permission settings back this rule up; don't look for a way around them.
+**Look, don't touch.** The agent may connect to live systems, over SSH for example, and run commands that only read: logs, status, configuration, the state of containers and services. It changes them only through code in the repository that goes through review. No hand-run command that changes state, even where its account has the rights to run one: no `kubectl apply` or `delete`, no `docker run`, `restart` or `rm`, no edits over SSH, no changes in a web console, no ad hoc automation runs against production. The agent's permission settings back this rule up; don't look for a way around them.
+
+**No `sudo` unless asked.** Never try elevated privileges on your own initiative, not even to read something. If the person asks for it, the permission covers only that request, within the rules of that conversation, and ends with it.
+
+**Looking has a cost; watch the load.** Inspection isn't free. A broad log search, a scan of every container or a query run in a loop can slow a system down, and the system being diagnosed is often the one already struggling. Check the load before anything heavy and watch it while working. Prefer narrow, bounded queries: a time window, a line limit, one service at a time. If the load climbs, stop and say so. Keeping the system running matters more than finishing the diagnosis.
 
 **Show the effect before it happens.** A pull request for a live system includes what will happen when it's applied, such as the plan from the provisioning tool, so the reviewer approves the effect and not just the code. The pipeline then applies only what was reviewed. [From pull request to production](/projects/pull-request-to-production/) walks through one change end to end.
 
