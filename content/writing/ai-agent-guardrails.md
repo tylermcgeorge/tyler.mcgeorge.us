@@ -8,6 +8,16 @@ For the past few months an AI coding agent has worked on my homelab and on this 
 
 My answer turned out to be unexciting: the agent gets the same controls I'd give a capable new engineer on their first week. None of them are specific to AI.
 
+## How I got here
+
+None of this was in place on day one. My first request was small: I opened an existing project and asked the agent why a particular bug was happening. It answered, offered to fix it, and within minutes had worked through the remaining bugs too, in files I hadn't even opened.
+
+That was impressive, and it was also the first warning. Changes were happening faster than I was following them, and if I wasn't careful, some would be changes I hadn't asked for. So I moved the work onto separate branches, where I could at least see what changed. Those changes still carried my name, though. After the first day, I asked the agent itself how to put more control around it. Its own account and signing key, and the propose-and-review workflow below, followed naturally.
+
+The next lesson was about memory. At first, everything the agent needed to know lived inside one working session. Sessions fill up, and a summary handed to a fresh one carries only so much, so I kept running out of room and repeating myself. Moving the plans out of the sessions changed that. Ideas, priorities and work in progress now live in an issue tracker and a project board, where any session, or any person, can pick them up. The session stopped being the roadmap. The last piece was the agent's own notes between sessions, which became the final guardrail below.
+
+Each guardrail started as a small surprise like these.
+
 ## The guardrails
 
 **Its own identity.** The agent has its own account, separate from mine, and puts its own digital signature on every change it makes. Everything it does is attributed to it, its access can be revoked without touching mine, and the history shows at a glance which changes a person wrote and which an agent proposed.
