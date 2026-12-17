@@ -31,6 +31,9 @@ jobs:
           tar -xJf typst.tar.xz -C "$bin" --strip-components=1 typst-x86_64-unknown-linux-musl/typst
           echo "$bin" >> "$GITHUB_PATH"
 
+      - name: Agent rules match the essay
+        run: scripts/check-agent-rules.sh
+
       - name: Resume PDF
         run: |
           typst --version
