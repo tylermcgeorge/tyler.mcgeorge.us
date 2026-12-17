@@ -54,14 +54,13 @@ Tiers answer what a project can break. A second question is whose work it is. A 
 
 ## Architecture rules that check themselves
 
-Written rules drift unless something checks them, and an agent writes code faster than a person can check by eye. The project where I learned this, a console for running board games on stream, keeps its architecture in one document and backs it with tests:
+Written rules drift unless something checks them, and an agent writes code faster than a person can check by eye. The project where I learned this, a console for running board games on stream, keeps its architecture in one document and backs it with tests. Its rules came after a lot of its code; in a new project they come first, before there's code to break them.
 
 - **The rules describe structure, not files.** Which layers exist, what each may import, where state changes, how a new game plugs in. Each rule says why it exists, often naming the bug that prompted it.
 - **A test enforces what can be enforced.** One test builds the import graph and fails on an upward import or a cycle. Another fails on unused code, and on comments that describe the code's history instead of the code.
-- **Known violations are listed, and the list only shrinks.** A new violation fails the test, and so does an entry that's been fixed but not removed. Old debt is visible, and it can't grow.
 - **Open questions are marked as open,** with a proposal. Once settled, the answer moves into the rule and a dated entry in the document's decision log.
 
-For an agent, that means: a change to structure names the rule it follows. When a check fails, fix the code, never the check, and never add an entry to a known-violations list to make a test pass. If the rules don't cover something, that's an open question for the person.
+For an agent, that means: a change to structure names the rule it follows. When a check fails, fix the code, never the check. If the rules don't cover something, that's an open question for the person.
 
 ## Public: the project is published
 
@@ -93,18 +92,24 @@ The rules above tell an agent how to work. These are the parts I don't hand over
 - **The review and the merge.** Judgment about whether a change is right for the system, not just whether it works, stays with a person.
 - **The tier and the boundaries.** How much a project can break is my call, and so is which work is mine alone, and any exception to a rule.
 
-## Older projects
+## Rules that change
 
-My thinking about all of this changed quickly, and it's still changing. The board-game console had pull requests from its second day, but its commits went out under my name and its plans lived in a to-do file. Some of my projects still predate an agent account, or a tracker, or this page. This page is versioned like everything else, and its history shows how the rules got here.
+These rules aren't finished, and they won't be. They change for two reasons. I learn: my thinking has moved quickly, and some of my projects predate an agent account, a tracker or this page. And the tools change: agents gain features, handle more on their own, and develop their own ways of working. A rule written for last year's agent can be unnecessary for this year's, or a check the tool now does better itself, while new abilities need rules nobody had to write before.
 
-When a project's own file is older than this page and disagrees with it, an agent doesn't quietly pick one. It points out the difference and proposes an update. Bringing an old project up to standard is a change like any other: an issue, a proposal and a review.
+The board-game console shows how to bring a new rule into existing work without stopping everything. When its architecture tests arrived, the code already broke some of the rules. Rather than fix everything at once or exempt the old code forever, the test lists each existing violation, with the change expected to remove it. A new violation fails the test, and so does an entry that's been fixed but not removed. The list can only shrink: old debt stays visible, and it can't grow. The same pattern works for any new rule: record what doesn't meet it today, allow nothing new, and pay the rest down.
+
+For an agent:
+
+- **Flag drift; don't resolve it alone.** When a project's own file disagrees with this page, or a rule here seems outdated by what the tools now do, point it out and propose an update. Don't quietly follow either version, and don't drop a rule because it seems unnecessary.
+- **Never grow an exception list.** Adding an entry to make a check pass is weakening the check.
+- **Updating a rule is a change like any other:** an issue, a proposal and a review. This page is versioned like everything else, and its history shows how the rules got here.
 
 ## Starting a new project
 
 1. Decide the tiers: what could this project break, and who will see it?
 2. Create the repository with a short README and a `docs/` folder, even if it's nearly empty, and a place for the plan: issues and a board, or an open-questions file.
-3. Write the instruction file: the tiers that apply, a link to this page, the project's tools and commands, and its first design rules.
-4. Add a check the agent can run, even a small one. For reviewed projects, run it in CI so every proposal is tested the same way.
+3. Write the instruction file: the tiers that apply, a link to this page, and the project's tools and commands.
+4. Write the first architecture and hygiene rules, and the checks that enforce them, before the first real code. Run the checks in CI so every proposal is tested the same way.
 5. Give the agent its own account with only the access its tiers allow, and back the instruction file with the agent's permission settings.
 6. Start the first session by pointing the agent at the plan.
 
