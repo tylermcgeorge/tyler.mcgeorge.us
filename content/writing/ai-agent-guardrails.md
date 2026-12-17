@@ -42,6 +42,12 @@ It does make mistakes. In one session it added to a change I had already approve
 
 Neither mistake reached anything that mattered, because each landed in a place built to catch it: a review, a pipeline, a person checking the result. The fix both times was a better check, written into the agent's instructions, not less trust. That is the same way a good team improves after an incident, and it's the point. Guardrails aren't there because the agent is bad. They're there because every engineer, human or not, eventually makes the mistake you didn't plan for.
 
+## What my job became
+
+The way I work changed as fast as the tooling did. I started with "fix this one thing". Then it was "I want to do X; how should I do it?", followed by walking the agent through the answer one step at a time. Now it feels more like being a product director or a development manager: I hand the agent a task from the issue tracker, and when its proposal is ready, I review it and we discuss the result.
+
+The more of this I do, the less I hold the fine details in my head, and the more I watch the architecture: how the pieces we're building fit together. The agent is a very capable junior engineer. It can produce mature-looking code quickly, but left to itself it drifts into design sprawl and inefficient patterns, each change reasonable on its own and the whole growing harder to follow. So in one project I've written down code hygiene and architecture rules that every change has to meet. Rules like that matter more now than ever. My job has become keeping the architecture clean and the documentation honest. That's an architect's job, and agents are making it everyone's.
+
 ## What this suggests for a company
 
 - **Treat an agent as a team member with a badge, not as a tool with a license.** Give it an identity, scope its access, and make its work attributable.
