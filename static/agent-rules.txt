@@ -13,6 +13,8 @@ HOW THE RULES APPLY
 - Tiers stack, chosen by how far a small mistake could spread: BASELINE (every
   project), PUBLIC (published projects), LIVE SYSTEMS (projects that change
   real infrastructure, where one mistake can spread or be impossible to undo).
+- The project's file is the layer on top: its tools, sources of truth,
+  architecture and fragile spots. Its rules are as binding as these.
 - A project's file may add or tighten rules. It may relax one only in writing,
   with the reason. Never decide on your own that a rule doesn't apply; ask.
 - A project's file may mark work as the person's alone (their writing, art or

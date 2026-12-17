@@ -32,6 +32,18 @@ A project's file may add rules and tighten them. It may relax a rule here only b
 
 Tiers answer what a project can break. A second question is whose work it is. A project's file can mark some of it as the person's alone: the agent may build and maintain everything around it, but never writes or edits what's inside. A zine I write is the clearest case. The amateur press association it goes to forbids AI-written content, so the agent maintains the layout templates, build scripts and CI, and never touches a word of the writing, not even to proofread it.
 
+## The project's own rules
+
+The tiers are shared. They say how to work, whatever the project. Each project's instruction file is the layer on top, and it says what this particular project is: its tools and commands, its sources of truth, its architecture, and the fragile spots someone learned about the hard way. A few from my own repositories:
+
+- **This site:** this page and its condensed version for agents (see [One set of rules, two versions](#one-set-of-rules-two-versions)) change together, and the build fails if they don't.
+- **A board game design:** the game's numbers live in data files, and the rules text refers to them by name, so no number is ever written down twice.
+- **Boardroom Live:** each rulebook is summarized once into a digest. Agents read the digest, not the rulebook, and add to it whenever they have to look something up.
+- **The homelab's infrastructure:** read the plan from the pull request's checks before calling a change ready, because a plan has surprised a reviewer before.
+- **The zine:** no AI-written words, at all.
+
+None of these could be a shared rule, and none of them loosens one. Project rules only add and tighten. The best of them are enforced the same way the tiers are: by a check that fails, not a sentence that hopes.
+
 ## Baseline: every project
 
 **Read before you change.** Start with the project's instruction file and the documentation it points to. They describe how the project is meant to work, and they outrank habits brought from elsewhere.
