@@ -1,0 +1,39 @@
+# Tyler McGeorge
+
+> Network Engineering Team Lead · Network and Infrastructure Architecture, Overland Park, KS. tyler@mcgeorge.us
+
+Network engineering leader with 14 years across carrier, cloud and enterprise networks. At TierPoint I lead the team that designs and builds the networks behind clients' bespoke managed environments, each built to one client's needs. I led the GitOps provisioning pilot now spreading across teams and was network lead on our first Azure Local deployments. A former security architect, I design controls in rather than leave them to another team. I'm bringing NetDevOps and GitOps to my organization: infrastructure as reviewed code, failure tested first, and AI under the same guardrails.
+
+## Resume
+
+- [Resume](https://tyler.mcgeorge.us/resume/): experience, a homelab project and skills
+- [Plain-text resume](https://tyler.mcgeorge.us/resume.txt)
+- [PDF resume](https://tyler.mcgeorge.us/resume/tyler-mcgeorge-resume.pdf)
+
+## Writing
+
+- [How I set up a project for an AI agent](https://tyler.mcgeorge.us/writing/agent-ready-projects/): The rules every AI agent follows in my projects, stacked in tiers by what a project can break, and the parts of the work that stay with the person.
+- [Fewer hands on the family calendar](https://tyler.mcgeorge.us/writing/family-calendar/): A family calendar knows where the kids will be, who has a doctor's appointment, and when the house is empty. How I built ours to keep that data in as few hands as possible, what we said no to, and what it taught me about privacy for any organization.
+- [You're not buying software. You're buying opinions.](https://tyler.mcgeorge.us/writing/buying-opinions/): Every tool encodes someone's decisions about how work should be done. Why the business should make those decisions, and what to look for before you buy.
+- [Nobody should type an IPv6 address](https://tyler.mcgeorge.us/writing/nobody-types-ipv6/): Why IPv6 stalled, why Kubernetes is heading the same way, and who should own the layer that hides them both.
+- [Failure is a step, not a verdict](https://tyler.mcgeorge.us/writing/failure-is-a-step/): Engineers use "failure" to describe what a system did; most people hear a judgment about who did it. Why a success story without failure is hollow, and what leaders should do when someone says "it failed".
+- [Letting an AI agent work on my infrastructure without letting it break anything](https://tyler.mcgeorge.us/writing/ai-agent-guardrails/): The guardrails I put around an AI coding agent in my homelab, why each one exists, and what they suggest for a company adopting agents.
+
+Written with Claude: my ideas and experience, Claude's drafting, and my review of every draft.
+
+## Work and projects
+
+- [A homelab built from pull requests](https://tyler.mcgeorge.us/homelab/): Layered infrastructure where every change is a reviewed pull request, from a core switch running BGP to a Kubernetes cluster managed by Flux.
+- [From pull request to production](https://tyler.mcgeorge.us/projects/pull-request-to-production/): (Homelab project) One change followed through the pipeline, with mock Terraform, DNS and Ansible, the plan a reviewer sees, and the two-step, labeled process for deleting anything.
+- [Anycast DNS with four layers of failover](https://tyler.mcgeorge.us/projects/anycast-dns/): (Homelab project) Replacing a pair of hand-built DNS servers with health-checked anycast nodes built from code, and planning what answers when each layer fails.
+
+## Optional
+
+- [Game designs](https://tyler.mcgeorge.us/designs/): Unpublished board game designs, each built on a premise I haven't seen done before.
+
+## Contact
+
+- Email: tyler@mcgeorge.us
+- tyler.mcgeorge.us: https://tyler.mcgeorge.us
+- LinkedIn: https://www.linkedin.com/in/tylermcgeorge/
+- GitHub: https://github.com/tylermcgeorge
