@@ -64,8 +64,11 @@ experience are Tyler's, the drafting is Claude's (see `content/writing/_index.md
 
 - Work as `claude-agent`: its identity is in `.claude/settings.local.json`
   (ignored by git). Commits are signed (`git commit -S`) and staged by path.
-- One branch per change from current `origin/main`. Open the pull request with
-  `gt pr create -r tyler` and wait for CI. No @mentions anywhere.
+- One branch per change from current `origin/main`. Open the pull request
+  without a reviewer (`gt pr create`), and request Tyler's review
+  (`gt pr edit N --add-reviewer tyler`) only after its CI run has passed: a
+  review request sends an email, so it should mean the change is ready. No
+  @mentions anywhere.
 - Never merge. Tyler often merges within minutes of CI passing, so check that
   a pull request hasn't merged in the same command as any push to its branch.
   If it has, branch fresh from `origin/main`.
