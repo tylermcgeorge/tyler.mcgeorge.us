@@ -137,7 +137,9 @@ For an agent:
 
 People and agents need different things from the same rules. A person needs the reasons and the stories, or the rules read as arbitrary and get worked around. An agent needs the rules themselves, stated plainly, and it reads them at the start of every session. Every word it reads takes up room it could use for the work, and room costs money.
 
-So this page has a condensed twin, [/agent-rules.txt](/agent-rules.txt): the same rules in plain text, one or two lines each, at about a third of the length. That's what each project's instruction file points agents to.
+So this page has a condensed twin, [/agent-rules.txt](/agent-rules.txt): the same rules in plain text, one or two lines each, at about a third of the length.
+
+Where agents read it from matters too. This site runs on my homelab, so the rules for an agent working on the homelab can't depend on it: they would disappear during an outage, exactly when they're needed most. So each machine keeps a local copy of the condensed rules, refreshed from a mirror hosted elsewhere whenever a session starts, and every session loads it automatically, with no network needed. Don't make the rules depend on the system they protect.
 
 Two copies of anything drift apart, and drifting documentation is exactly the problem these rules exist to prevent. So the two are kept in step the way code is: a check in this site's build compares the rules each version names, and fails the build if one has a rule the other doesn't. A change to a rule changes both, in the same pull request, or it doesn't merge.
 
