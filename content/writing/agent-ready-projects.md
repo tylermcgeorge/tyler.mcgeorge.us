@@ -39,7 +39,7 @@ The tiers are shared. They say how to work, whatever the project. Each project's
 - **This site:** this page and its condensed version for agents (see [One set of rules, two versions](#one-set-of-rules-two-versions)) change together, and the build fails if they don't.
 - **A board game design:** the game's numbers live in data files, and the rules text refers to them by name, so no number is ever written down twice.
 - **Boardroom Live:** each rulebook is summarized once into a digest. Agents read the digest, not the rulebook, and add to it whenever they have to look something up.
-- **The homelab's infrastructure:** read the plan from the pull request's checks before calling a change ready, because a plan has surprised a reviewer before.
+- **The homelab's infrastructure:** read the plan from the pull request's checks before calling a change ready, because a plan has surprised a reviewer before. And network changes wait for a quiet window, a time I pick when an outage would bother nobody, because one wrong switch or routing change can take the whole house offline.
 - **The zine:** no AI-written words, at all.
 
 None of these could be a shared rule, and none of them loosens one. Project rules only add and tighten. The best of them are enforced the same way the tiers are: by a check that fails, not a sentence that hopes.
