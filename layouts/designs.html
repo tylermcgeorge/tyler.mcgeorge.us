@@ -11,5 +11,8 @@
   <h2>Systems</h2>
   <p>Not a game of its own: a design for playing other games.</p>
   {{ range $d.systems }}{{ partial "design.html" . }}{{ end }}
+
+  {{/* The designs are left out of the site's CC BY license (see About this site). */}}
+  <p class="made-with">© 2026 Tyler McGeorge. All rights reserved.{{ with site.GetPage "/about-this-site" }} Unlike the rest of the site, these designs aren't licensed for reuse: <a href="{{ .RelPermalink }}">{{ .Title }}</a>.{{ end }}</p>
 </article>
 {{ end }}
