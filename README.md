@@ -23,9 +23,17 @@ hugo server
 
 Versions are pinned in the workflow (Hugo extended 0.170.1, Typst 0.15.1).
 
+## License
+
+- **Writing** (`content/`, `data/`, `resume/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Code** (templates, styles, scripts, CI) and **the agent rules** (`static/agent-rules.txt`): MIT, in [`LICENSE`](LICENSE).
+- **Not included:** the game designs (`content/designs.md`, `data/designs.yaml`) are all rights reserved, and third-party files keep their own licenses (below).
+
+Everything is provided as is, without warranty. More on the site's [About this site](https://tyler.mcgeorge.us/about-this-site/) page.
+
 ## Third-party files
 
-| File | What | Licence | Source |
+| File | What | License | Source |
 |---|---|---|---|
 | `static/games/zork1.z3` | Zork I (Infocom), the compiled story file, release 119 | MIT (`static/games/zork1-LICENSE.txt`) | github.com/historicalsource/zork1 at 97b7b3d, `COMPILED/zork1.z3` |
 | `assets/js/vendor/jszm.js` | JSZM, a Z-machine interpreter | Public domain | github.com/DLehenbauer/jszm at 1c953fd |

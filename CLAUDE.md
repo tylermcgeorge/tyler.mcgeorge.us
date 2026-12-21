@@ -59,6 +59,13 @@ experience are Tyler's, the drafting is Claude's (see `content/writing/_index.md
   name different rules.
 - **The web server's configuration** is in the homelab's apps repository, not
   here.
+- **"About this site" says what the site records and loads.** Change
+  `content/about-this-site.md` in the same change as anything that alters it:
+  the nginx log format or retention (in the apps repository), analytics, or a
+  new third-party resource such as fonts.
+- **Licenses:** writing is CC BY 4.0, code and `static/agent-rules.txt` are
+  MIT (`LICENSE`), the game designs are all rights reserved. New third-party
+  files go in the README's table with their license.
 
 ## How changes land
 
