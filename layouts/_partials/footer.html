@@ -2,6 +2,6 @@
 <footer class="foot" id="contact">
   <div class="wrap">
     <p><a href="mailto:{{ $r.email }}">{{ $r.email }}</a>{{ range $r.links }}{{ if ne .label "tyler.mcgeorge.us" }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}{{ end }}{{ with site.GetPage "/about" }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>
-    <p class="mute">Built with Hugo from a public Git repository and served from my homelab's Kubernetes cluster.</p>
+    <p class="mute">Built with Hugo from a public Git repository and served from my homelab's Kubernetes cluster.{{ with site.GetPage "/about-this-site" }} <a href="{{ .RelPermalink }}">{{ .Title }}</a>: views, licenses and what's recorded.{{ end }}</p>
   </div>
 </footer>
