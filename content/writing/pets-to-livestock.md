@@ -40,7 +40,7 @@ The deeper problem is what such a device treats as the truth. With a pet firewal
 
 I used to joke, "we'll clean it up later," because everyone knew we never would. Removing that rule safely means someone spending time proving nothing still depends on it. The longer it waits, the more that costs, because the people who remember why it's there move on and memories fade. The knowledge that explains the system lives in heads, and heads don't keep it.
 
-## The day one drive cost two days
+## The domain controller nobody could rebuild
 
 At one company I worked for, an Active Directory domain controller started to die. A domain controller is the server that signs people in and tells every computer who's who, so losing one is serious. This one was fifteen years old, and its hard drive was failing.
 
@@ -58,7 +58,9 @@ Not long after that, I read a post on a community site. I no longer remember whi
 
 At first that wrinkled my forehead. A domain controller in an afternoon, instead of a one-to-two-week odyssey? Only later did it wrinkle my brain, as it sank in.
 
-It took me years to understand what that post was really saying, and I'll admit it: a server isn't a server. It's a coincidence of hardware, an operating system, applications, opinions and data. The hardware, operating system and applications are replaceable. The opinions and data are what matter.
+It took me years to understand what that post was really saying, and I'll admit it: a server isn't a server. It's a coincidence of hardware, an operating system, applications, opinions and data.
+
+I mean coincidence in its literal sense, not luck: things that coincide. A particular machine, a particular operating system version, particular applications, these opinions and this data, all meeting at one place and one moment in their lifecycles. Each has its own lifecycle, and the server is simply where they happen to overlap for now. The hardware, operating system and applications are replaceable. The opinions and data are what matter.
 
 *Opinions* is my word, so it's worth a moment. Engineers already call a tool "opinionated" when it makes decisions for you about how things should be done; I use the word the same way in [Buying opinions](/writing/buying-opinions/). A server has opinions too: every decision about how it should behave. Its settings and tuning, the rules it enforces, which versions it runs, how it's deployed. Some came from the vendor; most were added by people, one change at a time, over years. *Data* is different: what the system holds and produces, such as records, files and mailboxes. Opinions say how the system behaves; data is what it keeps.
 
