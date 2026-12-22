@@ -97,6 +97,8 @@ Years later, anyone can ask the repository when that line arrived, why, and when
 
 You don't need to read the code to see the difference. The old change lives in the machine and in people's heads. The new one lives in a record that explains itself, and it survives the machine.
 
+Yes, the new way takes more steps for one line. What those steps buy is quality assurance *before* anything happens, as a required step rather than an afterthought. Proposing a change and having someone approve it is the same idea as a method of procedure, the written plan for a change that approvers sign off before anyone touches production, only more streamlined. And it fixes that plan's weak spot. A traditional procedure is checked against what its author believes the device is doing, and its approver can only judge the author's assessment. A reviewed change is checked against the tracked opinions, the record of what the system is meant to be, and shows exactly what will change. The review isn't paperwork around the change; it's the first step of the change.
+
 This also changes what a backup is for. A pet has to be backed up whole, because nobody can say which parts of it matter, and restoring it brings back everything: the tuning you need, and the cron job mailing a mailbox nobody reads. Livestock splits the job. The data still needs real backups; it's the one thing you can't rebuild. The opinions are already kept in the repository, every version of them, with the history, reasons and approvals behind each change. Everything else isn't backed up at all, because it's rebuilt, and every deployment rehearses that rebuild.
 
 ## Where it paid off
@@ -111,13 +113,23 @@ I'd like to say I've let go of all of this. I haven't. As a network engineer, ha
 
 Logging in and making the change myself, with my own eyes and fingers, feels safe. I see every line go in and every response come back. The alternative is watching a progress indicator spin for two minutes and thirty-eight seconds, then reading one line: "successfully applied 1 of 1 changes." The idea of never logging in to a router again makes me genuinely emotional.
 
-That's when I understood the administrators at the rack. Their attachment was never really to the machine. It was to a way of working that kept their own hands on it, and I have one of those too. The servers and routers were the first pets. The last ones are our habits: the login, the console, the change we watch ourselves make. Those are what we have to learn to let go of, and understanding why they felt safe is what makes letting go possible.
+That's when I understood the administrators at the rack. Their attachment was never really to the machine. It was to a way of working that kept their own hands on it, and I have one of those too. The servers and routers were the first pets. The last ones are our habits: the login, the console, the change we watch ourselves make. Those are what we have to learn to let go of, and understanding why they felt safe is what makes letting go possible. What replaces the comfort of watching is knowing beforehand: the effect is shown and approved before anything runs, and it reaches one device before it reaches the rest.
 
 ## Livestock, not cattle
 
 I say livestock on purpose. Cattle suggests a herd of identical animals, and an IT environment isn't one. Servers, storage systems and network switches are all livestock, but they're different animals, and each has its own requirements for care. What they share is that none of them is irreplaceable: each one's opinions and data are kept somewhere else, and each can be rebuilt.
 
 It isn't all-or-nothing, either. My own homelab shows the same split: its core server and storage server still have personality names, while the virtualization hosts, and the virtual machines and containers that automation manages, are named by type and number. In the story above, `app01` is still a pet, and working toward being interchangeable. That's normal. The move from pets to livestock is a direction you travel, one system at a time, starting wherever a failure would hurt most.
+
+## But not for my application
+
+Almost everyone who hears this argument agrees, and then makes an exception: sure, but not for our finance system, our phone system, or the vendor application with a graphical installer and its settings buried in a database. I understand. The examples people give for this are usually containers and cloud services, and most of what you run is neither.
+
+Here's the part that's easy to miss: **the important step isn't automation. It's writing the opinions down and tracking every change to them.** Automation is something you can build once the opinions are written down. It isn't the price of entry.
+
+My own core host is an example. It isn't managed by automation: with a single site, it's the foundation everything else depends on, and there's nothing underneath it to automate it from. But its opinions are written down and tracked in the same repository that drives the rest of my homelab's automation: its network configuration, the packages it needs, its disk layout and its recovery playbook. When I plan a change that could hurt, I use those same opinions to rehearse it. The infrastructure builds a test virtual machine by following the same procedure I'd use to rebuild the real server, so each rehearsal tests the change and the rebuild at once.
+
+The same works for the application you're thinking of. Most vendor installers have an unattended mode that reads its choices from an answer file, and most applications can export their settings. Write those down, with every setting you changed and why, and track them where changes are reviewed. Where an application can't be described that way, you've found a risk worth knowing about now, not in the middle of a failure. The application you're sure can't be done is usually the one that will cost you two days when its drive fails. For the domain controller, an afternoon would have meant a scripted install, its settings in a tracked file, and promotion from that file. No containers required.
 
 ## If you still work the old way
 
@@ -135,6 +147,7 @@ You don't need to know what DHCP is to see where your organization stands. Ask:
 - **How long would it take to rebuild our most critical system from nothing?** Not restore it: rebuild it. Days or weeks means it's a pet.
 - **Where do that system's opinions live?** In a repository someone reviews, or in the system itself and a few people's memories?
 - **What is our oldest "we'll clean it up later"?** Its age tells you how much knowledge has already faded.
+- **Which system do we believe can't be rebuilt, and why?** That list is where the next failure will hurt most, and where writing the opinions down pays off first.
 - **Is our recovery plan a restore or a rebuild?** Backups are necessary. They aren't the same as being able to rebuild, and the next failed drive will show the difference.
 
 A failing drive shouldn't cost a team two days. It doesn't, once the system is livestock.
