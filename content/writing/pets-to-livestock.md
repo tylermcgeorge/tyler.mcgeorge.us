@@ -58,7 +58,9 @@ Not long after that, I read a post on a community site. I no longer remember whi
 
 At first that wrinkled my forehead. A domain controller in an afternoon, instead of a one-to-two-week odyssey? Only later did it wrinkle my brain, as it sank in.
 
-It took me years to understand what that post was really saying, and I'll admit it: a server isn't a server. It's a coincidence of hardware, an operating system, applications, opinions and data. By opinions I mean every decision about how the system should behave: its settings, its tuning, the rules it enforces (the same sense as in [Buying opinions](/writing/buying-opinions/)). The hardware, operating system and applications are replaceable. The opinions and data are what matter.
+It took me years to understand what that post was really saying, and I'll admit it: a server isn't a server. It's a coincidence of hardware, an operating system, applications, opinions and data. The hardware, operating system and applications are replaceable. The opinions and data are what matter.
+
+*Opinions* is my word, so it's worth a moment. Engineers already call a tool "opinionated" when it makes decisions for you about how things should be done; I use the word the same way in [Buying opinions](/writing/buying-opinions/). A server has opinions too: every decision about how it should behave. Its settings and tuning, the rules it enforces, which versions it runs, how it's deployed. Some came from the vendor; most were added by people, one change at a time, over years. *Data* is different: what the system holds and produces, such as records, files and mailboxes. Opinions say how the system behaves; data is what it keeps.
 
 A pet is a server where all five are fused together, so losing the hardware means losing the opinions with it. Livestock is a server whose opinions and data are kept somewhere else, written down where they can be read, reviewed and reapplied. Then the rest can be rebuilt in an afternoon, on new hardware, on a virtual machine, or somewhere else entirely.
 
@@ -78,7 +80,7 @@ That's when I understood the administrators at the rack. Their attachment was ne
 
 ## Livestock, not cattle
 
-I say livestock on purpose. Cattle suggests you stop caring about the animals. You don't. You care for the herd as a whole, with less attachment to any one of them, and you plan for one of them failing.
+I say livestock on purpose. Cattle suggests a herd of identical animals, and an IT environment isn't one. Servers, storage systems and network switches are all livestock, but they're different animals, and each has its own requirements for care. What they share is that none of them is irreplaceable: each one's opinions and data are kept somewhere else, and each can be rebuilt.
 
 It isn't all-or-nothing, either. My homelab still has core firewalls with whimsical names. In the story above, `app01` is still a pet, and working toward being interchangeable. That's normal. The move from pets to livestock is a direction you travel, one system at a time, starting wherever a failure would hurt most.
 
