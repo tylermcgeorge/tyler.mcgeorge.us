@@ -78,7 +78,7 @@ $ sudo sysctl --system
 
 The change exists only on that machine. If you're lucky, a ticket mentions it. Ten years later, nobody knows whether it's still needed, so nobody removes it.
 
-**The new way.** The same opinion is a line in a file in a repository, proposed as a change that someone reviews:
+**The new way.** The same opinion is a line in a file in a *repository*: a version-controlled store, kept with a tool such as git, that records every version of every file along with who changed it, why, and who approved it. The change is proposed for someone to review:
 
 ```diff
  # servers/app01.yaml
@@ -96,6 +96,8 @@ The proposal records who asked for it, why, and who approved it, and automation 
 Years later, anyone can ask the repository when that line arrived, why, and when it left. The answer is a search, not someone's memory.
 
 You don't need to read the code to see the difference. The old change lives in the machine and in people's heads. The new one lives in a record that explains itself, and it survives the machine.
+
+This also changes what a backup is for. A pet has to be backed up whole, because nobody can say which parts of it matter, and restoring it brings back everything: the tuning you need, and the cron job mailing a mailbox nobody reads. Livestock splits the job. The data still needs real backups; it's the one thing you can't rebuild. The opinions are already kept in the repository, every version of them, with the history, reasons and approvals behind each change. Everything else isn't backed up at all, because it's rebuilt, and every deployment rehearses that rebuild.
 
 ## Where it paid off
 
