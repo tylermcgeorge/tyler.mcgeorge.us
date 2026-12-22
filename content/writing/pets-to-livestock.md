@@ -32,9 +32,9 @@ That care was earned. When a system has no replacement, every change risks somet
 
 ## Names outlive their reasons
 
-Routers and firewalls were the clearest pets I knew. The pattern is still visible in my own homelab: firewalls at the edge of the network are new, interchangeable and numbered, like `site-fw-01`. The ones at the very core have whimsical names that date back to when everything was a pet.
+Routers and firewalls were the clearest pets I knew. On networks I've worked on, the firewalls at the edge were often newer, interchangeable and numbered, like `site-fw-01`, while the ones at the very core had whimsical names that dated back to when everything was a pet.
 
-Here's how that happens. The names below are invented, but the story is true to type. A firewall is named `brillig` because it was put in to protect two servers called `tove` and `borogove`, after the creatures in *Jabberwocky*: "'Twas brillig, and the slithy toves… All mimsy were the borogoves." Those servers are long gone, replaced by `momerath`, which was virtualized as `core-app-01` and later became `app01`. The firewall has been a ship of Theseus too: its hardware replaced several times, its name and personality kept. Today `brillig` still carries a joke about servers nobody on the team has ever seen, and decoding it takes someone who knows both the poem and the history.
+Here's how that happens, from a network at a previous job. The names below are invented, but the story is true to type. A firewall is named `brillig` because it was put in to protect two servers called `tove` and `borogove`, after the creatures in *Jabberwocky*: "'Twas brillig, and the slithy toves… All mimsy were the borogoves." Those servers are long gone, replaced by `momerath`, which was virtualized as `core-app-01` and later became `app01`. The firewall has been a ship of Theseus too: its hardware replaced several times, its name and personality kept. Today `brillig` still carries a joke about servers nobody on the team has ever seen, and decoding it takes someone who knows both the poem and the history.
 
 The deeper problem is what such a device treats as the truth. With a pet firewall, the source of truth for what it should be doing is whatever it's doing right now. That was the norm of its era, and it holds up until cleanup stops happening. Then the truth becomes "whatever it's doing is what it should be doing, except for the rule called `EXT-DMZ-12`, which was retired eight years ago and never removed."
 
@@ -115,7 +115,7 @@ That's when I understood the administrators at the rack. Their attachment was ne
 
 I say livestock on purpose. Cattle suggests a herd of identical animals, and an IT environment isn't one. Servers, storage systems and network switches are all livestock, but they're different animals, and each has its own requirements for care. What they share is that none of them is irreplaceable: each one's opinions and data are kept somewhere else, and each can be rebuilt.
 
-It isn't all-or-nothing, either. My homelab still has core firewalls with whimsical names. In the story above, `app01` is still a pet, and working toward being interchangeable. That's normal. The move from pets to livestock is a direction you travel, one system at a time, starting wherever a failure would hurt most.
+It isn't all-or-nothing, either. My own homelab shows the same split: its core server and storage server still have personality names, while the virtualization hosts, and the virtual machines and containers that automation manages, are named by type and number. In the story above, `app01` is still a pet, and working toward being interchangeable. That's normal. The move from pets to livestock is a direction you travel, one system at a time, starting wherever a failure would hurt most.
 
 ## If you still work the old way
 
