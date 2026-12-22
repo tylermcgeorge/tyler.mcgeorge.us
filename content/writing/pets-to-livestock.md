@@ -48,7 +48,7 @@ Building a replacement felt daunting: installing the operating system, joining i
 
 So we held an emergency department meeting. One option was to take the server down and clone the good drive from its mirror, hoping that drive, from the same batch, didn't start failing during the copy. The other was to build a new server from scratch while someone combed through the ticket history for registry and configuration changes, as far back as our ticketing system went, knowing that still might not be the whole story.
 
-We did both. The senior administrator moved as many of the server's roles as possible to another domain controller. The junior administrator started an offline clone of the disk. Desktop technicians started building a new domain controller, either to replace the dying one or to stand beside it as a spare. It took almost the entire IT team two days, because of one drive.
+We did both. The senior administrator moved as many of the server's roles as possible to another domain controller. The junior administrator started an offline clone of the disk. Desktop technicians started building a new domain controller, either to replace the dying one or to stand beside it as a spare. It cost almost the entire IT team two days, because of one drive. And those two days were triage, not a rebuild: they kept sign-ins working while we moved what we could and copied the rest. Rebuilding a domain controller properly, from scratch, with every past change found and reapplied, was still a job of one to two weeks.
 
 Afterwards, the company invested in a real backup system: a way to bring a pet back faster. Nobody there was thinking in terms of pets and cattle yet. Ideas like that start at the few companies running enormous fleets of servers and take years to reach everyone else, and in the Midwest, where I was, it hadn't arrived. A backup system was the right answer to the question we knew how to ask. It's also where the old way's blind spot shows: **a backup brings the pet back; it doesn't make it livestock.** With good backups you can restore those fifteen years of undocumented changes faster, but you still can't rebuild them, explain them or check them.
 
@@ -56,7 +56,7 @@ Afterwards, the company invested in a real backup system: a way to bring a pet b
 
 Not long after that, I read a post on a community site. I no longer remember which, but I remember the claim. If you want to learn modern lifecycle management, it said, you should be able to build a domain controller from nothing with a network install, an answer file and a provisioning tool. An answer file is a list of every choice the installer would otherwise ask a person to make.
 
-At first that wrinkled my forehead. A domain controller in an afternoon, instead of a one-to-two-week odyssey? Only later did it wrinkle my brain, as it sank in.
+At first that wrinkled my forehead. A domain controller in an afternoon, when a proper rebuild had always meant a one-to-two-week odyssey? Only later did it wrinkle my brain, as it sank in.
 
 It took me years to understand what that post was really saying, and I'll admit it: a server isn't a server. It's a coincidence of hardware, an operating system, applications, opinions and data.
 
