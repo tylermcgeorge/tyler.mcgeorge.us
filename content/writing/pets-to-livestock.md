@@ -68,6 +68,14 @@ Containers were where I first saw the payoff for myself. A container image packa
 
 That's the separation the domain controller never had. Most of my homelab is built that way now: what each system should be lives in a repository, every change is reviewed before it's applied, and a system that breaks is rebuilt rather than repaired. [From pull request to production](/projects/pull-request-to-production/) shows one change going through that path.
 
+## The last pet is how we work
+
+I'd like to say I've let go of all of this. I haven't. As a network engineer, handing a router or firewall over to an automation job still makes me uncomfortable. The approach I prefer doesn't type changes in one at a time: it loads the device's complete intended configuration and replaces whatever is there, in one step. That's the right design, because the device ends up exactly as written, with nothing left over from years of hand edits. It's also unnerving.
+
+Logging in and making the change myself, with my own eyes and fingers, feels safe. I see every line go in and every response come back. The alternative is watching a progress indicator spin for two minutes and thirty-eight seconds, then reading one line: "successfully applied 1 of 1 changes." The idea of never logging in to a router again makes me genuinely emotional.
+
+That's when I understood the administrators at the rack. Their attachment was never really to the machine. It was to a way of working that kept their own hands on it, and I have one of those too. The servers and routers were the first pets. The last ones are our habits: the login, the console, the change we watch ourselves make. Those are what we have to learn to let go of, and understanding why they felt safe is what makes letting go possible.
+
 ## Livestock, not cattle
 
 I say livestock on purpose. Cattle suggests you stop caring about the animals. You don't. You care for the herd as a whole, with less attachment to any one of them, and you plan for one of them failing.
