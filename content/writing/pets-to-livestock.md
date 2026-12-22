@@ -12,7 +12,7 @@ That server was a pet. There's an old saying in infrastructure that you should t
 
 ## The old way is proven
 
-If you still run systems by hand, I'm not here to tell you you're doing it wrong. The old way works. Skilled people keep critical systems running with it for decades. Being careful about change is rational when every change is an event and the person who knows the system is down the hall.
+Unless you've only ever worked at the most modern of startups, you've met a pet, even if you started in this industry yesterday. If you still run systems by hand, I'm not here to tell you you're doing it wrong. The old way works. Skilled people keep critical systems running with it for decades. Being careful about change is rational when every change is an event and the person who knows the system is down the hall.
 
 But the old way has costs that don't show up until something breaks, and by then they've been accumulating for years.
 
@@ -46,7 +46,7 @@ So we held an emergency department meeting. One option was to take the server do
 
 We did both. The senior administrator moved as many of the server's roles as possible to another domain controller. The junior administrator started an offline clone of the disk. Desktop technicians started building a new domain controller, either to replace the dying one or to stand beside it as a spare. It took almost the entire IT team two days, because of one drive.
 
-Afterwards, the company invested in a real backup system. That was the right call, and it's also where the old way's blind spot shows: **a backup brings the pet back; it doesn't make it livestock.** With good backups you can restore those fifteen years of undocumented changes faster, but you still can't rebuild them, explain them or check them.
+Afterwards, the company invested in a real backup system: a way to bring a pet back faster. Nobody there was thinking in terms of pets and cattle yet. Ideas like that start at the few companies running enormous fleets of servers and take years to reach everyone else, and in the Midwest, where I was, it hadn't arrived. A backup system was the right answer to the question we knew how to ask. It's also where the old way's blind spot shows: **a backup brings the pet back; it doesn't make it livestock.** With good backups you can restore those fifteen years of undocumented changes faster, but you still can't rebuild them, explain them or check them.
 
 ## A server is a coincidence
 
