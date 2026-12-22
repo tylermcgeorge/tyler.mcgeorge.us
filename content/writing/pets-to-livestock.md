@@ -1,0 +1,91 @@
+---
+title: From pets to livestock
+date: 2026-12-22
+description: How I learned to stop nursing servers and start rebuilding them, for engineers and leaders who still run things the old, proven way. A server is a coincidence of hardware, software, opinions and data, and only the last two are worth keeping.
+brief: "Many important systems are run like pets: built by hand, changed by hand for years, and understood by a few people who remember why. That works until something fails and nobody can say what the system really was. The fix isn't better backups, which bring the same pet back. It's keeping a system's settings and data apart from the machine, so the machine can be rebuilt in an afternoon. Leaders can see where they stand by asking how long a rebuild from nothing would take."
+---
+For more than twenty years, one server at home was my network's foundation. It answered name lookups (DNS), handed out addresses (DHCP), and was my way in from outside. It started life with a hosting control panel called ISPConfig. Over two decades it was upgraded from version to version, and at some point I removed ISPConfig.
+
+Only partly, it turned out. Ten years after that, I found several of its old scheduled jobs still running. They had been failing quietly the whole time, and each failure had sent a message to a mailbox in a user directory that nobody read. Ten years of mail about a tool that wasn't there.
+
+That server was a pet. There's an old saying in infrastructure that you should treat servers like cattle, not pets: a pet has a name, you nurse it when it's sick, and you'd be lost without it; cattle are numbered and replaceable. I prefer *livestock*, for reasons I'll come back to. This is how I got from one to the other, and it took me longer than I'd like to admit.
+
+## The old way is proven
+
+If you still run systems by hand, I'm not here to tell you you're doing it wrong. The old way works. Skilled people keep critical systems running with it for decades. Being careful about change is rational when every change is an event and the person who knows the system is down the hall.
+
+But the old way has costs that don't show up until something breaks, and by then they've been accumulating for years.
+
+## Every pet has a personality
+
+I've met many pets professionally, and every one had a personality its caretakers knew by heart.
+
+There was the server you couldn't reboot without first stopping one particular application, or the shutdown would hang forever. Nobody had written that down; everybody knew it.
+
+There was the custom startup script someone wrote twenty years earlier to change one kernel setting. Later kernel and firmware updates made the setting unnecessary, so the line was commented out. It couldn't be deleted, though: removing the script changed the order the others ran in, and the health check started failing. Leaving a dead line in place was easier than finding out why.
+
+None of these were mistakes, exactly. Each was a reasonable response to a problem at the time. But each one made the server a little more unique, and a little harder to replace.
+
+## Names outlive their reasons
+
+Routers and firewalls were the clearest pets I knew. The pattern is still visible in my own homelab: firewalls at the edge of the network are new, interchangeable and numbered, like `site-fw-01`. The ones at the very core have whimsical names that date back to when everything was a pet.
+
+Here's how that happens. The names below are invented, but the story is true to type. A firewall is named `brillig` because it was put in to protect two servers called `tove` and `borogove`, after the creatures in *Jabberwocky*: "'Twas brillig, and the slithy toves… All mimsy were the borogoves." Those servers are long gone, replaced by `momerath`, which was virtualized as `core-app-01` and later became `app01`. The firewall has been a ship of Theseus too: its hardware replaced several times, its name and personality kept. Today `brillig` still carries a joke about servers nobody on the team has ever seen, and decoding it takes someone who knows both the poem and the history.
+
+The deeper problem is what such a device treats as the truth. With a pet firewall, the source of truth for what it should be doing is whatever it's doing right now. That was the norm of its era, and it holds up until cleanup stops happening. Then the truth becomes "whatever it's doing is what it should be doing, except for the rule called `EXT-DMZ-12`, which was retired eight years ago and never removed."
+
+I used to joke, "we'll clean it up later," because everyone knew we never would. Removing that rule safely means someone spending time proving nothing still depends on it. The longer it waits, the more that costs, because the people who remember why it's there move on and memories fade. The knowledge that explains the system lives in heads, and heads don't keep it.
+
+## The day one drive cost two days
+
+At one company I worked for, an Active Directory domain controller started to die. A domain controller is the server that signs people in and tells every computer who's who, so losing one is serious. This one was fifteen years old, and its hard drive was failing.
+
+Building a replacement felt daunting: installing the operating system, joining it to the domain, promoting it to a domain controller. The hardest part was everything we'd changed on the old one over the years: tuning and settings applied one ticket at a time and barely documented. We didn't have the tools or the expertise to ask the old server for a list of everything that made it what it was.
+
+So we held an emergency department meeting. One option was to take the server down and clone the good drive from its mirror, hoping that drive, from the same batch, didn't start failing during the copy. The other was to build a new server from scratch while someone combed through the ticket history for registry and configuration changes, as far back as our ticketing system went, knowing that still might not be the whole story.
+
+We did both. The senior administrator moved as many of the server's roles as possible to another domain controller. The junior administrator started an offline clone of the disk. Desktop technicians started building a new domain controller, either to replace the dying one or to stand beside it as a spare. It took almost the entire IT team two days, because of one drive.
+
+Afterwards, the company invested in a real backup system. That was the right call, and it's also where the old way's blind spot shows: **a backup brings the pet back; it doesn't make it livestock.** With good backups you can restore those fifteen years of undocumented changes faster, but you still can't rebuild them, explain them or check them.
+
+## A server is a coincidence
+
+Not long after that, I read a post on a community site. I no longer remember which, but I remember the claim. If you want to learn modern lifecycle management, it said, you should be able to build a domain controller from nothing with a network install, an answer file and a provisioning tool. An answer file is a list of every choice the installer would otherwise ask a person to make.
+
+At first that wrinkled my forehead. A domain controller in an afternoon, instead of a one-to-two-week odyssey? Only later did it wrinkle my brain, as it sank in.
+
+It took me years to understand what that post was really saying, and I'll admit it: a server isn't a server. It's a coincidence of hardware, an operating system, applications, opinions and data. By opinions I mean every decision about how the system should behave: its settings, its tuning, the rules it enforces (the same sense as in [Buying opinions](/writing/buying-opinions/)). The hardware, operating system and applications are replaceable. The opinions and data are what matter.
+
+A pet is a server where all five are fused together, so losing the hardware means losing the opinions with it. Livestock is a server whose opinions and data are kept somewhere else, written down where they can be read, reviewed and reapplied. Then the rest can be rebuilt in an afternoon, on new hardware, on a virtual machine, or somewhere else entirely.
+
+## Where it paid off
+
+Containers were where I first saw the payoff for myself. A container image packages an application with the operating system pieces it needs. With Docker, the image is one layer; the configuration, the deployment settings and the data are kept separately and layered on top. Pin the image to an exact version, and the result is repeatable, not just today but years from now.
+
+That's the separation the domain controller never had. Most of my homelab is built that way now: what each system should be lives in a repository, every change is reviewed before it's applied, and a system that breaks is rebuilt rather than repaired. [From pull request to production](/projects/pull-request-to-production/) shows one change going through that path.
+
+## Livestock, not cattle
+
+I say livestock on purpose. Cattle suggests you stop caring about the animals. You don't. You care for the herd as a whole, with less attachment to any one of them, and you plan for one of them failing.
+
+It isn't all-or-nothing, either. My homelab still has core firewalls with whimsical names. In the story above, `app01` is still a pet, and working toward being interchangeable. That's normal. The move from pets to livestock is a direction you travel, one system at a time, starting wherever a failure would hurt most.
+
+## If you still work the old way
+
+You don't need a new platform to start. You need to move the opinions out of the machines.
+
+- **Write down one system's opinions.** Every setting that makes it different from a fresh install. If you can't list them, that list is your first project.
+- **Put that list where changes are reviewed.** A repository, where every change has a reason and a reviewer, is better than a wiki page nobody updates.
+- **Rebuild something unimportant, on purpose.** From the written list, not from a clone. Whatever you had to fix by hand is what the list was missing.
+- **Retire one "clean it up later."** Pick the oldest rule nobody dares remove, find out what depends on it, and remove it or record why it stays.
+
+## For leaders
+
+You don't need to know what DHCP is to see where your organization stands. Ask:
+
+- **How long would it take to rebuild our most critical system from nothing?** Not restore it: rebuild it. Days or weeks means it's a pet.
+- **Where do that system's opinions live?** In a repository someone reviews, or in the system itself and a few people's memories?
+- **What is our oldest "we'll clean it up later"?** Its age tells you how much knowledge has already faded.
+- **Is our recovery plan a restore or a rebuild?** Backups are necessary. They aren't the same as being able to rebuild, and the next failed drive will show the difference.
+
+A failing drive shouldn't cost a team two days. It doesn't, once the system is livestock.
