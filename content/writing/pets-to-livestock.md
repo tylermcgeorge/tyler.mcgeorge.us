@@ -123,7 +123,7 @@ It isn't all-or-nothing, either. My own homelab shows the same split: its core s
 
 ## But not for my application
 
-Almost everyone who hears this argument agrees, and then makes an exception: sure, but not for our finance system, our phone system, or the vendor application with a graphical installer and its settings buried in a database. I understand. The examples people give for this are usually containers and cloud services, and most of what you run is neither.
+Almost everyone who hears this argument agrees, and then makes an exception: sure, but not for our finance system, our phone system, or the vendor application with a graphical installer and its settings buried in a database. I understand. When people make the case for livestock, their examples are usually containers and cloud services, and most of what you run is neither.
 
 Here's the part that's easy to miss: **the important step isn't automation. It's writing the opinions down and tracking every change to them.** Automation is something you can build once the opinions are written down. It isn't the price of entry.
 
