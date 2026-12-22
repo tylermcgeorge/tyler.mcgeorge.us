@@ -66,6 +66,37 @@ I mean coincidence in its literal sense, not luck: things that coincide. A parti
 
 A pet is a server where all five are fused together, so losing the hardware means losing the opinions with it. Livestock is a server whose opinions and data are kept somewhere else, written down where they can be read, reviewed and reapplied. Then the rest can be rebuilt in an afternoon, on new hardware, on a virtual machine, or somewhere else entirely.
 
+Here's the difference in miniature, using a kernel setting like the one in that old startup script.
+
+**The old way.** Someone logs in to the server, adds a line to a settings file, and applies it:
+
+```
+$ ssh app01
+$ sudo vi /etc/sysctl.d/99-tuning.conf     # add one line
+$ sudo sysctl --system
+```
+
+The change exists only on that machine. If you're lucky, a ticket mentions it. Ten years later, nobody knows whether it's still needed, so nobody removes it.
+
+**The new way.** The same opinion is a line in a file in a repository, proposed as a change that someone reviews:
+
+```diff
+ # servers/app01.yaml
+ kernel_settings:
++  net.ipv4.tcp_keepalive_time: 600   # app vendor requirement
+```
+
+The proposal records who asked for it, why, and who approved it, and automation applies it to the server, or to its replacement. When a later upgrade makes the setting unnecessary, removing it is another reviewed change, with its reason written down:
+
+```diff
+ kernel_settings:
+-  net.ipv4.tcp_keepalive_time: 600   # app vendor requirement
+```
+
+Years later, anyone can ask the repository when that line arrived, why, and when it left. The answer is a search, not someone's memory.
+
+You don't need to read the code to see the difference. The old change lives in the machine and in people's heads. The new one lives in a record that explains itself, and it survives the machine.
+
 ## Where it paid off
 
 Containers were where I first saw the payoff for myself. A container image packages an application with the operating system pieces it needs. With Docker, the image is one layer; the configuration, the deployment settings and the data are kept separately and layered on top. Pin the image to an exact version, and the result is repeatable, not just today but years from now.
