@@ -26,6 +26,10 @@ There was the custom startup script someone wrote twenty years earlier to change
 
 None of these were mistakes, exactly. Each was a reasonable response to a problem at the time. But each one made the server a little more unique, and a little harder to replace.
 
+Pets shape their caretakers, too. I've worked with dedicated administrators who, given almost any job, would walk onto the data center floor, pull up the keyboard and screen at the rack, and do the work standing in front of the machine, when remote access or automation could have done it from a desk. Every login, every change and every test was slow and deliberate, and the jobs took longer for it.
+
+That care was earned. When a system has no replacement, every change risks something you can't get back, and years of that work teach you to treat each machine as irreplaceable, because it is. What can look like an emotional attachment to a server is a sensible habit, learned from a career of tending things that couldn't be replaced. It's also why the habit can change: make the system replaceable, and the care can go somewhere more useful.
+
 ## Names outlive their reasons
 
 Routers and firewalls were the clearest pets I knew. The pattern is still visible in my own homelab: firewalls at the edge of the network are new, interchangeable and numbered, like `site-fw-01`. The ones at the very core have whimsical names that date back to when everything was a pet.
