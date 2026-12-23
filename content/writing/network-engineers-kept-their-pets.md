@@ -38,15 +38,19 @@ That's the line I'd draw: **if a range means something, give it a name and a pol
 
 ## How the burrow fails
 
-Here's how it goes wrong. The details are generalized, but the pattern is one I've seen.
+Here's how it goes wrong. I've seen versions of this more than once.
 
-An organization has a standard numbering plan for its main environment, and a second standard plan for a backup site. That covers almost every project. Then a project needs four environments. Engineers working from memory reach for the patterns they know, and three of the four end up with the same VLANs, the same subnets, and the same firewall cluster ID.
+An organization has a standard numbering plan, and it covers almost every project. Then a project doesn't fit it: it needs more environments than the plan was drawn for. Engineers working from memory reach for the patterns they know, and environments that will one day need to be joined end up with the same VLANs, the same subnets, and the same firewall cluster ID.
 
-The cluster ID is the detail almost nobody thinks about. Firewalls that run in pairs for redundancy often share a predefined virtual hardware address, so either one can take over without the rest of the network noticing. The cluster ID decides which address the pair uses, and it exists so that more than one pair can live in the same network. Three pairs with the same ID all claim the same hardware address.
+The cluster ID is the detail almost nobody thinks about. Firewalls that run in pairs for redundancy often share a predefined virtual hardware address, so either one can take over without the rest of the network noticing. The cluster ID decides which address the pair uses, and it exists so that more than one pair can live in the same network. Pairs with the same ID all claim the same hardware address.
 
 Each environment works fine on its own. The trouble starts when they need to be joined. The shared VLANs can't simply be extended between sites, because they collide. The subnets overlap, so traffic can't be routed between them without translation. And the firewall pairs can't even share a link, because both ends would be using the same hardware address.
 
-Untangling that takes weeks, and not just of engineers: the leaders, project managers and customer relationship owners who have to agree what changes, when, and at what risk. Even then, some sites may never be able to connect directly. No single engineer made a mistake. Each one followed a pattern that had always worked. The pattern was the pet.
+Untangling that is slow, and not just for engineers: leaders, project managers and customer relationship owners have to agree what changes, when, and at what risk. No single engineer made a mistake. Each one followed a pattern that had always worked.
+
+It doesn't take a big project. At a previous employer, someone built new firewalls with the wrong cluster ID, so they couldn't be brought into the networks they were built for. Thankfully, it was caught in time, before it upset the scheduled maintenance windows or reached customers. One number, set when the firewalls were built, was enough to stop the work.
+
+In both cases, the pattern was the pet.
 
 ## Plans aren't the problem
 
