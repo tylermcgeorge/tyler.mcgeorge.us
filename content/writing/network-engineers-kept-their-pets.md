@@ -2,8 +2,9 @@
 title: Network engineers kept their pets
 date: 2026-12-22
 description: Systems administrators learned to treat servers as replaceable. Network engineers kept a quieter kind of pet, the numbering plan, where meaning lives in addresses people memorize. What that costs, where plans still earn their place, and why DNS was the answer all along.
-brief: "Networks are still full of numbers that mean something only to the people who memorized them: this address is always the name server, that block is always for management. It feels like order, but it's knowledge kept in heads, and it fails when environments are combined or plans change. Meaning belongs in names, in segments with stated purposes and rules, and in systems that hand out numbers. Leaders can test their exposure by asking what would break if one site were numbered differently."
 ---
+*A note for leaders: this one isn't for you. It's for the network engineers working behind the scenes, making everything talk to everything else, but only when it's supposed to. There's no big-picture takeaway here, other than this: the ways we work, and the ways we feel about our work, have to adapt.*
+
 I was once helping bring a new network online, and the address block we would use, based on our default subnet layout, was already in use on the other side. The suggestions came quickly, and all of them kept the old pattern recognizable: add a 1 to the second number, or subtract 8 from the third. I said it didn't matter, and that we should ask the network's owner for a block that was free in their plan. Someone joked that a real network engineer wouldn't say that.
 
 It was a joke, and I took it as one. But it stayed with me, because it was half right. Network engineering does have a habit that marks you as one of us: numbers that mean something. In [From pets to livestock](/writing/pets-to-livestock/) I wrote about learning to treat servers as replaceable. This essay is about the pets network engineers kept after the rest of IT started letting theirs go.
@@ -87,14 +88,5 @@ You don't have to renumber anything to start.
 - **Refer to names, not numbers.** In configuration, in documentation, in conversation. Make DNS answer for roles.
 - **Let a system hand out numbers.** An address-management tool should assign and record addresses, and keep any aggregates routing needs.
 - **Write routing requirements into the design.** What must be learned where, and what partners will accept, decided early and recorded with reasons.
-
-## For leaders
-
-You don't need to know what a VLAN is to see the risk. Ask:
-
-- **What would break if one of our sites were numbered differently from the others?** If the honest answer is "people's assumptions", that knowledge lives in heads.
-- **Could two of our environments be connected tomorrow?** Or do they overlap in ways nobody has checked?
-- **Who owns the address plan: a system, or a few people?** If it's people, the plan leaves when they do.
-- **When we combine with another organization, or win a large new customer, whose numbering wins?** The answer should come from a design, not from habit.
 
 A network should be able to change its numbers without changing its meaning. Until it can, the numbers are pets.
