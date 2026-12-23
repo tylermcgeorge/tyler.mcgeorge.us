@@ -42,6 +42,10 @@ experience are Tyler's, the drafting is Claude's (see `content/writing/_index.md
 - **Write for executives, keep depth for engineers.** Explain each technical
   term in a few words the first time it appears, keep each essay's `brief`
   free of jargon, and end with what a leader should ask or decide.
+- **Essays for engineers.** An essay written for individual contributors sets
+  `audience: engineers` in its front matter, which labels it "For engineers".
+  It opens with a short note saying who it's for, and needs no `brief` or
+  leaders' section. Every other essay is written for leaders.
 - **American spelling.** Check new prose for -ise, -our, -lled and "maths".
 
 ## This repository
