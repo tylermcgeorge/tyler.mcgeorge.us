@@ -1,6 +1,7 @@
 ---
 title: Network engineers kept their pets
 date: 2026-12-22
+audience: engineers
 description: Systems administrators learned to treat servers as replaceable. Network engineers kept a quieter kind of pet, the numbering plan, where meaning lives in addresses people memorize. What that costs, where plans still earn their place, and why DNS was the answer all along.
 ---
 *A note for leaders: this one isn't for you. It's for the network engineers working behind the scenes, making everything talk to everything else, but only when it's supposed to. There's no big-picture takeaway here, other than this: the ways we work, and the ways we feel about our work, have to adapt.*
