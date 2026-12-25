@@ -7,7 +7,7 @@
      the same data as the resume so it can't drift. */}}
 {{ $l := printf "# %s\n\n> %s, %s. %s\n\n%s\n" $res.name $res.headline $res.location $res.email $res.summary }}
 {{ $l = printf "%s\n## Resume\n\n- [Resume](%s): experience, a homelab project and skills\n- [Plain-text resume](%s)\n- [PDF resume](%s)\n" $l ("/resume/" | absURL) ("/resume.txt" | absURL) ("/resume/tyler-mcgeorge-resume.pdf" | absURL) }}
-{{ with site.GetPage "/writing" }}{{ $l = printf "%s\n## Writing\n\n" $l }}{{ range .RegularPages.ByDate.Reverse }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}{{ with .Params.madeWith }}{{ $l = printf "%s\n%s\n" $l (replace (replace . "[How and why](/writing/)." "") "  " " " | strings.TrimSpace) }}{{ end }}{{ end }}
+{{ with site.GetPage "/writing" }}{{ $l = printf "%s\n## Writing\n\n" $l }}{{ range .RegularPages.ByDate.Reverse }}{{ $aud := "" }}{{ if eq .Params.audience "engineers" }}{{ $aud = "(for engineers) " }}{{ end }}{{ $l = printf "%s- [%s](%s): %s%s\n" $l .Title .Permalink $aud .Description }}{{ end }}{{ with .Params.madeWith }}{{ $l = printf "%s\n%s\n" $l (replace (replace . "[How and why](/writing/)." "") "  " " " | strings.TrimSpace) }}{{ end }}{{ end }}
 {{ $l = printf "%s\n## Work and projects\n\n" $l }}
 {{ with site.GetPage "/homelab" }}{{ $l = printf "%s- [%s](%s): %s\n" $l .Title .Permalink .Description }}{{ end }}
 {{ range (site.GetPage "/projects").RegularPages.ByDate.Reverse }}{{ $ctx := "" }}{{ with .Params.context }}{{ $ctx = printf "(%s project) " . }}{{ end }}{{ $l = printf "%s- [%s](%s): %s%s\n" $l .Title .Permalink $ctx .Description }}{{ end }}
@@ -81,7 +81,7 @@
 <section class="band">
   <div class="wrap cards">
     {{ range (site.GetPage "/writing").RegularPages.ByDate.Reverse }}
-    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/writing/{{ .File.ContentBaseName }}</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">~/writing/{{ .File.ContentBaseName }}</span>{{ if eq .Params.audience "engineers" }}<span class="context">For engineers</span>{{ end }}<h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
     {{ end }}
     {{ with site.GetPage "/homelab" }}
     <a class="card" href="{{ .RelPermalink }}"><span class="path">~/homelab</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p></a>
