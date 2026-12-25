@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A shell prompt, after the header's tyler@mcgeorge:~$ -->
+  <rect width="64" height="64" rx="12" fill="#1b1f24"/>
+  <polyline points="14,18 30,32 14,46" fill="none" stroke="#ff7a45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="36" y1="46" x2="52" y2="46" stroke="#c9cfd6" stroke-width="8" stroke-linecap="round"/>
+</svg>
