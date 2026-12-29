@@ -4,21 +4,21 @@ date: 2026-12-16
 description: A family calendar knows where the kids will be, who has a doctor's appointment, and when the house is empty. How I built ours to keep that data in as few hands as possible, what we said no to, and what it taught me about privacy for any organization.
 brief: "Every app a family adds is another company holding its data, and more companies means more breaches, not just bigger ones. We built our kitchen calendar ourselves to keep that data in as few hands as possible, said no to smart speakers and commercial family displays, and found that the hardest parts were the same as at work: tools that don't keep the privacy promises you assume, shared screens, and who is allowed to change what. Making the right thing fun did more for adoption than any rule."
 ---
-There's a touchscreen in our kitchen that knows where everyone in the family will be this week. It shows school events, doctor's appointments, practices, who's making dinner, and when the house will be empty. It's the most useful thing I've built for my family, and the most sensitive.
+There's a touchscreen in our kitchen that knows where everyone in the family will be this week. It shows school events, doctor's appointments, practices, who's making dinner, and when the house will be empty. It's the most useful thing I've built for my family, and (not by coincidence) the most sensitive.
 
 That combination is the problem every modern family faces. The tools that would make life easier all want the same thing: your family's data.
 
 ## Every app wants the calendar
 
-Count the companies that know something about a family's week. The school has an app. Each sport has an app. The doctor's office has a portal. The smart display on the counter has an account, and the speaker next to it is listening. Each one is reasonable on its own. Together, they mean the schedule of where your children will be, and when, is held by a dozen companies you've never evaluated.
+Count the companies that know something about a family's week. The school has an app. Each sport has an app. The doctor's office has a portal. The smart display on the counter has an account, and the speaker next to it is *listening*. Each one is reasonable on its own. Together, they mean the schedule of where your children will be, and when, is held by a dozen companies you've never evaluated.
 
-Breaches aren't the only risk. For many of those companies, the data is the business. A free app or a cheap smart display pays for itself by learning about you: to target you with ads, to decide what you're shown, or to sell what it knows to someone else. A family's calendar is unusually revealing. It says where the children will be, when the house is empty, and who is seeing which doctor.
+Breaches aren't the only risk. For many of those companies, the data is the business. A free app or a cheap smart display pays for itself by learning about you: to target you with ads, to decide what you're shown, or to sell what it knows to someone else. A family's calendar is *unusually* revealing. It says where the children will be, when the house is empty, and who is seeing which doctor.
 
-And the trade is getting harder to refuse. More and more, convenience comes only with an account, an app and a data-sharing agreement nobody reads. Schools require their apps, appliances stop working without their cloud service, and saying no often means doing without. Most families, mine included, end up choosing which trades to make, not whether to make any.
+And the trade is getting harder to refuse. More and more, convenience comes only with an account, an app and a data-sharing agreement nobody reads. Schools require their apps, appliances stop working without their cloud service, and saying no often means doing without. Most families (mine included) end up choosing which trades to make, not whether to make any.
 
 ## The engineer and the parent
 
-My kids' sports leagues organize practices, games and team messages on online platforms. The engineer in me reads the sign-up form and sees what a breach would expose: a child's name, where they'll be and when, the names of the adults they trust, and, if you take the platform up on its offer, a photo.
+My kids' sports leagues organize practices, games and team messages on online platforms. The engineer in me reads the sign-up form and sees what a breach would expose: a child's name, where they'll be and when, the names of the adults they trust, and (if you take the platform up on its offer) a photo.
 
 The parent in me wants my kids to have a childhood with their friends. Schedule changes, team news and get-togethers all go through that platform. Refusing to sign up means being out of the loop, and my kids missing out.
 
@@ -28,11 +28,11 @@ So we sign up, and we give the platform as little as it needs: no photos, and fi
 
 ## Count the hands
 
-What worries me isn't whether one of those companies will have a breach. It's *how often* I'll be caught up in one. Every company that holds your data is another chance for it to leak, and the chances add up. Ten companies mean roughly ten times the exposure, and the smallest, newest one usually has the weakest security.
+What worries me isn't whether one of those companies will have a breach. It's *how often* I'll be caught up in one. Every company that holds your data is another chance for it to leak, and the chances add up. Ten companies mean roughly ten times the exposure, and the smallest, newest one usually has the weakest security. (It's not a lottery you want to keep winning.)
 
-So my rule is fewer hands, chosen deliberately. That isn't the same as no hands. Our calendars live in Google today. We use Android phones, and Google is even our internet provider, so we already trust Google with a great deal, mostly without thinking about it. I'd rather make that trust a deliberate choice. A company of Google's size has a security team bigger than most startups, and it has more to lose from a breach than a niche gadget maker does. Concentrating our data there is a trade-off, not a purity test.
+So my rule is fewer hands, chosen *deliberately*. That isn't the same as no hands. Our calendars live in Google today. We use Android phones, and Google is even our internet provider, so we already trust Google with a great deal, mostly without thinking about it. I'd rather make that trust a deliberate choice. A company of Google's size has a security team bigger than most startups, and it has more to lose from a breach than a niche gadget maker does. Concentrating our data there is a trade-off, not a purity test.
 
-Data sovereignty, meaning keeping control of where your data lives and who can see it, is a spectrum. Our kitchen screen keeps the processing and the display at home, and shows only what the family needs. Moving the calendars themselves off Google is the next step, and I intend to take it. Until then, I'd rather be honest about where we are than claim more control than we have.
+*Data sovereignty* (keeping control of where your data lives and who can see it) is a spectrum. Our kitchen screen keeps the processing and the display at home, and shows only what the family needs. Moving the calendars themselves off Google is the next step, and I intend to take it. Until then, I'd rather be honest about where we are than claim more control than we have.
 
 ## What we said no to
 
@@ -44,7 +44,7 @@ We also don't have a smart speaker in the house. A device that is always listeni
 
 A screen in the kitchen isn't private. Guests, sitters and the kids' friends all walk past it. That changes what it should show.
 
-Google lets you mark a calendar event as private, and I assumed our display would respect that. It didn't: the integration that brings the calendars into Home Assistant quietly drops the private flag. A private appointment would have shown up in the kitchen with its full title. We fixed it in the display itself: it hides untitled and "busy" events, and anything we mark with a lock symbol.
+Google lets you mark a calendar event as private, and I assumed our display would respect that. It didn't. The integration that brings the calendars into Home Assistant quietly drops the private flag. A private appointment would have shown up in the kitchen with its full title. We fixed it in the display itself: it hides untitled and "busy" events, and anything we mark with a lock symbol.
 
 The lesson is one I've seen at work many times: a tool's privacy setting is a promise, and you have to check that every tool in the chain keeps it. The weakest link decides what leaks.
 
@@ -52,7 +52,7 @@ The lesson is one I've seen at work many times: a tool's privacy setting is a pr
 
 The shopping list used to be editable from the kitchen screen. The kids found that out quickly. Among the groceries we found "111111111111", "pet cat" and "farts". On the kitchen screen it's now read-only, and grown-ups edit it from their phones. It'll stay that way until the screen can tell who is using it.
 
-The parent views of the lunch and chores pages sit behind a PIN. *Least privilege*, the security principle that everyone gets only the access they need, turns out to apply at home too. The difference is that at home you learn it from the shopping list, not an audit finding.
+The parent views of the lunch and chores pages sit behind a PIN. *Least privilege*, the security principle that everyone gets only the access they need, turns out to apply at home too. The difference is that at home you learn it from the shopping list, not an audit finding... which is, honestly, the better way to learn it.
 
 ## Make the right thing fun
 
@@ -60,7 +60,7 @@ Every school morning used to start with the same question: what do you want for 
 
 Now the kitchen screen shows a lunch menu we fill in with what's in the house. The kids pick their own lunch, with pictures, and a small receipt printer prints their choice on a slip of paper. It's fun, so they do it, and we don't have to ask.
 
-Once we had the printer, it was easy to add more: silly fake receipts, names printed as big bubble-letter banners, and math practice sheets. None of that was in the plan. It's why the screen gets used.
+Once we had the printer, it was easy to add more: silly fake receipts, names printed as big bubble-letter banners, and math practice sheets. None of that was in the plan. It's *why* the screen gets used.
 
 This is the part that applies most directly to work. People don't adopt a tool because it's required. They adopt it because it's easier, or more fun, than the way they did it before. Rules didn't get us lunch answers; a receipt printer did.
 
