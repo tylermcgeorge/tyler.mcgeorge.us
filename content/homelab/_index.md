@@ -44,7 +44,7 @@ Here is what happens when you load this page, hop by hop. Each hop checks one th
 | DNS | Zones in Git, pushed to the internal primary and to the public registrar |
 | Kubernetes | Flux reconciles a separate apps repository; secrets are SOPS-encrypted |
 
-A pull request shows the Terraform plan, a dry run of each playbook and a DNS preview before anyone merges. After a merge, the core host's runner applies exactly the plan that was reviewed, with a guard that refuses any destroy unless it was explicitly allowed. Every night the same pipelines check for drift, pending updates and expiring certificates. Each check pings an outside watchdog, so a check that silently stops running is caught too. [From pull request to production](/projects/pull-request-to-production/) follows one change through all of this, with example code.
+A pull request shows the Terraform plan, a dry run of each playbook and a DNS preview before anyone merges. After a merge, the core host's runner applies exactly the plan that was reviewed, with a guard that refuses any destroy unless it was explicitly allowed. Every night the same pipelines check for drift, pending updates and expiring certificates. Each check pings an outside watchdog, so a check that silently stops running is caught too. (Who watches the watchmen? A watchdog, apparently.) [From pull request to production](/projects/pull-request-to-production/) follows one change through all of this, with example code.
 
 ## An AI pair engineer, with guardrails
 
@@ -76,4 +76,4 @@ This lab is built on the principles I'd use anywhere, and limited by things no e
 - **No single device where one sits today.** Paired firewalls, diverse carriers, dual-homed hosts, and storage replicated between sites instead of one TrueNAS with snapshots.
 - **More than one person on every change.** At home I review my own work and the agent's. An enterprise needs separation of duties: authors never approve their own changes, policy is enforced by the pipeline, and change windows are kept for the changes that truly need them.
 
-What doesn't change: everything is code, every change is reviewed and applied by a pipeline, dependencies are explicit, and failure is tested before anyone depends on it. Those habits are cheap at home, and they're worth even more at scale.
+What doesn't change: everything is code, every change is reviewed and applied by a pipeline, dependencies are explicit, and failure is tested before anyone depends on it. Those habits are cheap at home, and they're worth *even more* at scale.
