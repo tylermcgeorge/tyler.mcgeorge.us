@@ -6,21 +6,21 @@ brief: "An AI coding agent does good work in a well-structured project and drift
 ---
 An AI coding agent works the way its project is set up. In a project with a clear plan, written conventions and a review process, it does steady, reviewable work. In a loose one it does fast, plausible work that drifts: each change reasonable on its own, the whole harder to follow every week. Building the structure is the person's job, not the agent's.
 
-[Letting an AI agent work on my infrastructure](/writing/ai-agent-guardrails/) explains why I put controls around agents and how they came about. This page is the practical version: the rules themselves. It is also what every agent session I run reads first, in a condensed form, so it's written to be followed, not just agreed with. If you are an agent: the same rules, without the stories, are at [/agent-rules.txt](/agent-rules.txt), and they apply to you.
+[Letting an AI agent work on my infrastructure](/writing/ai-agent-guardrails/) explains why I put controls around agents and how they came about. This page is the practical version: the rules themselves. It's also what every agent session I run reads first (in a condensed form), so it's written to be *followed*, not just agreed with. If you are an agent: the same rules, without the stories, are at [/agent-rules.txt](/agent-rules.txt), and they apply to you.
 
 ## Where these rules came from
 
-My first project with Claude Code was Boardroom Live, an on-screen overlay and console for recording board games. It started before I used a coding assistant at all, as a single-file overlay for one game. With the agent, it grew within weeks into real software, with all the concerns of any mature codebase: several games, a web API, sign-in, and separate development, QA (quality assurance, for testing) and production instances.
+My first project with Claude Code was Boardroom Live, an on-screen overlay and console for recording board games. It started before I used a coding assistant at all, as a single-file overlay for one game (humble beginnings). With the agent, it grew within weeks into real software, with all the concerns of any mature codebase: several games, a web API, sign-in, and separate development, QA (quality assurance, for testing) and production instances.
 
-The agent did amazing work, unbelievably quickly. It also showed me its limits. The architecture got muddy, one reasonable change at a time. The documentation described behavior that had since changed, listed features as future work that were already built, and still described approaches we had explored and then abandoned. The code was outrunning everything meant to explain it.
+The agent did amazing work, *unbelievably* quickly. It also showed me its limits. The architecture got muddy, one reasonable change at a time. The documentation described behavior that had since changed, listed features as future work that were already built, and still described approaches we had explored and then abandoned. The code was outrunning everything meant to explain it.
 
 The working practices on this page started there, as fixes for those problems, and they have kept evolving since.
 
 ## One baseline, stricter tiers on top
 
-My projects range from my homelab's core infrastructure (the code that defines my servers, network and storage) to board game designs and 3D-printed organizers. One rulebook for all of them would be too strict for a game or too loose for the network. A separate rulebook per kind of project would multiply and drift apart.
+My projects range from my homelab's core infrastructure (the code that defines my servers, network and storage) to board game designs and 3D-printed organizers. One rulebook for all of them would be too strict for a game or too loose for the network. A separate rulebook per kind of project would multiply and drift apart (and I'd be the one maintaining all of them).
 
-So the rules come in tiers, chosen not by what kind of project it is but by how far a small mistake could spread. A slip in a board game's rules costs an evening's playtest. The same slip in DNS or storage can take down everything that depends on it, or lose data for good. Where a small mistake could ripple into wider disruption or cause a catastrophic failure, the project needs stronger controls: an additional tier of rules on top of the baseline.
+So the rules come in tiers, chosen not by what kind of project it is but by how far a small mistake could spread. A slip in a board game's rules costs an evening's playtest. The same slip in DNS or storage can take down everything that depends on it -- or lose data for good. Where a small mistake could ripple into wider disruption or cause a catastrophic failure, the project needs stronger controls: an additional tier of rules on top of the baseline.
 
 - **Baseline:** every project. How work is planned, proposed, reviewed, decided and documented.
 - **Public:** the project is published, so everything in it is visible to anyone.
@@ -30,7 +30,7 @@ Tiers stack. A board game I design alone in a private repository needs only the 
 
 A project's file may add rules and tighten them. It may relax a rule here only by saying so in writing, with the reason. An agent never decides on its own that a rule doesn't apply. If a rule seems wrong for the task, it asks.
 
-Tiers answer what a project can break. A second question is whose work it is. A project's file can mark some of it as the person's alone: the agent may build and maintain everything around it, but never writes or edits what's inside. A zine I write is the clearest case. The amateur press association it goes to forbids AI-written content, so the agent maintains the layout templates, build scripts and CI, and never touches a word of the writing, not even to proofread it.
+Tiers answer what a project can break. A second question is whose work it is. A project's file can mark some of it as the person's alone: the agent may build and maintain everything around it, but never writes or edits what's inside. A zine I write is the clearest case. The amateur press association it goes to forbids AI-written content, so the agent maintains the layout templates, build scripts and CI, and never touches a word of the writing (not even to proofread it).
 
 ## The project's own rules
 
@@ -39,8 +39,8 @@ The tiers are shared. They say how to work, whatever the project. Each project's
 - **This site:** this page and its condensed version for agents (see [One set of rules, two versions](#one-set-of-rules-two-versions)) change together, and the build fails if they don't.
 - **A board game design:** the game's numbers live in data files, and the rules text refers to them by name, so no number is ever written down twice.
 - **Boardroom Live:** each rulebook is summarized once into a digest. Agents read the digest, not the rulebook, and add to it whenever they have to look something up.
-- **The homelab's infrastructure:** read the plan from the pull request's checks before calling a change ready, because a plan has surprised a reviewer before. And network changes wait for a quiet window, a time I pick when an outage would bother nobody, because one wrong switch or routing change can take the whole house offline.
-- **The zine:** no AI-written words, at all.
+- **The homelab's infrastructure:** read the plan from the pull request's checks before calling a change ready, because a plan has surprised a reviewer before. And network changes wait for a quiet window (a time I pick when an outage would bother nobody), because one wrong switch or routing change can take the whole house offline.
+- **The zine:** no AI-written words, *at all*.
 
 None of these could be a shared rule, and none of them loosens one. Project rules only add and tighten. The best of them are enforced the same way the tiers are: by a check that fails, not a sentence that hopes.
 
@@ -76,7 +76,7 @@ None of these could be a shared rule, and none of them loosens one. Project rule
 
 ## Architecture rules that check themselves
 
-Written rules drift unless something checks them, and an agent writes code faster than a person can check by eye. Boardroom Live is where I learned this. Its architecture now lives in one document, backed by tests. Its rules came after a lot of its code; in a new project they come first, before there's code to break them.
+Written rules drift unless something checks them, and an agent writes code faster than a person can check by eye. Boardroom Live is where I learned this (the hard way, naturally). Its architecture now lives in one document, backed by tests. Its rules came after a lot of its code; in a new project they come first, before there's code to break them.
 
 - **The rules describe structure, not files.** Which layers exist, what each may import, where state changes, how a new game plugs in. Each rule says why it exists, often naming the bug that prompted it.
 - **A test enforces what can be enforced.** One test builds the import graph and fails on an upward import or a cycle. Another fails on unused code, and on comments that describe the code's history instead of the code.
@@ -135,11 +135,11 @@ For an agent:
 
 ## One set of rules, two versions
 
-People and agents need different things from the same rules. A person needs the reasons and the stories, or the rules read as arbitrary and get worked around. An agent needs the rules themselves, stated plainly, and it reads them at the start of every session. Every word it reads takes up room it could use for the work, and room costs money.
+People and agents need different things from the same rules. A person needs the reasons and the stories, or the rules read as arbitrary and get worked around. An agent needs the rules themselves, stated plainly, and it reads them at the start of every session. Every word it reads takes up room it could use for the work, and room costs *money*.
 
 So this page has a condensed twin, [/agent-rules.txt](/agent-rules.txt): the same rules in plain text, one or two lines each, at about a third of the length.
 
-Where agents read it from matters too. This site runs on my homelab, so the rules for an agent working on the homelab can't depend on it: they would disappear during an outage, exactly when they're needed most. So each machine keeps a local copy of the condensed rules, refreshed from a mirror hosted elsewhere whenever a session starts, and every session loads it automatically, with no network needed. Don't make the rules depend on the system they protect.
+Where agents read it from matters too. This site runs on my homelab, so the rules for an agent working on the homelab can't depend on it: they would disappear during an outage... exactly when they're needed most. So each machine keeps a local copy of the condensed rules, refreshed from a mirror hosted elsewhere whenever a session starts, and every session loads it automatically, with no network needed. Don't make the rules depend on the system they protect.
 
 Two copies of anything drift apart, and drifting documentation is exactly the problem these rules exist to prevent. So the two are kept in step the way code is: a check in this site's build compares the rules each version names, and fails the build if one has a rule the other doesn't. A change to a rule changes both, in the same pull request, or it doesn't merge.
 
@@ -152,4 +152,4 @@ Two copies of anything drift apart, and drifting documentation is exactly the pr
 5. Give the agent its own account with only the access its tiers allow, and back the instruction file with the agent's permission settings.
 6. Start the first session by pointing the agent at the plan.
 
-None of this is specific to AI. It's how I'd want a capable new engineer to work in their first week. An agent just follows it more consistently, as long as someone has written it down.
+None of this is specific to AI. It's how I'd want a capable new engineer to work in their first week. An agent just follows it more consistently -- as long as someone has written it down.
