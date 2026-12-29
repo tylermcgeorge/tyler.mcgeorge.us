@@ -6,13 +6,13 @@ brief: "Many important systems are run like pets: built by hand, changed by hand
 ---
 For more than twenty years, one server at home was my network's foundation. It answered name lookups (DNS), handed out addresses (DHCP), and was my way in from outside. It started life with a hosting control panel called ISPConfig. Over two decades it was upgraded from version to version, and at some point I removed ISPConfig.
 
-Only partly, it turned out. Ten years after that, I found several of its old scheduled jobs still running. They had been failing quietly the whole time, and each failure had sent a message to a mailbox in a user directory that nobody read. Ten years of mail about a tool that wasn't there.
+Only partly, it turned out. Ten years after that, I found several of its old scheduled jobs still running. They had been failing quietly the whole time, and each failure had sent a message to a mailbox in a user directory that nobody read. Ten years of mail about a tool that wasn't there. (Somewhere, a very patient mailbox.)
 
-That server was a pet. There's an old saying in infrastructure that you should treat servers like cattle, not pets: a pet has a name, you nurse it when it's sick, and you'd be lost without it; cattle are numbered and replaceable. I prefer *livestock*, for reasons I'll come back to. This is how I got from one to the other, and it took me longer than I'd like to admit.
+That server was a pet. There's an old saying in infrastructure that you should treat servers like cattle, not pets: a pet has a name, you nurse it when it's sick, and you'd be lost without it; cattle are numbered and replaceable. I prefer *livestock*, for reasons I'll come back to. This is how I got from one to the other -- and it took me longer than I'd like to admit.
 
 ## The old way is proven
 
-Unless you've only ever worked at the most modern of startups, you've met a pet, even if you started in this industry yesterday. If you still run systems by hand, I'm not here to tell you you're doing it wrong. The old way works. Skilled people keep critical systems running with it for decades. Being careful about change is rational when every change is an event and the person who knows the system is down the hall.
+Unless you've only ever worked at the most modern of startups, you've met a pet (even if you started in this industry yesterday). If you still run systems by hand, I'm not here to tell you you're doing it wrong. The old way works. Skilled people keep critical systems running with it for decades. Being careful about change is rational when every change is an event and the person who knows the system is down the hall.
 
 But the old way has costs that don't show up until something breaks, and by then they've been accumulating for years.
 
@@ -20,15 +20,15 @@ But the old way has costs that don't show up until something breaks, and by then
 
 I've met many pets professionally, and every one had a personality its caretakers knew by heart.
 
-There was the server you couldn't reboot without first stopping one particular application, or the shutdown would hang forever. Nobody had written that down; everybody knew it.
+There was the server you couldn't reboot without first stopping one particular application, or the shutdown would hang forever. Nobody had written that down; *everybody* knew it.
 
 There was the custom startup script someone wrote twenty years earlier to change one kernel setting. Later kernel and firmware updates made the setting unnecessary, so the line was commented out. It couldn't be deleted, though: removing the script changed the order the others ran in, and the health check started failing. Leaving a dead line in place was easier than finding out why.
 
-None of these were mistakes, exactly. Each was a reasonable response to a problem at the time. But each one made the server a little more unique, and a little harder to replace.
+None of these were mistakes, *exactly*. Each was a reasonable response to a problem at the time. But each one made the server a little more unique, and a little harder to replace.
 
 Pets shape their caretakers, too. I've worked with dedicated administrators who, given almost any job, would walk onto the data center floor, pull up the keyboard and screen at the rack, and do the work standing in front of the machine, when remote access or automation could have done it from a desk. Every login, every change and every test was slow and deliberate, and the jobs took longer for it.
 
-That care was earned. When a system has no replacement, every change risks something you can't get back, and years of that work teach you to treat each machine as irreplaceable, because it is. What can look like an emotional attachment to a server is a sensible habit, learned from a career of tending things that couldn't be replaced. It's also why the habit can change: make the system replaceable, and the care can go somewhere more useful.
+That care was earned. When a system has no replacement, every change risks something you can't get back, and years of that work teach you to treat each machine as irreplaceable... because it is. What can look like an emotional attachment to a server is a sensible habit, learned from a career of tending things that couldn't be replaced. It's also why the habit can change: make the system replaceable, and the care can go somewhere more useful.
 
 ## Names outlive their reasons
 
@@ -48,7 +48,7 @@ Building a replacement felt daunting: installing the operating system, joining i
 
 So we held an emergency department meeting. One option was to take the server down and clone the good drive from its mirror, hoping that drive, from the same batch, didn't start failing during the copy. The other was to build a new server from scratch while someone combed through the ticket history for registry and configuration changes, as far back as our ticketing system went, knowing that still might not be the whole story.
 
-We did both. The senior administrator moved as many of the server's roles as possible to another domain controller. The junior administrator started an offline clone of the disk. Desktop technicians started building a new domain controller, either to replace the dying one or to stand beside it as a spare. It cost almost the entire IT team two days, because of one drive. And those two days were triage, not a rebuild: they kept everything online, by moving the critical roles and functions to other servers while the clone ran. Rebuilding a domain controller properly, from scratch, with every past change found and reapplied, was still a job of one to two weeks.
+We did both. The senior administrator moved as many of the server's roles as possible to another domain controller. The junior administrator started an offline clone of the disk. Desktop technicians started building a new domain controller, either to replace the dying one or to stand beside it as a spare. It cost almost the entire IT team two days, because of *one* drive. And those two days were triage, not a rebuild: they kept everything online, by moving the critical roles and functions to other servers while the clone ran. Rebuilding a domain controller properly, from scratch, with every past change found and reapplied, was still a job of one to two weeks.
 
 Afterwards, the company invested in a real backup system: a way to bring a pet back faster. Nobody there was thinking in terms of pets and cattle yet. Ideas like that start at the few companies running enormous fleets of servers and take years to reach everyone else, and in the Midwest, where I was, it hadn't arrived. A backup system was the right answer to the question we knew how to ask. It's also where the old way's blind spot shows: **a backup brings the pet back; it doesn't make it livestock.** With good backups you can restore those fifteen years of undocumented changes faster, but you still can't rebuild them, explain them or check them.
 
@@ -97,7 +97,7 @@ Years later, anyone can ask the repository when that line arrived, why, and when
 
 You don't need to read the code to see the difference. The old change lives in the machine and in people's heads. The new one lives in a record that explains itself, and it survives the machine.
 
-Yes, the new way takes more steps for one line. What those steps buy is quality assurance *before* anything happens, as a required step rather than an afterthought. Proposing a change and having someone approve it is the same idea as a method of procedure, the written plan for a change that approvers sign off before anyone touches production, only more streamlined. And it fixes that plan's weak spot. A traditional procedure is checked against what its author believes the device is doing, and its approver can only judge the author's assessment. A reviewed change is checked against the tracked opinions, the record of what the system is meant to be, and shows exactly what will change. The review isn't paperwork around the change; it's the first step of the change.
+Yes, the new way takes more steps for one line. What those steps buy is quality assurance *before* anything happens, as a required step rather than an afterthought. Proposing a change and having someone approve it is the same idea as a method of procedure, the written plan for a change that approvers sign off before anyone touches production, only more streamlined. And it fixes that plan's weak spot. A traditional procedure is checked against what its author believes the device is doing, and its approver can only judge the author's assessment. A reviewed change is checked against the tracked opinions, the record of what the system is meant to be, and shows exactly what will change. The review isn't paperwork *around* the change; it's the first step *of* the change.
 
 This also changes what a backup is for. A pet has to be backed up whole, because nobody can say which parts of it matter, and restoring it brings back everything: the tuning you need, and the cron job mailing a mailbox nobody reads. Livestock splits the job. The data still needs real backups; it's the one thing you can't rebuild. The opinions are already kept in the repository, every version of them, with the history, reasons and approvals behind each change. Everything else isn't backed up at all, because it's rebuilt, and every deployment rehearses that rebuild.
 
@@ -109,7 +109,7 @@ That's the separation the domain controller never had. Most of my homelab is bui
 
 ## The last pet is how we work
 
-I'd like to say I've let go of all of this. I haven't. As a network engineer, handing a router or firewall over to an automation job still makes me uncomfortable. The approach I prefer doesn't type changes in one at a time: it loads the device's complete intended configuration and replaces whatever is there, in one step. That's the right design, because the device ends up exactly as written, with nothing left over from years of hand edits. It's also unnerving.
+I'd like to say I've let go of all of this. I haven't. (Not even close.) As a network engineer, handing a router or firewall over to an automation job still makes me uncomfortable. The approach I prefer doesn't type changes in one at a time: it loads the device's complete intended configuration and replaces whatever is there, in one step. That's the right design, because the device ends up exactly as written, with nothing left over from years of hand edits. It's also *unnerving*.
 
 Logging in and making the change myself, with my own eyes and fingers, feels safe. I see every line go in and every response come back. The alternative is watching a progress indicator spin for two minutes and thirty-eight seconds, then reading one line: "successfully applied 1 of 1 changes." The idea of never logging in to a router again makes me genuinely emotional.
 
@@ -127,7 +127,7 @@ Almost everyone who hears this argument agrees, and then makes an exception: sur
 
 Networking has its own version. Its showcase for livestock is the spine-leaf fabric: a data center network built from two layers of switches, with every switch in the lower layer connected to every switch in the upper one. Those fabrics are usually new, built from scratch while vendor support and tooling for them are fresh and exciting, so they start life as livestock. Nobody starts with the firewall that has carried thirty years of rules from one platform to the next, its running configuration still the only record of what it should do. That's `brillig`, and it's exactly where writing the opinions down would matter most.
 
-Here's the part that's easy to miss: **the important step isn't automation. It's writing the opinions down and tracking every change to them.** Automation is something you can build once the opinions are written down. It isn't the price of entry.
+Here's the part that's easy to miss: **the important step isn't automation. It's writing the opinions down and tracking every change to them.** Automation is something you can build *once* the opinions are written down. It isn't the price of entry.
 
 My own core host is an example. It isn't managed by automation: with a single site, it's the foundation everything else depends on, and there's nothing underneath it to automate it from. But its opinions are written down and tracked in the same repository that drives the rest of my homelab's automation: its network configuration, the packages it needs, its disk layout and its recovery playbook. When I plan a change that could hurt, I use those same opinions to rehearse it. The infrastructure builds a test virtual machine by following the same procedure I'd use to rebuild the real server, so each rehearsal tests the change and the rebuild at once.
 
