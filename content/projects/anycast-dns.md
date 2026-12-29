@@ -7,9 +7,9 @@ context: Homelab
 ---
 ## The problem
 
-DNS in my homelab ran on two hand-built BIND servers. Clients had to know both addresses, and losing one meant timeouts until each client fell back to the other. Both servers were configured by hand, so rebuilding one meant reconstructing it from memory.
+DNS in my homelab ran on two hand-built BIND servers. Clients had to know both addresses, and losing one meant timeouts until each client fell back to the other. Both servers were configured by hand, so rebuilding one meant reconstructing it from memory (mine, which is not a source of truth).
 
-I wanted three things: one address for clients that keeps answering through a server failure, servers rebuilt from code instead of repaired by hand, and a clear answer to "what happens when *that* fails too?"
+I wanted three things: one address for clients that keeps answering through a server failure, servers rebuilt from code instead of repaired by hand, and a clear answer to "what happens when *that* fails too?" (There's always a *that*.)
 
 ## The design
 
@@ -28,11 +28,11 @@ Try it: break a node below and watch the switch's route change.
 
 Each DNS node runs PowerDNS Recursor with a local authoritative secondary, plus FRR to speak BGP to the core switch. A health check queries both every two seconds: the secondary, past the recursor's cache, and the recursor's blocklist with a known-bad test name. After three failures the node withdraws its route, in about five seconds. After three successes it announces again. Short BGP timers, and no graceful restart for these peers, make a dead node's route disappear at once or within nine seconds.
 
-Zones live in Git. A pipeline pushes them to a hidden primary on the core host and to the public registrar, and the nodes follow by NOTIFY and zone transfer. Every night the pipeline compares live answers with the repository, so a change made outside Git shows up the next morning.
+Zones live in Git. A pipeline pushes them to a hidden primary on the core host and to the public registrar, and the nodes follow by NOTIFY and zone transfer. Every night the pipeline compares live answers with the repository, so a change made outside Git shows up the next morning (whoever made it).
 
 ## Testing the failure modes
 
-I drilled each tier before relying on it:
+I drilled each tier *before* relying on it:
 
 - **One node:** stopping its health check made the switch drop to a single next hop within seconds while clients kept resolving. It came back in about six seconds.
 - **Both nodes:** draining both moved the address to the core host's recursor, and internal and VPN clients kept resolving.
