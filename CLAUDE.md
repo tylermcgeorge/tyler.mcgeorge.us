@@ -61,6 +61,13 @@ experience are Tyler's, the drafting is Claude's (see `content/writing/_index.md
   and `static/agent-rules.txt` state the same rules and change together, in the
   same pull request. `scripts/check-agent-rules.sh` runs in CI and fails if they
   name different rules.
+- **A check guards what's published.** `scripts/check-public.sh` runs in CI
+  on every pull request. It fails on a private-range IPv4 address in any file,
+  on text matching the denylist in files or in the new commits (author,
+  committer, message), and on any commit email outside the public ones it
+  lists. The denylist and its allowlist are the `SITE_CONTENT_DENYLIST` and
+  `SITE_CONTENT_ALLOWLIST` secrets, which only Tyler changes; never print or
+  guess their contents. Fix the content, never the check.
 - **The web server's configuration** is in the homelab's apps repository, not
   here.
 - **"About this site" says what the site records and loads.** Change

@@ -16,7 +16,7 @@ Somewhere along the way, systems administrators mostly settled the argument abou
 
 The burrow is the warm, familiar nest of numbering habits that makes a network feel like home. The name server is always `.53`. Management always uses the same block. The uplink is always the last port. The voice network is always the same VLAN (a virtual network that separates traffic on shared switches). Inside the burrow, everything is where you expect it, and any change feels like an *intrusion*.
 
-None of that meaning is in the network. An address is just a number. If the name server lived at `10.0.0.53`, everyone would know it on sight, but `192.168.67.211` would work exactly as well. The equipment doesn't care. Only the people do, because the meaning lives in their memory.
+None of that meaning is in the network. An address is just a number. If the name server lived at `192.0.2.53`, everyone would know it on sight, but `198.51.100.211` would work exactly as well. The equipment doesn't care. Only the people do, because the meaning lives in their memory.
 
 ## Magic numbers
 
