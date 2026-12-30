@@ -9,6 +9,34 @@ on:
   workflow_dispatch:
 
 jobs:
+  # What the push mirror publishes: the files, and the commits being added.
+  # On main it checks the merge, which Gitea writes after review; it runs
+  # apart from the build, so a failure there alerts without holding up
+  # publishing.
+  public:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Public content and commit metadata
+        env:
+          DENYLIST: ${{ secrets.SITE_CONTENT_DENYLIST }}
+          ALLOWLIST: ${{ secrets.SITE_CONTENT_ALLOWLIST }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          range=""
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [ -n "${BEFORE:-}" ] && [ "${BEFORE//0/}" != "" ]; then
+            range="$BEFORE..$GITHUB_SHA"
+          fi
+          scripts/check-public.sh $range
+
   build:
     runs-on: ubuntu-latest
     env:

@@ -8,7 +8,7 @@ My personal site: resume, a write-up of my homelab, and project write-ups. Built
 - `content/`: pages (Markdown).
 - `layouts/`, `assets/css/`: templates and styles, no third-party theme.
 - `resume/resume.typ`: the PDF layout.
-- `.gitea/workflows/site.yml`: CI. Every pull request builds the site, and `main` publishes the built site to the `site` branch.
+- `.gitea/workflows/site.yml`: CI. Every pull request checks the public content (`scripts/check-public.sh`) and builds the site, and `main` publishes the built site to the `site` branch.
 - `.gitea/default_merge_message/MERGE_TEMPLATE.md`: the message Gitea suggests for merge commits. It leaves out the review link and reviewer email that Gitea adds by default, because the history is mirrored to GitHub.
 
 ## Where it runs
