@@ -1,0 +1,47 @@
+Tyler McGeorge
+Network Engineering Team Lead | Network and Infrastructure Architecture | Overland Park, KS
+tyler@mcgeorge.us
+tyler.mcgeorge.us: https://tyler.mcgeorge.us
+LinkedIn: https://www.linkedin.com/in/tylermcgeorge/
+GitHub: https://github.com/tylermcgeorge
+
+SUMMARY
+Network engineering leader with 14 years across carrier, cloud and enterprise networks. At TierPoint I lead the team that designs and builds the networks behind clients' bespoke managed environments, each built to one client's needs. I led the GitOps provisioning pilot now spreading across teams and was network lead on our first Azure Local deployments. A former security architect, I design controls in rather than leave them to another team. I'm bringing NetDevOps and GitOps to my organization: infrastructure as reviewed code, failure tested first, and AI under the same guardrails.
+
+EXPERIENCE
+
+Network Engineering Team Lead, TierPoint (Apr 2022 - present)
+Customer Network Implementation
+- Led my director's organization's first GitOps provisioning pilot, delivering Megaport services through Terraform within the public cloud team's workflow, and trained my team's engineers on it. Its success moved provisioning and peer review to my team, with regular feedback to public cloud; other groups are now taking on provisioning the same way.
+- Network lead for TierPoint's first Azure Local deployments, a hybrid option for customers reassessing their VMware platform: five bespoke production environments and a proof of concept. Brought private-cloud experience to a hyperscale-minded team, finding gaps in its implementation, operations and HA plans.
+- Implementation lead for the FortiGate in Azure, ADAPT MDR and OpenVPN launches, working with product architecture to make their designs deliverable.
+- One of few individual contributors at the company AI workshop; 4 of my 8 ideas ranked in the top 20 of 220+.
+- Lead and mentor the implementation team; work with Architecture, Engineering, Product and the PMO.
+
+Network Engineer III, TierPoint (Apr 2020 - Apr 2022)
+Customer Network Implementation
+- Designed, built and documented customer environments to security and design standards with sales engineers and project teams; automated implementation work in Python and shell, and trained engineers.
+
+Network Security Specialist III (Security Architect), Sprint (Sep 2017 - Apr 2020)
+Corporate Security, Security Design & Architecture
+- Security architecture for the LTE, 5G and IMS wireless core: risk assessments of new projects, design reviews with architects and engineers, and the long-term security roadmap.
+- Wrote and deployed policy on production wireless-core firewalls, and supported network operations on security issues.
+
+Network Engineer II-III, Sprint (May 2012 - Sep 2017)
+Test Operations, Routed Networks (via Apex Systems and Ericsson until 2016)
+- Project lead for a nationwide Nexus 7000 deployment, data center modernization to Nexus and ASR, the 100G migration, and MX960-as-firewall migrations; subject-matter expert for core and wireless data center network and firewalls.
+
+PROJECT
+GitOps homelab (https://tyler.mcgeorge.us/homelab/)
+- Self-hosted infrastructure run entirely through reviewed pull requests: Terraform and Ansible applied by CI with nightly drift checks, BGP anycast DNS across a Cisco and Juniper core, and Kubernetes with Flux.
+- Built with an AI coding agent as pair engineer under guardrails: its own signed Git identity, read-only access to hosts, and every change a pull request I review through the same CI.
+
+SKILLS
+Design: HA and failure-scenario design, design review, risk assessment, security architecture
+Networking: BGP, MP-BGP, OSPF, IS-IS, MPLS and VPLS, VRF, VXLAN, spine-leaf; Cisco, Juniper
+Cloud: Azure, Azure Local, Megaport; Terraform, Ansible, GitOps, CI/CD, Docker, Kubernetes
+Security: Palo Alto, FortiGate, Juniper SRX; segmentation, IPsec and SSL VPN, PKI and TLS; F5, CyberArk, Vault
+Code: Python and Bash; also Java, C and C++, C#, JavaScript
+AI: Claude Code under guardrails; Microsoft 365 Copilot; self-hosted models (Open WebUI, ComfyUI)
+
+This is the plain-text version of https://tyler.mcgeorge.us/resume/ and the PDF at https://tyler.mcgeorge.us/resume/tyler-mcgeorge-resume.pdf.

@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://tyler.mcgeorge.us/sitemap.xml
