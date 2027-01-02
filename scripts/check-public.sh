@@ -20,8 +20,9 @@ range=${1:-}
 status=0
 
 # Email addresses a commit may carry: Tyler's and the agent's on the site's
-# domain, the site's CI, and the attribution trailer Claude Code adds.
-public_email='^([a-z0-9._-]+@mcgeorge\.us|ci@noreply\.mcgeorge\.us|noreply@anthropic\.com)$'
+# domain, Gitea's identity for the merges it signs, the site's CI, and the
+# attribution trailer Claude Code adds.
+public_email='^([a-z0-9._-]+@mcgeorge\.us|gitea@noreply\.mcgeorge\.us|ci@noreply\.mcgeorge\.us|noreply@anthropic\.com)$'
 
 # Private IPv4 ranges (RFC 1918). Examples belong in the documentation ranges.
 private='(^|[^0-9.])(10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)'
